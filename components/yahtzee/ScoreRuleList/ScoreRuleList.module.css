@@ -1,0 +1,43 @@
+.list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: 24px minmax(90px, .8fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: var(--ui-space-8);
+  padding: 9px 0;
+  border-bottom: 1px solid #deded3;
+  font-size: var(--ui-font-size-12);
+  line-height: 1.45;
+}
+
+.list li:last-child {
+  border-bottom: 0;
+}
+
+.list strong {
+  color: #294d40;
+}
+
+.list span {
+  color: var(--ui-color-text-dark-muted);
+}
+
+.symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4a665a;
+}
+
+.symbol svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}

@@ -1,0 +1,45 @@
+.field {
+  display: grid;
+  gap: var(--ui-space-6);
+  color: var(--ui-color-text);
+}
+
+.label {
+  font-weight: var(--ui-font-weight-bold);
+}
+
+.control {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--ui-space-10) var(--ui-space-12);
+  border: 1px solid var(--ui-color-border);
+  border-radius: 8px;
+  background: var(--ui-color-surface-light);
+  color: var(--ui-color-text-dark);
+  font: inherit;
+}
+
+.control:focus-visible {
+  outline: 2px solid var(--ui-color-accent);
+  outline-offset: 2px;
+}
+
+.control:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.message {
+  color: var(--ui-color-text-muted);
+  font-size: var(--ui-font-size-13);
+}
+
+.error {
+  color: var(--ui-color-text-strong);
+  font-size: var(--ui-font-size-13);
+  font-weight: var(--ui-font-weight-bold);
+}
+
+.invalid {
+  border: 2px solid var(--ui-color-accent);
+}

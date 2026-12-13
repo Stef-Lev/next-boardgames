@@ -1,0 +1,185 @@
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: var(--ui-space-8) var(--ui-space-12);
+}
+
+.section {
+  min-width: 0;
+}
+
+.table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0 4px;
+  color: #687a70;
+  font-size: var(--ui-font-size-11);
+}
+
+.categoryColumn { width: 54%; }
+.playerColumn { width: 23%; }
+
+.table thead th {
+  overflow: hidden;
+  padding: 0 3px var(--ui-space-4);
+  color: #60766a;
+  font-size: var(--ui-font-size-10);
+  font-weight: var(--ui-font-weight-extrabold);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table thead th:first-child { text-align: left; }
+.table thead th span:not(.visuallyHidden) { display: block; overflow: hidden; text-overflow: ellipsis; }
+
+.categoryCell {
+  overflow: hidden;
+  padding: 3px 5px 3px 0;
+  font-weight: 600;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 0 2px;
+}
+
+.scoreValue {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  min-height: 25px;
+  place-items: center;
+  padding: 2px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: #eae8df;
+  color: #4a665a;
+  font: inherit;
+  font-weight: var(--ui-font-weight-extrabold);
+  line-height: 1;
+}
+
+.opponentScore {
+  border-color: transparent;
+  border-radius: 0;
+  background: transparent;
+}
+
+.flashOpponentScore {
+  border-radius: 5px;
+  animation: opponentChoiceFlash 1.4s ease-out;
+}
+
+@keyframes opponentChoiceFlash {
+  0%, 100% {
+    outline: 2px solid transparent;
+    outline-offset: 1px;
+    background: transparent;
+  }
+  18%, 52% {
+    outline-color: #c68549;
+    background: #f7ebd8;
+  }
+}
+
+.selectable {
+  border-color: #d9b580;
+  background: #f7ebd8;
+  cursor: pointer;
+}
+
+.selectable:hover,
+.selectable:focus-visible {
+  border-color: #c68549;
+  background: #f3d7af;
+  outline: none;
+}
+
+.summaryRow {
+  color: #34594d;
+  font-weight: var(--ui-font-weight-bold);
+}
+
+.summaryRow th {
+  overflow: hidden;
+  padding: 2px 3px 2px 0;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.summaryRow .scoreValue {
+  background: #dce5dc;
+}
+
+.summaryRow .opponentScore { background: transparent; }
+
+.categoryIcon { display: none; }
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flashOpponentScore {
+    animation: none;
+    outline: 2px solid #c68549;
+    outline-offset: 1px;
+    background: #f7ebd8;
+  }
+}
+
+@media (max-width: 900px), (max-height: 600px) {
+  .comparison {
+    height: 100%;
+    grid-template-rows: minmax(0, 1fr);
+    align-content: stretch;
+    gap: 3px var(--ui-space-6);
+  }
+  .table { height: 100%; border-spacing: 0 3px; font-size: var(--ui-font-size-9); }
+  .categoryColumn { width: 24%; }
+  .playerColumn { width: 38%; }
+
+  .table thead th {
+    padding: 0 2px 2px;
+    font-size: var(--ui-font-size-9);
+  }
+
+  .categoryCell { padding: 1px 2px 1px 0; text-align: center; }
+  .categoryText { display: none; }
+  .categoryIcon { display: flex; align-items: center; justify-content: center; min-height: 22px; color: #4a665a; }
+  .categoryIcon > svg { display: block; width: 25px; height: 25px; }
+  .table td { padding: 0 1px; }
+
+  .scoreValue {
+    min-height: 23px;
+    padding: 1px;
+    border-radius: 5px;
+    font-size: var(--ui-font-size-10);
+  }
+
+  .summaryRow th { padding: 1px 2px 1px 0; font-size: 8px; }
+}
+
+@media (max-height: 600px) {
+  .comparison { height: 100%; gap: 2px var(--ui-space-4); }
+  .table { border-spacing: 0 1px; font-size: 8px; }
+  .table thead th { padding: 0 1px 1px; font-size: 8px; }
+  .categoryCell { padding: 0 1px 0 0; }
+  .categoryIcon { min-height: 18px; }
+  .categoryIcon > svg { width: 19px; height: 19px; }
+  .table td { padding: 0 1px; }
+  .scoreValue { min-height: 17px; padding: 0; font-size: 8px; }
+  .summaryRow th { padding: 0 1px 0 0; font-size: 7px; }
+}

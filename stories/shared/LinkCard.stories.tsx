@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { faRobot } from "@fortawesome/free-solid-svg-icons";
 import LinkCard from "../../components/shared/LinkCard/LinkCard";
 
 const meta = {
@@ -23,4 +24,8 @@ export const Dark: Story = {
 
 export const Light: Story = {
   args: { mode: "light" },
+};
+
+export const Icon: Story = {
+  args: { mode: "dark", orderNumber: undefined, icon: faRobot },
 };

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="felt" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#34745F"/>
+      <stop offset="1" stop-color="#1C493F"/>
+    </linearGradient>
+    <linearGradient id="ivory" x1="22" y1="20" x2="31" y2="32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFDF2"/>
+      <stop offset="1" stop-color="#D7D5C9"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="#172A2C" stroke="#D6AA73" stroke-width="2"/>
+  <rect x="8" y="8" width="48" height="48" rx="7" fill="url(#felt)" stroke="#A7C0AE" stroke-opacity=".55"/>
+  <path d="M20 8v48M32 8v48M44 8v48M8 20h48M8 32h48M8 44h48" stroke="#D2E0D4" stroke-opacity=".24"/>
+  <circle cx="26" cy="26" r="5.2" fill="#101719" stroke="#647970" stroke-width=".8"/>
+  <circle cx="38" cy="26" r="5.2" fill="url(#ivory)" stroke="#FFFDF2" stroke-width=".8"/>
+  <circle cx="38" cy="38" r="5.2" fill="#101719" stroke="#647970" stroke-width=".8"/>
+  <circle cx="26" cy="38" r="5.2" fill="url(#ivory)" stroke="#FFFDF2" stroke-width=".8"/>
+</svg>

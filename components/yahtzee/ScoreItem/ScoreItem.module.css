@@ -1,0 +1,107 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  width: 100%;
+  min-height: 43px;
+  margin-bottom: 5px;
+  padding: var(--ui-space-6) 11px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #eae8df;
+  color: #687a70;
+  font: inherit;
+  font-size: var(--ui-font-size-12);
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.selectable {
+  border-color: #d9b580;
+  background: #f7ebd8;
+  color: #42584a;
+  cursor: pointer;
+  transition: background 150ms, border-color 150ms;
+}
+
+.selectable:hover,
+.selectable:focus-visible {
+  border-color: #c68549;
+  background: #f3d7af;
+  outline: none;
+}
+
+.scored {
+  background: #dce5dc;
+  color: #34594d;
+  font-weight: var(--ui-font-weight-bold);
+}
+
+.special {
+  background: #315f51;
+  color: #f8f6ea;
+  font-size: var(--ui-font-size-11);
+  font-weight: var(--ui-font-weight-bold);
+}
+
+.special .value {
+  background: #dcece0;
+  color: #21463a;
+}
+
+.sum {
+  background: #8ab59e;
+  color: #183e32;
+}
+
+.total {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+  background: #173f35;
+  font-size: var(--ui-font-size-15);
+}
+
+.total .value {
+  font-size: var(--ui-font-size-15);
+}
+
+.value {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  min-width: 32px;
+  height: 29px;
+  padding: 0 var(--ui-space-4);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.66);
+  color: #4a665a;
+  font-size: var(--ui-font-size-13);
+  font-weight: var(--ui-font-weight-extrabold);
+}
+
+.preview {
+  background: #e8be87;
+  color: #4f3924;
+}
+
+@media (max-width: 900px), (max-height: 600px) {
+  .row {
+    min-height: 24px;
+    margin-bottom: 0;
+    padding: 2px var(--ui-space-8) 2px var(--ui-space-6);
+    border-radius: 6px;
+    font-size: var(--ui-font-size-11);
+  }
+
+  .special { font-size: var(--ui-font-size-10); }
+  .total, .total .value { font-size: var(--ui-font-size-12); }
+
+  .value {
+    min-width: 26px;
+    height: calc(100% - 4px);
+    max-height: 29px;
+    font-size: var(--ui-font-size-12);
+  }
+}

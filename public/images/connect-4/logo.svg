@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="board" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4C7A6C"/>
+      <stop offset="1" stop-color="#2E564B"/>
+    </linearGradient>
+    <radialGradient id="red" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(-1.6 -1.8) scale(6)">
+      <stop stop-color="#F6A090"/>
+      <stop offset="1" stop-color="#E0604F"/>
+    </radialGradient>
+    <radialGradient id="yellow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(-1.6 -1.8) scale(6)">
+      <stop stop-color="#FBE3A3"/>
+      <stop offset="1" stop-color="#E8B94F"/>
+    </radialGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="#172A2C" stroke="#D6AA73" stroke-width="2"/>
+  <rect x="8" y="8" width="48" height="48" rx="7" fill="url(#board)" stroke="#A7C0AE" stroke-opacity=".55"/>
+  <g fill="#183137">
+    <circle cx="14" cy="14" r="4.6"/><circle cx="26" cy="14" r="4.6"/><circle cx="38" cy="14" r="4.6"/>
+    <circle cx="14" cy="26" r="4.6"/><circle cx="26" cy="26" r="4.6"/>
+    <circle cx="50" cy="26" r="4.6"/>
+    <circle cx="14" cy="38" r="4.6"/><circle cx="50" cy="38" r="4.6"/>
+    <circle cx="50" cy="50" r="4.6"/>
+  </g>
+  <g transform="translate(50 14)"><circle r="4.6" fill="url(#red)"/></g>
+  <g transform="translate(38 26)"><circle r="4.6" fill="url(#red)"/></g>
+  <g transform="translate(26 38)"><circle r="4.6" fill="url(#red)"/></g>
+  <g transform="translate(14 50)"><circle r="4.6" fill="url(#red)"/></g>
+  <g transform="translate(26 50)"><circle r="4.6" fill="url(#yellow)"/></g>
+  <g transform="translate(38 50)"><circle r="4.6" fill="url(#yellow)"/></g>
+  <g transform="translate(38 38)"><circle r="4.6" fill="url(#yellow)"/></g>
+</svg>

@@ -1,0 +1,79 @@
+.stepper {
+  margin: 22px 0 var(--ui-space-28);
+}
+
+.steps {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  flex: 1;
+  min-width: 0;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--ui-space-8);
+}
+
+.marker {
+  display: grid;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid #607c72;
+  border-radius: 50%;
+  background: #132d30;
+  color: #8fa89b;
+  font-size: var(--ui-font-size-11);
+  font-weight: var(--ui-font-weight-extrabold);
+}
+
+.marker svg { width: 10px; height: 10px; }
+
+.currentMarker {
+  border-color: var(--ui-color-accent);
+  background: var(--ui-color-accent);
+  color: #1d3836;
+}
+
+.completedMarker {
+  border-color: var(--ui-color-accent);
+  background: transparent;
+  color: var(--ui-color-accent);
+}
+
+.connector {
+  flex: 1;
+  height: 2px;
+  margin: 0 9px;
+  background: var(--ui-color-border);
+}
+
+.completedConnector {
+  background: var(--ui-color-accent);
+}
+
+.label {
+  display: block;
+  overflow: hidden;
+  color: #8fa89b;
+  font-size: var(--ui-font-size-10);
+  font-weight: var(--ui-font-weight-extrabold);
+  letter-spacing: .03em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.currentLabel {
+  color: #f0c894;
+}
+
+.completedLabel {
+  color: var(--ui-color-text-muted);
+}

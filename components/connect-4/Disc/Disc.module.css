@@ -1,0 +1,15 @@
+.disc {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .15), 0 2px 5px rgba(0, 0, 0, .3);
+}
+
+.red {
+  background: radial-gradient(circle at 35% 28%, #f6a090, #e0604f 75%);
+}
+
+.yellow {
+  background: radial-gradient(circle at 35% 28%, #fbe3a3, #e8b94f 75%);
+}

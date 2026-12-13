@@ -1,0 +1,47 @@
+.player {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-10);
+  min-width: 0;
+  padding: var(--ui-space-8);
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+.active {
+  border-color: #729283;
+  background: #294a44;
+}
+.disc {
+  width: 31px;
+  height: 31px;
+  flex-shrink: 0;
+}
+.text {
+  min-width: 0;
+}
+.text small,
+.text strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.text small {
+  margin-bottom: var(--ui-space-4);
+  color: #9ab5aa;
+  font-size: var(--ui-font-size-9);
+  font-weight: var(--ui-font-weight-extrabold);
+  letter-spacing: 0.12em;
+}
+.text strong {
+  font-size: var(--ui-font-size-14);
+}
+@media (max-width: 640px) {
+  .player {
+    padding: 5px;
+  }
+  .disc {
+    width: 25px;
+    height: 25px;
+  }
+}

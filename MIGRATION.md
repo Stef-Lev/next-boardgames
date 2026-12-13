@@ -87,22 +87,22 @@ been accounted for and the components intended for the unified app have
 stories in the two sections, and Storybook and relevant tests pass. Game
 integration follows the component catalog rather than preceding it.
 
-The shared `LinkCard` is the first component in the catalog. Yahtzee and
-Othello have the same numbered-card implementation; Battleship has a similar
-variant, while Connect 4 uses an icon and arrow. The remaining variants and
-components still need review and stories.
+The catalog now includes the shared UI primitives and the component inventory
+from each game, including Yahtzee's solo and CPU game components. Reusable
+dialogs, link cards, buttons, audio settings, color pickers, result overlays,
+and strategy tips live under `components/shared`, with props for game-specific
+content. Yahtzee is the reference for their shared presentation. Existing game-rule, CPU, and audio-preference tests
+were converted to Vitest. Game routes, multiplayer servers, socket tests, and
+end-to-end integration are still future work.
 
 ### Initial component comparison
 
-- Othello and Connect 4 have identical `Dialog` and `StrategyTip` component
-  source files; Yahtzee's dialog uses the same API with a different close
-  icon. Compare their CSS and behavior before consolidating.
-- All four have a `LinkCard`, but only Yahtzee and Othello have identical
-  component source. Preserve the icon-based Connect 4 variant and review
-  Battleship's differences.
-- Othello, Connect 4, and Battleship each have `AudioSettings` and
-  `GameResult` components with different implementations. Othello and
-  Connect 4 also have different `ColorPicker` and `GamePanel` implementations.
+- Shared `Dialog`, `LinkCard`, `Button`, `AudioSettings`, `GameResult`,
+  `ColorPicker`, and `StrategyTip` replace their duplicated game variants.
+  Link cards support numbered and icon variants; audio settings receive game
+  branding and callbacks while each game retains its own audio logic.
+- Othello and Connect 4 have different game-specific `GamePanel`
+  implementations.
 - Yahtzee and Connect 4 both have a `GameBoard`, but they represent different
   games and must not be merged merely because they share a name.
 - The inventory must also include components outside the top-level

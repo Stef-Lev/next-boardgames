@@ -1,0 +1,41 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: var(--ui-space-20);
+  border-radius: 12px;
+  background: rgba(16, 31, 40, 0.68);
+  backdrop-filter: blur(2px);
+  pointer-events: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ui-space-8);
+  max-width: calc(100% - 32px);
+  padding: var(--ui-space-16) var(--ui-space-24);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  background: rgba(22, 42, 46, 0.94);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+  color: var(--ui-color-text-strong);
+  text-align: center;
+}
+
+.card h2 {
+  margin: 0;
+  font-family: var(--ui-font-display);
+  font-size: clamp(24px, 5vw, 48px);
+}
+
+.card p {
+  margin: 0;
+  color: rgba(255, 250, 240, 0.82);
+  font-size: clamp(16px, 2vw, 22px);
+}
+
+.card strong { color: var(--ui-color-text-strong); font-size: 1.25em; }

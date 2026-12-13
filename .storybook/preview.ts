@@ -1,9 +1,10 @@
 import type { Preview } from "@storybook/nextjs-vite";
 import "../ui/tokens.css";
-import "../app/globals.css";
+import "./preview.css";
 
 const preview: Preview = {
   parameters: {
+    nextjs: { appDirectory: true },
     a11y: { test: "error" },
     controls: {
       matchers: {

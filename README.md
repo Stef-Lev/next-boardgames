@@ -24,14 +24,31 @@ npm run storybook
 npm run build-storybook
 ```
 
-Storybook runs at [http://localhost:6006](http://localhost:6006). The component
-catalog is just beginning: it currently contains the shared link card, not all
-the game components. All stories live in the root `stories` directory.
+Storybook runs at [http://localhost:6006](http://localhost:6006). The catalog
+contains shared UI elements and game-specific components from all four
+projects. Stories live in the root `stories` directory. Board and setup
+stories use local example state; they do not connect to multiplayer servers.
+Reusable components are in `components/shared`, with Yahtzee as the design
+reference and props for game-specific variations. Game-only components remain
+in their respective game folders.
+
+Components accept an optional `className` alongside their built-in styles.
+For `TextField` and `Select`, it styles the input or select; for `AudioSettings`,
+it styles the trigger, while `dialogClassName` styles the dialog. `CpuGame`
+forwards its class to its game board. `FleetSetup` uses a `display: contents`
+wrapper by default; override `display` when the wrapper itself needs a box.
+Normal CSS cascade and specificity determine which styles win.
+
+Storybook's **Main elements / Pages / Error page** includes 404 and 500
+examples. `ErrorPage` accepts custom content and actions; `ButtonLink` provides
+a button-styled navigation link. These are components and examples, not yet
+application error routes.
 
 Shared colors, typography, font sizes, weights, and spacing are defined as CSS
 custom properties in `ui/tokens.css`. They are loaded by the app and Storybook;
 see **Main elements / Foundations / Design tokens** in Storybook. They are
-available for future components without changing the existing page styles.
+used by shared and game-specific components without changing the existing
+homepage styles.
 
 ## Bringing the games together
 
@@ -39,13 +56,15 @@ The sibling projects use Next.js 16.4.6, React 19.3.1, TypeScript, the App
 Router, CSS Modules, and Socket.IO. They can be combined in one application,
 but their existing code cannot simply be copied without changes.
 
-A possible migration is to move one game at a time under routes such as
+A possible next step is to integrate one game at a time under routes such as
 `/yahtzee`, `/othello`, `/connect-4`, and `/battleship`, keeping each game's
 components, rules, and tests separate initially. Update its internal links,
-invite URLs, metadata, global styles, and public asset paths as it moves.
-Several projects have identically named assets such as `/logo.svg`; namespace
-them by game. Shared components and styling can be extracted after the games
-work together.
+invite URLs, metadata, and global styles as it moves. Components and the
+assets needed for their stories are already separated by game; the game
+routes and multiplayer servers have not been integrated.
+
+Battleship's music, hit, and sinking sound files are available in
+`public/audio/battleship` for the eventual game integration.
 
 Multiplayer needs special attention: all four games currently initialize a
 Socket.IO server from `/api/socket`, use the default Socket.IO transport path,

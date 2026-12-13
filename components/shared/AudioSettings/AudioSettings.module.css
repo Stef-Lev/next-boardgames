@@ -1,0 +1,81 @@
+.settingsButton, .settingsClose, .volumeMuteButton {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #627b79;
+  border-radius: 9px;
+  background: transparent;
+  color: #e4efea;
+  font: inherit;
+  cursor: pointer;
+}
+
+.settingsButton:hover, .settingsButton:focus-visible,
+.settingsClose:hover, .settingsClose:focus-visible,
+.volumeMuteButton:hover, .volumeMuteButton:focus-visible,
+.volumeMuteButton[aria-pressed="true"] { border-color: #e6b87b; color: #fff; }
+.settingsButton svg { width: 18px; height: 18px; }
+.settingsClose { width: 44px; height: 44px; font-size: 20px; }
+
+.settingsOverlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  overflow-y: auto;
+  padding: clamp(var(--ui-space-18), 4vw, var(--ui-space-48));
+  border: 0;
+  color: var(--ui-color-text);
+  background:
+    radial-gradient(ellipse at 12% 4%, #264d50 0, transparent 38%),
+    radial-gradient(ellipse at 90% 95%, #293b4b 0, transparent 40%),
+    var(--ui-color-background);
+}
+.settingsOverlay[open] { display: grid; grid-template-rows: auto 1fr; }
+.settingsHeader { display: flex; width: min(100%, 1080px); align-items: center; justify-content: space-between; margin: 0 auto; }
+.brand { display: flex; align-items: center; gap: var(--ui-space-12); text-decoration: none; }
+.brandIcon { width: 42px; height: 42px; flex-shrink: 0; }
+.brand small, .eyebrow {
+  display: block;
+  margin: 0;
+  color: var(--ui-color-accent-muted);
+  font-size: var(--ui-font-size-10);
+  font-weight: var(--ui-font-weight-extrabold);
+  letter-spacing: 0.17em;
+}
+.brand strong {
+  display: block;
+  margin: 2px 0 0;
+  color: var(--ui-color-text-strong);
+  font-family: var(--ui-font-display);
+  font-size: 28px;
+  line-height: 1;
+}
+.brand strong span { color: #dda86d; }
+.settingsContent {
+  width: min(100%, 560px);
+  align-self: center;
+  margin: var(--ui-space-40) auto;
+  padding: clamp(var(--ui-space-24), 5vw, var(--ui-space-48));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  background: rgba(25, 51, 58, 0.88);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+}
+.settingsContent h2 { margin: var(--ui-space-10) 0 var(--ui-space-8); color: var(--ui-color-text-strong); font-family: var(--ui-font-display); font-size: clamp(28px, 5vw, 38px); }
+.settingsDescription { margin: 0; color: #b7ccc2; font-size: var(--ui-font-size-14); }
+.volumeControls { display: grid; gap: var(--ui-space-28); margin-top: var(--ui-space-40); }
+.volumeControl { display: grid; gap: var(--ui-space-12); }
+.volumeLabel { display: flex; align-items: center; justify-content: space-between; color: var(--ui-color-text); font-size: var(--ui-font-size-15); font-weight: var(--ui-font-weight-bold); }
+.volumeControlRow { display: flex; align-items: center; gap: var(--ui-space-14); }
+.volumeMuteButton { width: 40px; height: 40px; flex: 0 0 40px; font-size: var(--ui-font-size-16); }
+.volumeControl input { width: 100%; min-width: 0; flex: 1; margin: 0; accent-color: #dda86d; cursor: pointer; }
+
+@media (max-width: 900px), (max-height: 600px) {
+  .settingsButton { width: 34px; height: 34px; }
+}

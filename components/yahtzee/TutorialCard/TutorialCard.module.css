@@ -1,0 +1,43 @@
+.card {
+  padding: clamp(var(--ui-space-18), 2.5vw, var(--ui-space-28));
+  border: 1px solid #fffdf6;
+  border-radius: 16px;
+  background: var(--ui-color-surface-light);
+  color: #314c42;
+}
+
+.light {
+  border-color: #fffdf6;
+  background: var(--ui-color-surface-light);
+  color: #314c42;
+}
+
+.dark {
+  border-color: var(--ui-color-border);
+  background: var(--ui-color-surface);
+  color: #e8f1ec;
+}
+
+.aboveTitle {
+  margin: 0;
+  color: #ac7850;
+  font-size: var(--ui-font-size-10);
+  font-weight: var(--ui-font-weight-extrabold);
+  letter-spacing: .17em;
+}
+
+.dark .aboveTitle {
+  color: var(--ui-color-accent-muted);
+}
+
+.card h2 {
+  margin: var(--ui-space-8) 0 var(--ui-space-14);
+  color: var(--ui-color-text-dark);
+  font-family: var(--ui-font-display);
+  font-size: clamp(22px, 2.5vw, 28px);
+  line-height: 1.15;
+}
+
+.dark h2 {
+  color: var(--ui-color-text-strong);
+}

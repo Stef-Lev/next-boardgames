@@ -1,0 +1,28 @@
+.heading {
+  margin: 0;
+  font-family: var(--ui-font-display);
+  font-size: var(--ui-font-size-heading);
+  font-weight: var(--ui-font-weight-bold);
+  line-height: 1.15;
+}
+
+.text {
+  margin: 0;
+  font-family: var(--ui-font-body);
+  line-height: var(--ui-line-height-body);
+}
+
+.body {
+  font-size: var(--ui-font-size-16);
+}
+
+.caption {
+  font-size: var(--ui-font-size-13);
+}
+
+.eyebrow {
+  font-size: var(--ui-font-size-12);
+  font-weight: var(--ui-font-weight-extrabold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}

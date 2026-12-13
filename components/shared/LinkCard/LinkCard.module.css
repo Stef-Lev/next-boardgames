@@ -1,13 +1,13 @@
 .card {
   display: flex;
   align-items: flex-start;
-  gap: 18px;
+  gap: var(--ui-space-18);
   min-height: 180px;
   padding: 26px;
-  border: 1px solid #536e65;
+  border: 1px solid var(--ui-color-border);
   border-radius: 16px;
-  background: #1d383b;
-  color: #f9f6ec;
+  background: var(--ui-color-surface);
+  color: var(--ui-color-text);
   text-decoration: none;
   transition: transform 150ms, border-color 150ms;
 }
@@ -15,13 +15,13 @@
 .card:hover,
 .card:focus-visible {
   transform: translateY(-4px);
-  border-color: #e5b47c;
+  border-color: var(--ui-color-accent);
 }
 
 .light {
-  border-color: #f5f2e9;
-  background: #f5f2e9;
-  color: #243f3d;
+  border-color: var(--ui-color-surface-light);
+  background: var(--ui-color-surface-light);
+  color: var(--ui-color-text-dark);
 }
 
 .orderNumber {
@@ -32,9 +32,9 @@
   flex-shrink: 0;
   border-radius: 12px;
   background: #34574c;
-  color: #e5b47c;
-  font-family: Georgia, serif;
-  font-weight: 700;
+  color: var(--ui-color-accent);
+  font-family: var(--ui-font-display);
+  font-weight: var(--ui-font-weight-bold);
 }
 
 .light .orderNumber {
@@ -42,16 +42,19 @@
   color: #8d5c37;
 }
 
+.orderNumber svg { width: 18px; height: 18px; }
+.arrow { width: 16px; height: 16px; align-self: center; }
+
 .content {
   display: grid;
   flex: 1;
-  gap: 10px;
+  gap: var(--ui-space-10);
 }
 
 .aboveTitle {
-  color: #d6aa73;
-  font-size: 9px;
-  font-weight: 800;
+  color: var(--ui-color-accent-muted);
+  font-size: var(--ui-font-size-9);
+  font-weight: var(--ui-font-weight-extrabold);
   letter-spacing: .15em;
 }
 
@@ -60,18 +63,18 @@
 }
 
 .content strong {
-  font-family: Georgia, serif;
-  font-size: 25px;
+  font-family: var(--ui-font-display);
+  font-size: var(--ui-font-size-25);
 }
 
 .subtitle {
-  color: #b7cfc2;
-  font-size: 13px;
+  color: var(--ui-color-text-muted);
+  font-size: var(--ui-font-size-13);
   line-height: 1.5;
 }
 
 .light .subtitle {
-  color: #61776c;
+  color: var(--ui-color-text-dark-muted);
 }
 
 @media (max-width: 640px) {

@@ -1,0 +1,36 @@
+.tip {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ui-space-14);
+  padding: clamp(var(--ui-space-18), 2.5vw, var(--ui-space-28));
+  border: 1px solid #fffdf6;
+  border-radius: 16px;
+  background: var(--ui-color-surface-light);
+}
+
+.number {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 10px;
+  background: #e9dcc8;
+  color: #8d5c37;
+  font-family: var(--ui-font-display);
+  font-weight: var(--ui-font-weight-bold);
+}
+
+.tip h3 {
+  margin: 0 0 var(--ui-space-6);
+  color: var(--ui-color-text-dark);
+  font-family: var(--ui-font-display);
+  font-size: 18px;
+}
+
+.tip p {
+  margin: 0;
+  color: var(--ui-color-text-dark-muted);
+  font-size: var(--ui-font-size-13);
+  line-height: 1.55;
+}

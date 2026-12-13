@@ -1,0 +1,35 @@
+.roomBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-16);
+  padding: var(--ui-space-18) clamp(var(--ui-space-24), 3vw, 42px);
+  border-bottom: 1px solid rgba(255, 255, 255, .09);
+  background: #1c3c3b;
+}
+
+.players { display: flex; flex-wrap: wrap; gap: var(--ui-space-10); }
+.player { display: grid; grid-template-columns: 1fr auto; gap: 3px var(--ui-space-12); min-width: 130px; padding: 9px var(--ui-space-12); border: 1px solid #57766a; border-radius: 9px; color: var(--ui-color-text); font-size: var(--ui-font-size-12); }
+.activePlayer { border-color: var(--ui-color-accent); background: rgba(229, 180, 124, .1); }
+.playerName { overflow-wrap: anywhere; font-weight: var(--ui-font-weight-bold); }
+.player strong { color: var(--ui-color-accent); }
+.player small { grid-column: 1 / -1; color: #adc8ba; font-size: var(--ui-font-size-10); }
+.difficulty { display: flex; align-items: center; gap: 9px; color: #b7d0bc; font-size: var(--ui-font-size-10); font-weight: var(--ui-font-weight-extrabold); letter-spacing: .14em; }
+.difficulty strong { color: var(--ui-color-accent); }
+.difficulty button { padding: 7px var(--ui-space-10); border: 1px solid #607c72; border-radius: 8px; background: transparent; color: #e4efea; font: inherit; letter-spacing: normal; cursor: pointer; }
+.difficulty button:hover, .difficulty button:focus-visible { border-color: var(--ui-color-accent); outline: none; }
+
+@media (max-width: 900px), (max-height: 600px) {
+  .roomBar { gap: 5px; padding: var(--ui-space-6) var(--ui-space-12); }
+  .players { width: 100%; flex-wrap: nowrap; gap: var(--ui-space-6); }
+  .player { flex: 1; min-width: 0; gap: 0 5px; padding: var(--ui-space-4) 7px; font-size: var(--ui-font-size-11); }
+  .playerName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .player small { font-size: var(--ui-font-size-9); }
+  .difficulty { width: 100%; justify-content: flex-end; font-size: var(--ui-font-size-9); }
+}
+
+@media (min-width: 540px) and (max-height: 600px) {
+  .players { width: auto; flex: 1; }
+  .difficulty { width: auto; }
+}

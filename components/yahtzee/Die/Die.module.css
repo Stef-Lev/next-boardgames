@@ -1,0 +1,95 @@
+.button {
+  --die-size: clamp(42px, 5vw, 70px);
+  width: var(--die-size);
+  height: var(--die-size);
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  outline: 3px solid transparent;
+  outline-offset: 5px;
+  cursor: pointer;
+}
+
+.button:disabled {
+  cursor: default;
+}
+
+.button:focus-visible {
+  outline-color: #fff;
+}
+
+.held,
+.held:focus-visible {
+  outline-color: #f1bd7f;
+}
+
+.animation,
+.dice {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.dice {
+  transition: transform 1s;
+}
+
+.side {
+  position: absolute;
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 17%;
+  border: 1px solid #e5dfd1;
+  border-radius: 18%;
+  background: #fffcf2;
+  box-shadow: inset 0 -3px 0 #e6e1d4, 0 5px 12px rgba(5, 25, 20, 0.2);
+  backface-visibility: hidden;
+}
+
+.pip {
+  width: 55%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #274c49;
+}
+
+.unrolled .side {
+  border-color: #9cb8aa;
+  background: #b6cbbd;
+  box-shadow: inset 0 -3px 0 #9fb8a9;
+}
+
+.unrolled .pip {
+  visibility: hidden;
+}
+
+.one { transform: translateZ(calc(var(--die-size) / 2)); }
+.two { transform: rotateY(-180deg) translateZ(calc(var(--die-size) / 2)); }
+.three { transform: rotateY(-90deg) translateZ(calc(var(--die-size) / 2)); }
+.four { transform: rotateX(90deg) translateZ(calc(var(--die-size) / 2)); }
+.five { transform: rotateX(-90deg) translateZ(calc(var(--die-size) / 2)); }
+.six { transform: rotateY(90deg) translateZ(calc(var(--die-size) / 2)); }
+
+.show1 { transform: rotateX(720deg) rotateZ(-720deg); }
+.show2 { transform: rotateX(-900deg) rotateZ(1080deg); }
+.show3 { transform: rotateY(810deg) rotateZ(720deg); }
+.show4 { transform: rotateX(-810deg) rotateZ(-1080deg); }
+.show5 { transform: rotateX(450deg) rotateZ(-720deg); }
+.show6 { transform: rotateY(-450deg) rotateZ(-1440deg); }
+
+@media (max-width: 900px) {
+  .button { --die-size: clamp(42px, 10vw, 70px); }
+}
+
+@media (max-width: 900px), (max-height: 600px) {
+  .button {
+    --die-size: var(--compact-die-size, clamp(36px, min(8svh, 14vw), 68px));
+    outline-offset: 3px;
+  }
+}

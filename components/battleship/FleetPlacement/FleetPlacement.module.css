@@ -1,0 +1,79 @@
+.fleet {
+  display: grid;
+  gap: var(--ui-space-14);
+  margin: var(--ui-space-20) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  min-width: 0;
+}
+.label {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ui-space-10);
+  margin-bottom: 5px;
+  font-size: var(--ui-font-size-11);
+}
+.label span {
+  color: #afc4b8;
+  font-size: var(--ui-font-size-10);
+}
+.shipButton,
+.placeholder {
+  display: block;
+  padding: var(--ui-space-4);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+}
+.shipButton {
+  cursor: grab;
+  touch-action: none;
+}
+.shipButton:hover,
+.shipButton[aria-pressed="true"] {
+  border-color: var(--ui-color-accent);
+  background: #294741;
+}
+.shipButton:active {
+  cursor: grabbing;
+}
+.shipButton svg,
+.placeholder svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.dragging {
+  opacity: 0.3;
+}
+.placeholder {
+  cursor: pointer;
+}
+.placeholder svg {
+  opacity: 0.25;
+}
+.placeholder:hover,
+.placeholder:focus-visible,
+.over {
+  border-color: var(--ui-color-accent);
+  background: #294741;
+}
+.over svg {
+  opacity: 0.6;
+}
+@media (max-width: 640px) {
+  .fleet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ui-space-6) var(--ui-space-4);
+    margin-top: 0;
+  }
+  .label {
+    display: none;
+  }
+  .shipButton,
+  .placeholder {
+    padding: 2px;
+  }
+}

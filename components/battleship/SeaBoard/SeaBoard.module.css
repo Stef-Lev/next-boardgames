@@ -1,0 +1,126 @@
+.boardFrame {
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+}
+.columnLabels {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  margin-left: 22px;
+  color: #afc4b8;
+  text-align: center;
+  font-size: var(--ui-font-size-10);
+}
+.boardRow {
+  display: flex;
+  margin-top: var(--ui-space-6);
+}
+.rowLabels {
+  display: grid;
+  width: 22px;
+  flex-shrink: 0;
+  grid-template-rows: repeat(10, 1fr);
+  color: #afc4b8;
+  font-size: var(--ui-font-size-10);
+}
+.rowLabels span {
+  display: grid;
+  place-items: center start;
+}
+.board {
+  position: relative;
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(10, 1fr);
+  overflow: hidden;
+  border: 1px solid #6aa9b3;
+  border-radius: 5px;
+  background: #246477;
+}
+.cell {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-width: 0;
+  padding: 0;
+  place-items: center;
+  border: 1px solid #b5dee52c;
+  border-radius: 0;
+  background: transparent;
+  color: white;
+  font-size: clamp(15px, 2.5vw, 25px);
+  line-height: 1;
+  cursor: crosshair;
+}
+.cell:not(:disabled):hover {
+  background: #e3f6ed55;
+}
+.cell:disabled {
+  cursor: default;
+}
+.cell:focus-visible {
+  z-index: 3;
+  outline-offset: -3px;
+}
+.hit {
+  background: rgb(0 0 0 / 14%);
+  color: #e5322d;
+}
+.hit span {
+  width: 42%;
+  max-width: 16px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 6px #e5322d99;
+  font-size: 0;
+}
+.miss {
+  background: #1d5668;
+  color: #fff;
+  font-weight: var(--ui-font-weight-extrabold);
+}
+.valid {
+  background: #a4d5a077;
+}
+.invalid {
+  background: #f27b7777;
+}
+.ship {
+  position: absolute;
+  z-index: 0;
+  padding: var(--ui-space-4);
+  pointer-events: none;
+}
+.ship svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.movableShip {
+  z-index: 2;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+.movableShip:hover,
+.selectedShip {
+  border-color: var(--ui-color-accent);
+  background: #e5b47c22;
+}
+.movableShip:active {
+  cursor: grabbing;
+}
+.draggingShip {
+  opacity: 0.3;
+}
+@media (max-width: 640px) {
+  .cell {
+    font-size: 20px;
+  }
+}

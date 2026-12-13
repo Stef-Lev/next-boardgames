@@ -1,0 +1,65 @@
+.picker {
+  margin-bottom: var(--ui-space-20);
+}
+
+.label {
+  margin: 0 0 var(--ui-space-8);
+  color: #d5e0d9;
+  font-size: var(--ui-font-size-9);
+  font-weight: var(--ui-font-weight-extrabold);
+  letter-spacing: .15em;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ui-space-10);
+}
+
+.option {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--ui-space-10);
+  padding: 11px var(--ui-space-12);
+  border: 1px solid var(--ui-color-border);
+  border-radius: 10px;
+  background: var(--ui-color-surface);
+  color: var(--ui-color-text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms, background 150ms;
+}
+
+.option[aria-pressed="true"] {
+  border-color: var(--ui-color-accent);
+  background: #25433f;
+}
+
+.option:hover,
+.option:focus-visible {
+  border-color: var(--ui-color-accent);
+  outline: none;
+}
+
+.disc {
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+}
+
+.optionText {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.optionText strong {
+  font-family: var(--ui-font-display);
+  font-size: var(--ui-font-size-16);
+}
+
+.optionText small {
+  color: var(--ui-color-text-muted);
+  font-size: var(--ui-font-size-10);
+}

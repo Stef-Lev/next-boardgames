@@ -1,0 +1,15 @@
+.card {
+  padding: var(--ui-space-24);
+  border: 1px solid var(--ui-color-border);
+  border-radius: 16px;
+}
+
+.dark {
+  background: var(--ui-color-surface);
+  color: var(--ui-color-text);
+}
+
+.light {
+  background: var(--ui-color-surface-light);
+  color: var(--ui-color-text-dark);
+}

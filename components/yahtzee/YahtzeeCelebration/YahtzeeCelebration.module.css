@@ -1,0 +1,70 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--ui-space-16);
+  background: radial-gradient(ellipse, rgba(17, 47, 39, 0.86), rgba(16, 31, 40, 0.65));
+  pointer-events: none;
+  animation: overlay 2.8s ease both;
+}
+
+.message {
+  display: grid;
+  justify-items: center;
+  gap: var(--ui-space-12);
+  color: #fff6d9;
+  text-align: center;
+  animation: entrance 850ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.message strong {
+  color: #ffdc97;
+  font-family: var(--ui-font-display);
+  font-size: clamp(48px, 13vw, 150px);
+  line-height: 1;
+  letter-spacing: .03em;
+  text-shadow: 0 3px 0 #a96a36, 0 8px 0 #603d2b, 0 0 35px rgba(255, 202, 109, .8);
+  animation: gleam 1.1s ease-in-out 2 alternate;
+}
+
+.sparkles {
+  color: #ffdc97;
+  font-size: clamp(24px, 5vw, 50px);
+  text-shadow: 0 0 24px #f4b65d;
+}
+
+.subtitle {
+  color: #fff6d9;
+  font-size: clamp(11px, 2vw, 18px);
+  font-weight: var(--ui-font-weight-extrabold);
+  letter-spacing: .3em;
+}
+
+@keyframes overlay {
+  0% { opacity: 0; }
+  12%, 78% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes entrance {
+  0% { opacity: 0; transform: scale(.65) rotate(-5deg); }
+  70% { opacity: 1; transform: scale(1.05) rotate(1deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes gleam {
+  from { text-shadow: 0 3px 0 #a96a36, 0 8px 0 #603d2b, 0 0 18px rgba(255, 202, 109, .5); }
+  to { text-shadow: 0 3px 0 #a96a36, 0 8px 0 #603d2b, 0 0 45px rgba(255, 202, 109, .95); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay { animation-name: reducedOverlay; }
+  .message, .message strong { animation: none; }
+}
+
+@keyframes reducedOverlay {
+  0%, 90% { opacity: 1; }
+  100% { opacity: 0; }
+}
