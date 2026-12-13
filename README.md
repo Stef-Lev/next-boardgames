@@ -5,15 +5,28 @@ and Battleship. The games have **not** been integrated yet.
 
 ## Getting started
 
-Requires Node.js 20.9 or newer.
+Requires Node.js 22.12 or newer within the 22.x line, or Node.js 24 or newer.
+This satisfies the application and development tooling requirements.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Run `npm run lint` and
-`npm run build` to validate the app.
+Open [http://localhost:3000](http://localhost:3000). Available checks and
+component tools:
+
+```bash
+npm run lint
+npm test
+npm run build
+npm run storybook
+npm run build-storybook
+```
+
+Storybook runs at [http://localhost:6006](http://localhost:6006). The component
+catalog is just beginning: it currently contains the shared link card, not all
+the game components. All stories live in the root `stories` directory.
 
 ## Bringing the games together
 
@@ -41,3 +54,6 @@ The current multiplayer implementations require a persistent Node.js server
 and WebSocket-capable proxy. Rooms are lost on restart; scaling across server
 instances requires suitable shared state and Socket.IO session routing. The
 starter app does not yet include multiplayer infrastructure.
+
+See the [migration plan](./MIGRATION.md) for the initial stages, proposed
+structure, and practices.

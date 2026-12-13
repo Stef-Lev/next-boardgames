@@ -1,0 +1,79 @@
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  min-height: 180px;
+  padding: 26px;
+  border: 1px solid #536e65;
+  border-radius: 16px;
+  background: #1d383b;
+  color: #f9f6ec;
+  text-decoration: none;
+  transition: transform 150ms, border-color 150ms;
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-4px);
+  border-color: #e5b47c;
+}
+
+.light {
+  border-color: #f5f2e9;
+  background: #f5f2e9;
+  color: #243f3d;
+}
+
+.orderNumber {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #34574c;
+  color: #e5b47c;
+  font-family: Georgia, serif;
+  font-weight: 700;
+}
+
+.light .orderNumber {
+  background: #e9dcc8;
+  color: #8d5c37;
+}
+
+.content {
+  display: grid;
+  flex: 1;
+  gap: 10px;
+}
+
+.aboveTitle {
+  color: #d6aa73;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+
+.light .aboveTitle {
+  color: #a76e45;
+}
+
+.content strong {
+  font-family: Georgia, serif;
+  font-size: 25px;
+}
+
+.subtitle {
+  color: #b7cfc2;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.light .subtitle {
+  color: #61776c;
+}
+
+@media (max-width: 640px) {
+  .card { min-height: 150px; }
+}
