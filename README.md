@@ -28,6 +28,11 @@ Storybook runs at [http://localhost:6006](http://localhost:6006). The component
 catalog is just beginning: it currently contains the shared link card, not all
 the game components. All stories live in the root `stories` directory.
 
+Shared colors, typography, font sizes, weights, and spacing are defined as CSS
+custom properties in `ui/tokens.css`. They are loaded by the app and Storybook;
+see **Main elements / Foundations / Design tokens** in Storybook. They are
+available for future components without changing the existing page styles.
+
 ## Bringing the games together
 
 The sibling projects use Next.js 16.4.6, React 19.3.1, TypeScript, the App

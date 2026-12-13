@@ -46,6 +46,12 @@ commands are documented. Adding the tools does not itself migrate the games.
 
 ## Stage 2: Shared components and Storybook
 
+Shared design tokens live in `ui/tokens.css` and are available to both the app
+and Storybook. The palette and scales draw on values found across the four
+games, with a 16px-equivalent base size; both existing body-font stacks are
+retained. Apply tokens as components are reviewed, and check contrast for
+each text and background combination.
+
 1. Compare components across all four projects, including their props,
    styling, keyboard and screen-reader behavior, and game-specific variants.
    Similar names do not guarantee interchangeable behavior.

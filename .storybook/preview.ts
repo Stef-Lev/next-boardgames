@@ -1,4 +1,5 @@
 import type { Preview } from "@storybook/nextjs-vite";
+import "../ui/tokens.css";
 import "../app/globals.css";
 
 const preview: Preview = {
