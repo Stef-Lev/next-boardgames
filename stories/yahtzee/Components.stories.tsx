@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { fn } from "storybook/test";
 import Die from "../../components/yahtzee/Die/Die";
@@ -40,11 +41,13 @@ function DieDemo() {
 }
 
 function GameBoardDemo() {
+  const t = useTranslations("yahtzee.examples");
+  const solo = useTranslations("yahtzee.solo");
   const [game, setGame] = useState(newGame);
   const finished = isGameOver(game);
   return (
-    <GameBoard game={game} scoreGame={game} canPlay={!finished} finished={finished} completionMessage="Game complete"
-      singlePlayer instructions="Roll up to three times, then choose a score."
+    <GameBoard game={game} scoreGame={game} canPlay={!finished} finished={finished} completionMessage={solo("complete")}
+      singlePlayer instructions={t("instructions")}
       onRoll={() => setGame((current) => roll(current, [1, 2, 3, 4, 5]))}
       onHold={(id) => setGame((current) => toggleHold(current, id))}
       onScore={(category) => setGame((current) => score(current, category))}
@@ -53,13 +56,50 @@ function GameBoardDemo() {
 }
 
 function CelebrationDemo() {
+  const t = useTranslations("yahtzee.examples");
   const [game, setGame] = useState(newGame);
   return (
     <>
-      <button type="button" onClick={() => setGame(roll(newGame(), [6, 6, 6, 6, 6]))}>Roll a Yahtzee</button>
+      <button type="button" onClick={() => setGame(roll(newGame(), [6, 6, 6, 6, 6]))}>{t("rollYahtzee")}</button>
       <YahtzeeCelebration game={game} />
     </>
   );
+}
+
+function ScoreItemsDemo() {
+  const t = useTranslations("yahtzee.scores");
+  const examples = useTranslations("yahtzee.examples");
+  return <div style={{ maxWidth: 400 }}>
+    <ScoreItem title={t("one")} value={3} />
+    <ScoreItem title={t("chance")} value={null} preview={15} onSelect={fn()} />
+    <ScoreItem title={examples("total")} value={42} variant="total" />
+  </div>;
+}
+
+function ScoreRulesDemo() {
+  const t = useTranslations("yahtzee.examples");
+  const scores = useTranslations("yahtzee.scores");
+  return <ScoreRuleList items={[
+    { category: "fullHouse", label: scores("fullHouse"), explanation: t("fullHouse") },
+    { icon: "bonus", label: t("upperBonus"), explanation: t("bonusExplanation") },
+  ]} />;
+}
+
+function SelectionDemo() {
+  const t = useTranslations("yahtzee.examples");
+  return <SelectionCard number="01" title={t("playSolo")} description={t("soloDescription")} onClick={fn()} />;
+}
+
+function StepsDemo() {
+  const t = useTranslations("yahtzee.examples");
+  return <Stepper ariaLabel={t("setup")} currentStep="mode" steps={[
+    { id: "mode", label: t("chooseMode") }, { id: "play", label: t("play") }, { id: "finish", label: t("results") },
+  ]} />;
+}
+
+function TutorialDemo() {
+  const t = useTranslations("yahtzee.examples");
+  return <TutorialCard aboveTitle={t("howToPlay")} title={t("rollDice")} mode="dark">{t("tutorial")}</TutorialCard>;
 }
 
 export const DieStory: Story = { name: "Die", render: () => <DieDemo /> };
@@ -76,20 +116,11 @@ export const Rematch: Story = {
 };
 export const ScoreItems: Story = {
   name: "ScoreItem",
-  render: () => (
-    <div style={{ maxWidth: 400 }}>
-      <ScoreItem title="Ones" value={3} />
-      <ScoreItem title="Chance" value={null} preview={15} onSelect={fn()} />
-      <ScoreItem title="Total" value={42} variant="total" />
-    </div>
-  ),
+  render: () => <ScoreItemsDemo />,
 };
 export const ScoreRules: Story = {
   name: "ScoreRuleList",
-  render: () => <ScoreRuleList items={[
-    { category: "fullHouse", label: "Full house", explanation: "Three of one number and two of another." },
-    { icon: "bonus", label: "Upper bonus", explanation: "Score at least 63 in the upper section." },
-  ]} />,
+  render: () => <ScoreRulesDemo />,
 };
 export const ScoreSymbols: Story = {
   name: "ScoreSymbol",
@@ -103,19 +134,15 @@ export const Scorecard: Story = {
 };
 export const Selection: Story = {
   name: "SelectionCard",
-  render: () => <SelectionCard number="01" title="Play solo" description="Play at your own pace." onClick={fn()} />,
+  render: () => <SelectionDemo />,
 };
 export const Steps: Story = {
   name: "Stepper",
-  render: () => <Stepper ariaLabel="Game setup" currentStep="mode" steps={[
-    { id: "mode", label: "Choose mode" }, { id: "play", label: "Play" }, { id: "finish", label: "Results" },
-  ]} />,
+  render: () => <StepsDemo />,
 };
 export const Tutorial: Story = {
   name: "TutorialCard",
-  render: () => <TutorialCard aboveTitle="HOW TO PLAY" title="Roll the dice" mode="dark">
-    Roll up to three times and hold the dice you want to keep.
-  </TutorialCard>,
+  render: () => <TutorialDemo />,
 };
 export const Celebration: Story = { name: "YahtzeeCelebration", render: () => <CelebrationDemo /> };
 export const Solo: Story = { name: "SoloGame", render: () => <SoloGame /> };

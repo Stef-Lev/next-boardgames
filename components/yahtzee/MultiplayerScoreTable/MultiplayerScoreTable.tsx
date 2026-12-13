@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   categories,
   lowerCategories,
@@ -12,22 +13,6 @@ import {
 } from "../../../lib/yahtzee/yahtzee";
 import ScoreSymbol, { type SummaryIconKind } from "../ScoreSymbol/ScoreSymbol";
 import styles from "./MultiplayerScoreTable.module.css";
-
-const labels: Record<Category, string> = {
-  one: "Ones",
-  two: "Twos",
-  three: "Threes",
-  four: "Fours",
-  five: "Fives",
-  six: "Sixes",
-  threeOAK: "Three of a kind",
-  fourOAK: "Four of a kind",
-  fullHouse: "Full house",
-  smallS: "Small straight",
-  largeS: "Large straight",
-  yahtzee: "Yahtzee",
-  chance: "Chance",
-};
 
 type PlayerScore = { game: Game };
 
@@ -51,6 +36,7 @@ type ScoreCellProps = {
 };
 
 function ScoreCell({ value, preview, categoryLabel, playerLabel, isOwnPlayer, isFlashing, onSelect }: ScoreCellProps) {
+  const t = useTranslations("yahtzee.scores");
   const scoreClass = isOwnPlayer
     ? styles.scoreValue
     : `${styles.scoreValue} ${styles.opponentScore}${isFlashing ? ` ${styles.flashOpponentScore}` : ""}`;
@@ -64,7 +50,7 @@ function ScoreCell({ value, preview, categoryLabel, playerLabel, isOwnPlayer, is
       <button
         className={`${scoreClass} ${styles.selectable}`}
         type="button"
-        aria-label={`Score ${categoryLabel} for ${playerLabel}: ${preview} points`}
+        aria-label={t("scoreFor", { category: categoryLabel, player: playerLabel, points: preview })}
         onClick={onSelect}
       >
         {preview}
@@ -72,24 +58,27 @@ function ScoreCell({ value, preview, categoryLabel, playerLabel, isOwnPlayer, is
     );
   }
 
-  return <span className={scoreClass} aria-label={`${categoryLabel}: not scored`}>–</span>;
+  return <span className={scoreClass} aria-label={t("notScored", { category: categoryLabel })}>–</span>;
 }
 
 function SummaryCell({ value, label, isOwnPlayer }: { value: number | null; label: string; isOwnPlayer: boolean }) {
+  const t = useTranslations("yahtzee.scores");
   const scoreClass = isOwnPlayer
     ? styles.scoreValue
     : `${styles.scoreValue} ${styles.opponentScore}`;
 
   return (
-    <span className={scoreClass} aria-label={value === null ? `${label}: unavailable` : `${label}: ${value}`}>
+    <span className={scoreClass} aria-label={value === null ? t("unavailable", { label }) : t("value", { label, value })}>
       {value ?? "–"}
     </span>
   );
 }
 
 export default function MultiplayerScoreTable({
-  ownPlayer, opponent, opponentLabel = "Opponent", options, onScore, className = "",
+  ownPlayer, opponent, opponentLabel, options, onScore, className = "",
 }: Props) {
+  const t = useTranslations("yahtzee.scores");
+  const otherLabel = opponentLabel ?? t("opponent");
   const [flashingCategory, setFlashingCategory] = useState<Category | null>(null);
   const previousOpponentScores = useRef<Scores | null>(null);
   const flashTimeout = useRef<number | null>(null);
@@ -129,8 +118,8 @@ export default function MultiplayerScoreTable({
       <ScoreCell
         value={game?.scores[category] ?? null}
         preview={isOwnPlayer ? options[category] : undefined}
-        categoryLabel={labels[category]}
-        playerLabel={isOwnPlayer ? "you" : opponentLabel.toLowerCase()}
+        categoryLabel={t(category)}
+        playerLabel={isOwnPlayer ? t("youLower") : otherLabel.toLowerCase()}
         isOwnPlayer={isOwnPlayer}
         isFlashing={!isOwnPlayer && category === flashingCategory}
         onSelect={isOwnPlayer && options[category] !== undefined ? () => onScore(category) : undefined}
@@ -144,8 +133,8 @@ export default function MultiplayerScoreTable({
     summaries: { label: string; icon: SummaryIconKind; ownValue: number; opponentValue: number | null }[],
   ) {
     return (
-      <section className={styles.section} aria-label={`${section} section`}>
-        <table className={styles.table} aria-label={`${section} section scores`}>
+      <section className={styles.section} aria-label={t("section", { section })}>
+        <table className={styles.table} aria-label={t("sectionScores", { section })}>
           <colgroup>
             <col className={styles.categoryColumn} />
             <col className={styles.playerColumn} />
@@ -153,17 +142,17 @@ export default function MultiplayerScoreTable({
           </colgroup>
           <thead>
             <tr>
-              <th scope="col"><span className={styles.visuallyHidden}>Category</span></th>
-              <th scope="col">You</th>
-              <th scope="col"><span className={styles.visuallyHidden}>{opponentLabel}</span></th>
+              <th scope="col"><span className={styles.visuallyHidden}>{t("category")}</span></th>
+              <th scope="col">{t("you")}</th>
+              <th scope="col"><span className={styles.visuallyHidden}>{otherLabel}</span></th>
             </tr>
           </thead>
           <tbody>
             {categories.map((category) => (
               <tr key={category}>
                 <th scope="row" className={styles.categoryCell}>
-                  <span className={styles.visuallyHidden}>{labels[category]}</span>
-                  <span className={styles.categoryText} aria-hidden="true">{labels[category]}</span>
+                  <span className={styles.visuallyHidden}>{t(category)}</span>
+                  <span className={styles.categoryText} aria-hidden="true">{t(category)}</span>
                   <span className={styles.categoryIcon} aria-hidden="true"><ScoreSymbol category={category} /></span>
                 </th>
                 <td>{renderScore(category, ownPlayer.game, true)}</td>
@@ -177,8 +166,8 @@ export default function MultiplayerScoreTable({
                   <span className={styles.categoryText} aria-hidden="true">{label}</span>
                   <span className={styles.categoryIcon} aria-hidden="true"><ScoreSymbol summary={icon} /></span>
                 </th>
-                <td><SummaryCell value={ownValue} label={`${label} for you`} isOwnPlayer /></td>
-                <td><SummaryCell value={opponentValue} label={`${label} for ${opponentLabel.toLowerCase()}`} isOwnPlayer={false} /></td>
+                <td><SummaryCell value={ownValue} label={t("forPlayer", { label, player: t("youLower") })} isOwnPlayer /></td>
+                <td><SummaryCell value={opponentValue} label={t("forPlayer", { label, player: otherLabel.toLowerCase() })} isOwnPlayer={false} /></td>
               </tr>
             ))}
           </tbody>
@@ -188,13 +177,13 @@ export default function MultiplayerScoreTable({
   }
 
   return (
-    <div className={`${styles.comparison} ${className}`} role="group" aria-label="Score comparison">
-      {renderSection("UPPER", upperCategories, [
-        { label: "Sum", icon: "sum", ownValue: ownTotals.upper, opponentValue: opponentTotals?.upper ?? null },
-        { label: "Bonus (63+)", icon: "bonus", ownValue: ownTotals.bonus, opponentValue: opponentTotals?.bonus ?? null },
+    <div className={`${styles.comparison} ${className}`} role="group" aria-label={t("comparison")}>
+      {renderSection(t("upperShort"), upperCategories, [
+        { label: t("sum"), icon: "sum", ownValue: ownTotals.upper, opponentValue: opponentTotals?.upper ?? null },
+        { label: t("bonus"), icon: "bonus", ownValue: ownTotals.bonus, opponentValue: opponentTotals?.bonus ?? null },
       ])}
-      {renderSection("LOWER", lowerCategories, [
-        { label: "Yahtzee bonus", icon: "yahtzeeBonus", ownValue: ownPlayer.game.yahtzeeBonus, opponentValue: opponent?.game.yahtzeeBonus ?? null },
+      {renderSection(t("lowerShort"), lowerCategories, [
+        { label: t("yahtzeeBonus"), icon: "yahtzeeBonus", ownValue: ownPlayer.game.yahtzeeBonus, opponentValue: opponent?.game.yahtzeeBonus ?? null },
       ])}
     </div>
   );

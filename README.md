@@ -50,6 +50,29 @@ see **Main elements / Foundations / Design tokens** in Storybook. They are
 used by shared and game-specific components without changing the existing
 homepage styles.
 
+## Translations
+
+The app and Storybook use `next-intl` with English as the only active locale;
+there is no language selector or locale-specific routing yet. English copy for
+the current app and migrated components is in `messages/shared/en.json` and
+`messages/<game>/en.json` (using `connect-4` for the folder). The combined
+namespaces are defined in `i18n/messages.ts`; the Connect 4 namespace is
+`connect4`. Storybook-only sample copy is also catalogued. Developer-facing
+story names and fixture player names are not product translations.
+
+Use `useTranslations` in components and `getTranslations` in server functions.
+Keep sentences, including accessibility labels, in the catalog and use ICU
+arguments for dynamic values instead of concatenating translated fragments.
+Game model identifiers and multiplayer protocol values must remain stable.
+Tests rendering translated components need a provider; `test-utils/intl.tsx`
+provides an English wrapper that fails on missing messages.
+
+To add another language later, create matching catalogs, expand the locale type,
+and update `i18n/request.ts` and the message loading to select the appropriate
+locale. Update the Storybook provider and its static example arguments as well.
+Locale selection, routing, and translations for game pages not yet migrated
+will need to be implemented as part of that work.
+
 ## Bringing the games together
 
 The sibling projects use Next.js 16.4.6, React 19.3.1, TypeScript, the App

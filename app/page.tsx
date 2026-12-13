@@ -1,26 +1,26 @@
-const games = [
-  { name: "Yahtzee", description: "Roll the dice and build your best score." },
-  { name: "Othello", description: "Outflank your opponent, one move at a time." },
-  { name: "Connect 4", description: "Line up four discs before your opponent does." },
-  { name: "Battleship", description: "Position your fleet and find the enemy ships." },
-];
+import { useTranslations } from "next-intl";
 
 export default function Home() {
+  const t = useTranslations("shared.home");
+  const yahtzee = useTranslations("yahtzee");
+  const othello = useTranslations("othello");
+  const connect4 = useTranslations("connect4");
+  const battleship = useTranslations("battleship");
+  const games = [yahtzee, othello, connect4, battleship].map((game) => ({
+    name: game("name"), description: game("homeDescription"),
+  }));
   return (
     <main className="container">
       <header className="intro">
-        <p className="eyebrow">A collection in the making</p>
-        <h1>Board games, together.</h1>
-        <p>
-          One place for four games. The collection is being built; the games
-          are not yet playable here.
-        </p>
+        <p className="eyebrow">{t("eyebrow")}</p>
+        <h1>{t("title")}</h1>
+        <p>{t("description")}</p>
       </header>
 
       <section aria-labelledby="games-heading">
         <div className="section-heading">
-          <h2 id="games-heading">The collection</h2>
-          <span>Coming soon</span>
+          <h2 id="games-heading">{t("collection")}</h2>
+          <span>{t("comingSoon")}</span>
         </div>
         <ul className="games">
           {games.map((game, index) => (
@@ -28,7 +28,7 @@ export default function Home() {
               <span className="game-number">0{index + 1}</span>
               <h3>{game.name}</h3>
               <p>{game.description}</p>
-              <span className="status">Not yet integrated</span>
+              <span className="status">{t("notIntegrated")}</span>
             </li>
           ))}
         </ul>

@@ -1,0 +1,44 @@
+{
+  "name": "Connect 4",
+  "brandName": "CONNECT 4",
+  "caption": "THE FOUR-IN-A-ROW CLASSIC",
+  "homeDescription": "Line up four discs before your opponent does.",
+  "examples": {
+    "playTogether": "PLAY TOGETHER",
+    "chooseColumn": "Choose a column",
+    "howToPlay": "HOW TO PLAY",
+    "red": "Red",
+    "yellow": "Yellow",
+    "takeTurns": "Take turns",
+    "drop": "Drop a disc in any available column.",
+    "intro": "Connect four discs to win.",
+    "instructions": "Take turns dropping discs into the board."
+  },
+  "board": {
+    "drop": "Drop disc in column {column}",
+    "label": "Connect 4 board",
+    "red": "red",
+    "yellow": "yellow",
+    "empty": "empty",
+    "cell": "Row {row}, column {column}: {state}. Drop in column {column}"
+  },
+  "panel": {
+    "newGame": "New game",
+    "leave": "Leave",
+    "gameLabel": "Connect 4 game",
+    "versus": "VS",
+    "leaveTitle": "Leave this game?",
+    "newGameTitle": "Start a new game?",
+    "leaveDescription": "You can rejoin your room with its code while it is still open.",
+    "newGameDescription": "Your current game will be discarded.",
+    "cancel": "Keep playing",
+    "confirmLeave": "Leave game",
+    "confirmNew": "Start new game"
+  },
+  "player": {
+    "red": "RED",
+    "yellow": "YELLOW",
+    "you": "{color} · YOU"
+  },
+  "back": "Back to home"
+}

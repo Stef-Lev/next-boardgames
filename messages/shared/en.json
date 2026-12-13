@@ -1,0 +1,83 @@
+{
+  "metadata": {
+    "title": "Board Games",
+    "description": "A home for your favorite board games."
+  },
+  "home": {
+    "eyebrow": "A collection in the making",
+    "title": "Board games, together.",
+    "description": "One place for four games. The collection is being built; the games are not yet playable here.",
+    "collection": "The collection",
+    "comingSoon": "Coming soon",
+    "notIntegrated": "Not yet integrated"
+  },
+  "audio": {
+    "title": "Audio settings",
+    "close": "Close settings",
+    "home": "{game} home",
+    "preferences": "PREFERENCES",
+    "description": "Adjust the music and game sounds to your liking.",
+    "music": "Music",
+    "effects": "Sound effects",
+    "muteMusic": "Mute music",
+    "unmuteMusic": "Unmute music",
+    "muteEffects": "Mute sound effects",
+    "unmuteEffects": "Unmute sound effects",
+    "percentage": "{volume}%"
+  },
+  "dialog": {
+    "close": "Close dialog"
+  },
+  "result": {
+    "win": "You win",
+    "lose": "You lose",
+    "draw": "Draw"
+  },
+  "error": {
+    "code": "Error {code}",
+    "notFoundTitle": "This page is off the board.",
+    "notFoundDescription": "We couldn't find the page you're looking for. Head home and choose your next game.",
+    "serverTitle": "Something went wrong.",
+    "serverDescription": "We couldn't load this page. Please try again or return to the home page.",
+    "home": "Back to home",
+    "retry": "Try again"
+  },
+  "colorPicker": {
+    "option": "{name}. {hint}",
+    "label": "Choose your color",
+    "first": "You move first",
+    "second": "You move second"
+  },
+  "examples": {
+    "tipTitle": "Plan ahead",
+    "tipDescription": "Look for your next opportunity.",
+    "linkEyebrow": "JUST YOU & THE CPU",
+    "linkTitle": "Play solo",
+    "linkSubtitle": "Put your strategy to the test against the CPU.",
+    "playerName": "Player name",
+    "nameHint": "This name is shown to your opponent.",
+    "namePlaceholder": "Enter your name",
+    "difficulty": "Difficulty",
+    "openDialog": "Open dialog",
+    "primary": "Primary",
+    "secondary": "Secondary",
+    "text": "Text",
+    "disabled": "Disabled",
+    "link": "Link",
+    "nameError": "Enter a player name.",
+    "game": "Game",
+    "gameError": "Choose a game.",
+    "chooseOne": "Choose one",
+    "roomCode": "Room code",
+    "darkCard": "Dark card",
+    "lightCard": "Light card",
+    "gather": "Gather around the board.",
+    "chooseNext": "Choose your next game.",
+    "gameNight": "Game night",
+    "chooseGame": "Choose a game",
+    "playClassic": "Play a classic with friends.",
+    "available": "Available games will appear here.",
+    "customStyles": "Custom styles",
+    "customButton": "Customized button"
+  }
+}

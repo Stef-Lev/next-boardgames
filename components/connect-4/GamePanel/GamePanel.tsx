@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faRightFromBracket, faRotateRight } from "@fortawesome/free-solid-svg-icons";
@@ -38,6 +39,8 @@ type Props = {
 export default function GamePanel({
   eyebrow, title, status, game, names, you, disabled, confirmLeave = false, headerActions, side, children, onMove, onNewGame, onLeave, className = "",
 }: Props) {
+  const t = useTranslations("connect4.panel");
+  const gameText = useTranslations("connect4");
   const router = useRouter();
   const [pending, setPending] = useState<PendingAction | null>(null);
   const outcome = getOutcome(game, you);
@@ -62,9 +65,9 @@ export default function GamePanel({
           <Brand />
           <div className={styles.actions}>
             {headerActions}
-            {onNewGame && <Button variant="secondary" onClick={() => request("new-game")}><FontAwesomeIcon icon={faRotateRight} aria-hidden="true" /> <span className={styles.label}>New game</span></Button>}
-            <Button variant="secondary" onClick={() => request("leave")}><FontAwesomeIcon icon={faRightFromBracket} aria-hidden="true" /> <span className={styles.label}>Leave</span></Button>
-            <AudioSettings gameName="Connect 4" gameCaption="THE FOUR-IN-A-ROW CLASSIC" logoSrc="/images/connect-4/logo.svg"
+            {onNewGame && <Button variant="secondary" onClick={() => request("new-game")}><FontAwesomeIcon icon={faRotateRight} aria-hidden="true" /> <span className={styles.label}>{t("newGame")}</span></Button>}
+            <Button variant="secondary" onClick={() => request("leave")}><FontAwesomeIcon icon={faRightFromBracket} aria-hidden="true" /> <span className={styles.label}>{t("leave")}</span></Button>
+            <AudioSettings gameName={gameText("name")} gameCaption={gameText("caption")} logoSrc="/images/connect-4/logo.svg"
               musicVolume={preferences.musicVolume} effectsVolume={preferences.effectsVolume}
               onMusicVolumeChange={(volume) => updateVolume("music", volume)}
               onEffectsVolumeChange={(volume) => updateVolume("effects", volume)}
@@ -77,10 +80,10 @@ export default function GamePanel({
           <h1>{title}</h1>
         </div>
         <div className={`${styles.layout} ${side ? "" : styles.single}`}>
-          <section className={styles.card} aria-label="Connect 4 game">
+          <section className={styles.card} aria-label={t("gameLabel")}>
             <div className={styles.players}>
               <PlayerCard color={1} name={names[0]} isYou={you === 1} active={game.turn === 1 && !outcome} />
-              <span className={styles.versus}>VS</span>
+              <span className={styles.versus}>{t("versus")}</span>
               <PlayerCard color={2} name={names[1]} isYou={you === 2} active={game.turn === 2 && !outcome} />
             </div>
             <p className={styles.status} aria-live="polite">{status}</p>
@@ -95,12 +98,12 @@ export default function GamePanel({
       </div>
       <Dialog
         open={pending !== null}
-        title={pending === "leave" ? "Leave this game?" : "Start a new game?"}
-        description={pending === "leave" && confirmLeave ? "You can rejoin your room with its code while it is still open." : "Your current game will be discarded."}
+        title={t(pending === "leave" ? "leaveTitle" : "newGameTitle")}
+        description={t(pending === "leave" && confirmLeave ? "leaveDescription" : "newGameDescription")}
         onClose={() => setPending(null)}
         actions={
           <>
-            <button type="button" onClick={() => setPending(null)}>Keep playing</button>
+            <button type="button" onClick={() => setPending(null)}>{t("cancel")}</button>
             <button
               type="button"
               data-variant="primary"
@@ -110,7 +113,7 @@ export default function GamePanel({
                 if (action) perform(action);
               }}
             >
-              {pending === "leave" ? "Leave game" : "Start new game"}
+              {t(pending === "leave" ? "confirmLeave" : "confirmNew")}
             </button>
           </>
         }

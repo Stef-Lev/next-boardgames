@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { fn } from "storybook/test";
 import Brand from "../../components/connect-4/Brand/Brand";
@@ -26,15 +27,25 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 function BoardDemo({ panel = false }: { panel?: boolean }) {
+  const t = useTranslations("connect4.examples");
+  const gameText = useTranslations("connect4");
   const [game, setGame] = useState(newGame);
   const disabled = game.winner !== null || game.draw;
   const move = (column: number) => setGame((current) => playMove(current, column));
   if (panel) {
-    return <GamePanel eyebrow="PLAY TOGETHER" title="Connect 4" status="Choose a column"
+    return <GamePanel eyebrow={t("playTogether")} title={gameText("name")} status={t("chooseColumn")}
       game={game} names={["Alex", "Jamie"]} you={1} disabled={disabled}
       onMove={move} onNewGame={() => setGame(newGame())} onLeave={fn()} />;
   }
   return <GameBoard game={game} disabled={disabled} onMove={move} />;
+}
+
+function InformationDemo({ page = false }: { page?: boolean }) {
+  const t = useTranslations("connect4.examples");
+  const gameText = useTranslations("connect4");
+  return page
+    ? <PageCard eyebrow={t("howToPlay")} title={gameText("name")} intro={t("intro")}>{t("instructions")}</PageCard>
+    : <InfoCard eyebrow={t("howToPlay")} title={t("takeTurns")}>{t("drop")}</InfoCard>;
 }
 
 export const Branding: Story = { name: "Brand", render: () => <Brand /> };
@@ -49,13 +60,11 @@ export const Board: Story = { name: "GameBoard", render: () => <BoardDemo /> };
 export const Panel: Story = { name: "GamePanel", render: () => <BoardDemo panel /> };
 export const Information: Story = {
   name: "InfoCard",
-  render: () => <InfoCard eyebrow="HOW TO PLAY" title="Take turns">Drop a disc in any available column.</InfoCard>,
+  render: () => <InformationDemo />,
 };
 export const InformationPage: Story = {
   name: "PageCard",
-  render: () => <PageCard eyebrow="HOW TO PLAY" title="Connect 4" intro="Connect four discs to win.">
-    Take turns dropping discs into the board.
-  </PageCard>,
+  render: () => <InformationDemo page />,
 };
 export const Player: Story = {
   name: "PlayerCard",

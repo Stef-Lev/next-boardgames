@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import AudioSettings from "../../shared/AudioSettings/AudioSettings";
 import Dialog from "../../shared/Dialog/Dialog";
 import GameResult from "../../shared/GameResult/GameResult";
@@ -93,6 +94,9 @@ type Props = {
 export default function GamePanel({
   board, turn, moves, blackName, whiteName, playerColor, status, busy = false, lastMove, inviteCode, difficulty, onMove, onNewGame, onDifficultyChange, className = "",
 }: Props) {
+  const t = useTranslations("othello.panel");
+  const gameText = useTranslations("othello");
+  const difficultyText = useTranslations("othello.difficulty");
   const router = useRouter();
   const [pendingAction, setPendingAction] = useState<PendingAction | null>(null);
   const [audioPreferences, setAudioPreferences] = useState(loadAudioPreferences);
@@ -214,21 +218,21 @@ export default function GamePanel({
   }
 
   const dialogTitle = pendingAction === "difficulty"
-    ? "Change CPU difficulty?"
+    ? t("changeDifficulty")
     : pendingAction === "leave"
-      ? inviteCode ? "Leave this room?" : "Leave this game?"
-      : "Start a new game?";
+      ? inviteCode ? t("leaveRoomTitle") : t("leaveGameTitle")
+      : t("newGameTitle");
   const dialogDescription = pendingAction === "leave" && inviteCode
-    ? "Your opponent will see you as disconnected. You can rejoin using the room code."
+    ? t("leaveRoomDescription")
     : pendingAction === "new-game"
-      ? "Your current game will be discarded."
-      : "Your current game progress will be lost.";
-  const cancelLabel = pendingAction === "leave" && inviteCode ? "Stay in room" : "Keep playing";
+      ? t("newGameDescription")
+      : t("progressLost");
+  const cancelLabel = t(pendingAction === "leave" && inviteCode ? "stay" : "keepPlaying");
   const confirmLabel = pendingAction === "difficulty"
-    ? "Choose difficulty"
+    ? t("chooseDifficulty")
     : pendingAction === "leave"
-      ? inviteCode ? "Leave room" : "Leave game"
-      : "Start new game";
+      ? inviteCode ? t("leaveRoom") : t("leaveGame")
+      : t("startNewGame");
 
   return (
     <main className={`${styles.page} ${className}`}>
@@ -238,14 +242,14 @@ export default function GamePanel({
         <header className={styles.header}>
           <Link className={styles.brand} href="/">
             <Image className={styles.brandMark} src="/images/othello/logo.svg" alt="" width={42} height={42} />
-            <span><small>THE STRATEGY CLASSIC</small><strong>Othello<span>.</span></strong></span>
+            <span><small>{gameText("caption")}</small><strong>{gameText("name")}<span>.</span></strong></span>
           </Link>
           <div className={styles.headerActions}>
-            {onDifficultyChange && <button className={styles.secondaryButton} onClick={() => requestAction("difficulty")} type="button">Change level</button>}
-            {onNewGame && <button className={styles.secondaryButton} onClick={() => requestAction("new-game")} type="button">New game</button>}
-            <button className={styles.secondaryButton} onClick={() => requestAction("leave")} type="button">Leave game</button>
+            {onDifficultyChange && <button className={styles.secondaryButton} onClick={() => requestAction("difficulty")} type="button">{t("changeLevel")}</button>}
+            {onNewGame && <button className={styles.secondaryButton} onClick={() => requestAction("new-game")} type="button">{t("newGame")}</button>}
+            <button className={styles.secondaryButton} onClick={() => requestAction("leave")} type="button">{t("leaveGame")}</button>
             <AudioSettings
-              gameName="Othello" gameCaption="THE STRATEGY CLASSIC" logoSrc="/images/othello/logo.svg"
+              gameName={gameText("name")} gameCaption={gameText("caption")} logoSrc="/images/othello/logo.svg"
               musicVolume={musicVolume}
               effectsVolume={effectsVolume}
               onMusicVolumeChange={updateMusicVolume}
@@ -257,32 +261,32 @@ export default function GamePanel({
           </div>
         </header>
         <div className={styles.game}>
-          <section className={styles.playArea} aria-label="Othello game">
+          <section className={styles.playArea} aria-label={t("gameLabel")}>
             <div className={styles.gameHeading}>
               <div className={styles.gameTitle}>
-                <p className={styles.eyebrow}>THE BOARD IS YOURS</p>
-                <h1>Think ahead.</h1>
+                <p className={styles.eyebrow}>{t("eyebrow")}</p>
+                <h1>{t("heading")}</h1>
               </div>
               <div className={styles.gameMeta}>
                 <p className={styles.status} aria-live="polite">
-                  {outcome === "win" ? "You win! The board is yours." : outcome === "lose" ? "You lose this round." : outcome === "draw" ? "The game is a draw." : status}
+                  {outcome ? t(outcome) : status}
                 </p>
-                {difficulty && <p className={styles.difficulty}>CPU LEVEL <strong>{difficulty}</strong></p>}
+                {difficulty && <p className={styles.difficulty}>{t("cpuLevel")} <strong>{difficultyText(difficulty)}</strong></p>}
                 {inviteCode && (
-                  <p className={styles.inviteCode}>INVITE CODE <strong>{inviteCode}</strong><span>Share this with your opponent.</span></p>
+                  <p className={styles.inviteCode}>{t("inviteCode")} <strong>{inviteCode}</strong><span>{t("share")}</span></p>
                 )}
               </div>
             </div>
             <div className={styles.players}>
               <div className={`${styles.player} ${turn === 1 ? styles.active : ""}`}>
                 <span className={`${styles.playerDisc} ${styles.blackDisc}`} />
-                <span className={styles.playerName}><small>BLACK</small><strong>{blackName}</strong></span>
+                <span className={styles.playerName}><small>{t("black")}</small><strong>{blackName}</strong></span>
                 <strong className={styles.score}>{blackScore}</strong>
               </div>
-              <span className={styles.vs}>VS</span>
+              <span className={styles.vs}>{t("versus")}</span>
               <div className={`${styles.player} ${turn === 2 ? styles.active : ""}`}>
                 <span className={`${styles.playerDisc} ${styles.whiteDisc}`} />
-                <span className={styles.playerName}><small>WHITE</small><strong>{whiteName}</strong></span>
+                <span className={styles.playerName}><small>{t("white")}</small><strong>{whiteName}</strong></span>
                 <strong className={styles.score}>{whiteScore}</strong>
               </div>
             </div>
@@ -290,18 +294,18 @@ export default function GamePanel({
               <OthelloBoard board={board} moves={moves} disabled={busy || turn === null} lastMove={lastMove} onMove={handleMove} />
               {outcome && <GameResult outcome={outcome} />}
             </div>
-            <p className={styles.boardNote}>Tap a glowing square to place your disc and flip the line.</p>
+            <p className={styles.boardNote}>{t("boardNote")}</p>
           </section>
           <aside className={styles.sidePanel}>
-            <p className={styles.eyebrow}>HOW TO WIN</p>
-            <h2>More discs.<br />Better position.</h2>
-            <p>Place a disc to trap your opponent’s pieces between yours. Every trapped disc flips to your color.</p>
+            <p className={styles.eyebrow}>{t("rulesEyebrow")}</p>
+            <h2>{t("rulesTitleFirst")}<br />{t("rulesTitleSecond")}</h2>
+            <p>{t("rulesDescription")}</p>
             <div className={styles.rule}>
-              <span>01</span><p>Black moves first. Take turns placing one disc.</p>
-              <span>02</span><p>You must flip at least one opponent disc to play.</p>
-              <span>03</span><p>If no move is possible, your turn is skipped.</p>
+              <span>01</span><p>{t("rule1")}</p>
+              <span>02</span><p>{t("rule2")}</p>
+              <span>03</span><p>{t("rule3")}</p>
             </div>
-            <div className={styles.winNote}>The game ends when neither player can move. Most discs wins.</div>
+            <div className={styles.winNote}>{t("winNote")}</div>
           </aside>
         </div>
       </div>

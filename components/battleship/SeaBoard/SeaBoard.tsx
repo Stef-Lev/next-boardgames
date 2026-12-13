@@ -1,4 +1,5 @@
 import { useDraggable, useDroppable } from "@dnd-kit/core";
+import { useTranslations } from "next-intl";
 import type { RefObject } from "react";
 import { cells, coordinate, isSunk, samePosition, SIZE, type Board, type Position, type Ship } from "../../../lib/battleship/battleship";
 import ShipIcon from "../ShipIcon/ShipIcon";
@@ -28,12 +29,15 @@ function shipStyle(ship: Ship) {
 }
 
 function MovableShip({ ship, selected, onSelect }: { ship: Ship; selected: boolean; onSelect?: (name: string) => void }) {
+  const t = useTranslations("battleship.seaBoard");
+  const ships = useTranslations("battleship.ships");
+  const orientations = useTranslations("battleship.orientation");
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({ id: ship.name, data: { source: "board" } });
   return (
     <button ref={setNodeRef} {...attributes} {...listeners} type="button"
       className={`${styles.ship} ${styles.movableShip} ${selected ? styles.selectedShip : ""} ${isDragging ? styles.draggingShip : ""}`}
       style={shipStyle(ship)} onClick={() => onSelect?.(ship.name)}
-      aria-label={`${ship.name}, placed at ${coordinate(ship.start)}, ${ship.orientation}`}
+      aria-label={t("placedShip", { name: ships(ship.name), position: coordinate(ship.start), orientation: orientations(ship.orientation) })}
       aria-pressed={selected}>
       <ShipIcon name={ship.name} vertical={ship.orientation === "vertical"} />
     </button>
@@ -49,6 +53,8 @@ function BoardCell({ position, board, reveal, disabled, onSelect, placement, pre
   placement: boolean;
   preview?: Props["preview"];
 }) {
+  const t = useTranslations("battleship.seaBoard");
+  const ships = useTranslations("battleship.ships");
   const { setNodeRef } = useDroppable({
     id: `cell-${position.row}-${position.col}`,
     data: { position },
@@ -57,10 +63,19 @@ function BoardCell({ position, board, reveal, disabled, onSelect, placement, pre
   const shot = board.shots.find((item) => samePosition(item, position));
   const ship = board.ships.find((item) => (reveal || isSunk(item, board.shots)) && cells(item).some((cell) => samePosition(cell, position)));
   const isPreview = preview?.cells.some((cell) => samePosition(cell, position));
+  const location = coordinate(position);
+  const shotLabel = shot ? t(shot.hit ? "hit" : "miss") : "";
+  const shipLabel = ship ? ships(ship.name) : "";
+  const sunk = ship ? isSunk(ship, board.shots) : false;
+  const label = ship
+    ? sunk
+      ? shot ? t("shotSunkShip", { position: location, shot: shotLabel, name: shipLabel }) : t("sunkShip", { position: location, name: shipLabel })
+      : shot ? t("shotShip", { position: location, shot: shotLabel, name: shipLabel }) : t("ship", { position: location, name: shipLabel })
+    : shot ? t("shot", { position: location, shot: shotLabel }) : location;
   return (
     <button ref={setNodeRef} type="button" className={`${styles.cell} ${shot?.hit ? styles.hit : shot ? styles.miss : ""} ${isPreview ? preview?.valid ? styles.valid : styles.invalid : ""}`}
       disabled={disabled || !!shot} onClick={() => onSelect?.(position)}
-      aria-label={`${coordinate(position)}${shot ? shot.hit ? ", hit" : ", miss" : ""}${ship ? `, ${ship.name}${isSunk(ship, board.shots) ? ", sunk" : ""}` : ""}`}>
+      aria-label={label}>
       {shot && <span aria-hidden="true">{shot.hit ? "•" : "×"}</span>}
     </button>
   );

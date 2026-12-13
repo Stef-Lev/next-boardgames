@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -94,6 +95,8 @@ export default function GameBoard({
   game, scoreGame, canPlay, finished, completionMessage, singlePlayer = false, instructions,
   onRoll, onHold, onScore, onReset, onLeave, scoreTable, children, className = "",
 }: Props) {
+  const t = useTranslations("yahtzee.board");
+  const gameText = useTranslations("yahtzee");
   const [audioSettings, setAudioSettings] = useState(getAudioSettings);
   const { musicVolume, effectsVolume, lastMusicVolume, lastEffectsVolume } = audioSettings;
   const backgroundMusic = useRef<HTMLAudioElement | null>(null);
@@ -204,54 +207,54 @@ export default function GameBoard({
       <YahtzeeCelebration game={game} />
       <div className={`${styles.game} ${children ? styles.multiplayer : ""} ${singlePlayer ? styles.singlePlayer : ""}`}>
         <header className={styles.topbar}>
-          <Link className={styles.brand} href="/" aria-label="Yahtzee home">
+          <Link className={styles.brand} href="/" aria-label={t("home")}>
             <Image className={styles.brandIcon} src="/images/yahtzee/logo.svg" alt="" width={42} height={42} />
             <div>
-              <span className={styles.brandCaption}>THE CLASSIC DICE GAME</span>
-              <h1>Yahtzee<span>.</span></h1>
+              <span className={styles.brandCaption}>{gameText("caption")}</span>
+              <h1>{gameText("name")}<span>.</span></h1>
             </div>
           </Link>
           <div className={styles.topbarActions}>
             <div className={styles.headerStat}>
-              <span>TURN</span>
+              <span>{t("turn")}</span>
               <strong>{finished ? 13 : turn}<small> / 13</small></strong>
             </div>
             <div className={`${styles.headerStat} ${styles.headerTotal}`}>
-              <span>TOTAL SCORE</span>
+              <span>{t("totalScore")}</span>
               <strong>{total}</strong>
             </div>
-            <AudioSettings gameName="Yahtzee" gameCaption="THE CLASSIC DICE GAME" logoSrc="/images/yahtzee/logo.svg"
+            <AudioSettings gameName={gameText("name")} gameCaption={gameText("caption")} logoSrc="/images/yahtzee/logo.svg"
               musicVolume={musicVolume} effectsVolume={effectsVolume}
               onMusicVolumeChange={(volume) => { updateMusicVolume(volume); if (volume > 0) playMusic(volume); }}
               onEffectsVolumeChange={updateEffectsVolume} onToggleMusicMute={toggleMusicMute}
               onToggleEffectsMute={toggleEffectsMute} onOpen={playMusic} />
             {onReset ? (
-              <button type="button" className={styles.resetButton} onClick={onReset}>New game</button>
+              <button type="button" className={styles.resetButton} onClick={onReset}>{t("newGame")}</button>
             ) : onLeave ? (
-              <button type="button" className={`${styles.homeLink} ${styles.leaveButton}`} onClick={onLeave}>Leave room</button>
+              <button type="button" className={`${styles.homeLink} ${styles.leaveButton}`} onClick={onLeave}>{t("leaveRoom")}</button>
             ) : (
-              <Link className={styles.homeLink} href="/">Leave room</Link>
+              <Link className={styles.homeLink} href="/">{t("leaveRoom")}</Link>
             )}
           </div>
         </header>
         {children}
         <div className={styles.workspace}>
-          <section className={styles.playArea} aria-label="Dice and controls">
+          <section className={styles.playArea} aria-label={t("playArea")}>
             <div className={styles.diceSection}>
               <div className={styles.board}>
                 <div className={styles.boardHeading}>
-                  <span>THE ROLL</span>
-                  <span>{heldCount} / 5 HELD</span>
+                  <span>{t("theRoll")}</span>
+                  <span>{t("heldCount", { count: heldCount })}</span>
                 </div>
                 <div className={styles.dice}>
                   {game.dice.map((die) => (
                     <Die key={die.id} die={die} disabled={!canPlay || game.rollsLeft === 3 || finished} onToggle={onHold} />
                   ))}
                 </div>
-                <p className={styles.boardHint}>Good things come in fives.</p>
+                <p className={styles.boardHint}>{t("hint")}</p>
               </div>
               <div className={styles.heldHeader}>
-                <span>HELD DICE</span>
+                <span>{t("heldDice")}</span>
                 <span>{heldCount} / 5</span>
               </div>
               <div className={styles.heldSlots} aria-hidden="true">
@@ -265,11 +268,11 @@ export default function GameBoard({
             <div className={styles.controlsSection}>
               <div className={styles.controls}>
                 <button type="button" className={styles.rollButton} onClick={onRoll} disabled={!canPlay || game.rollsLeft === 0 || finished}>
-                  Roll dice
+                  {t("rollDice")}
                 </button>
                 <div className={styles.rolls}>
-                  <span>ROLLS LEFT</span>
-                  <div className={styles.rollIndicators} aria-label={`${game.rollsLeft} rolls left`}>
+                  <span>{t("rollsLeft")}</span>
+                  <div className={styles.rollIndicators} aria-label={t("rollsLeftLabel", { count: game.rollsLeft })}>
                     {[1, 2, 3].map((number) => (
                       <span key={number} className={number <= game.rollsLeft ? styles.rollAvailable : ""} aria-hidden="true">
                         {number}
@@ -284,15 +287,15 @@ export default function GameBoard({
           <section className={styles.scoreArea} aria-labelledby="scorecard-title">
             <div className={styles.scoreHeading}>
               <div>
-                <p className={styles.eyebrow}>MAKE IT COUNT</p>
-                <h2 id="scorecard-title">Scorecard</h2>
+                <p className={styles.eyebrow}>{t("scoreEyebrow")}</p>
+                <h2 id="scorecard-title">{t("scorecard")}</h2>
               </div>
-              <span className={styles.scoreHint}>Choose a score<br />after rolling</span>
+              <span className={styles.scoreHint}>{t("scoreHintFirst")}<br />{t("scoreHintSecond")}</span>
             </div>
             {scoreTable ?? <ScoreTable game={scoreGame} options={options} onScore={onScore} />}
           </section>
           {finished && (
-            <GameResult title={completionMessage}><p><strong>{total}</strong> points</p></GameResult>
+            <GameResult title={completionMessage}><p>{t.rich("points", { total, score: (chunks) => <strong>{chunks}</strong> })}</p></GameResult>
           )}
         </div>
       </div>

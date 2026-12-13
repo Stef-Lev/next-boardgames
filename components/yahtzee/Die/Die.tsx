@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { useTranslations } from "next-intl";
 import type { Die as DieState } from "../../../lib/yahtzee/yahtzee";
 import styles from "./Die.module.css";
 
@@ -19,6 +20,7 @@ const faces = [
 ] as const;
 
 export default function Die({ die, disabled, onToggle, className = "" }: Props) {
+  const t = useTranslations("yahtzee.die");
   const animationRef = useRef<HTMLSpanElement>(null);
   const previous = useRef({ value: die.value, rollId: die.rollId });
 
@@ -43,7 +45,7 @@ export default function Die({ die, disabled, onToggle, className = "" }: Props) 
       onClick={() => onToggle(die.id)}
       disabled={disabled}
       aria-pressed={die.held}
-      aria-label={`Die ${die.id + 1}: ${die.value ?? "not rolled"}${die.held ? ", held" : ""}`}
+      aria-label={t(die.held ? "held" : "value", { number: die.id + 1, value: die.value ?? t("notRolled") })}
     >
       <span className={styles.animation} ref={animationRef}>
         <span className={`${styles.dice} ${die.value !== null ? styles[`show${die.value}`] : styles.unrolled}`}>

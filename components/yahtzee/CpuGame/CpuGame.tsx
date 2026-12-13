@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import Dialog from "../../shared/Dialog/Dialog";
 import GameBoard from "../GameBoard/GameBoard";
 import MultiplayerScoreTable from "../MultiplayerScoreTable/MultiplayerScoreTable";
@@ -9,12 +10,6 @@ import { chooseCpuCategory, chooseCpuHolds, type CpuDifficulty } from "../../../
 import styles from "./CpuGame.module.css";
 
 const faces: Face[] = [1, 2, 3, 4, 5, 6];
-const difficultyLabels: Record<CpuDifficulty, string> = {
-  easy: "Easy",
-  medium: "Medium",
-  hard: "Hard",
-};
-
 type Props = {
   difficulty: CpuDifficulty;
   onChangeDifficulty: () => void;
@@ -35,6 +30,9 @@ function cpuRoll(game: Game, difficulty: CpuDifficulty): Game {
 }
 
 export default function CpuGame({ difficulty, onChangeDifficulty, className }: Props) {
+  const t = useTranslations("yahtzee.cpu");
+  const text = useTranslations("yahtzee.instructions");
+  const difficultyLabel = t(difficulty);
   const [humanGame, setHumanGame] = useState(newGame);
   const [cpuGame, setCpuGame] = useState(newGame);
   const [currentPlayer, setCurrentPlayer] = useState<0 | 1>(0);
@@ -45,7 +43,7 @@ export default function CpuGame({ difficulty, onChangeDifficulty, className }: P
   const activeGame = currentPlayer === 0 ? humanGame : cpuGame;
   const humanTotal = totals(humanGame).total;
   const cpuTotal = totals(cpuGame).total;
-  const completionMessage = humanTotal === cpuTotal ? "It's a tie" : humanTotal > cpuTotal ? "You win" : "You lose";
+  const completionMessage = t(humanTotal === cpuTotal ? "tie" : humanTotal > cpuTotal ? "win" : "lose");
 
   useEffect(() => {
     if (currentPlayer !== 1 || finished) return;
@@ -65,12 +63,12 @@ export default function CpuGame({ difficulty, onChangeDifficulty, className }: P
   const instructions = finished
     ? ""
     : currentPlayer === 1
-      ? `${difficultyLabels[difficulty]} CPU is thinking…`
+      ? text("cpuThinking", { difficulty: difficultyLabel })
       : humanGame.rollsLeft === 3
-        ? "Roll the dice to begin your turn."
+        ? text("start")
         : humanGame.rollsLeft === 0
-          ? "Choose an available category to end your turn."
-          : "Tap a die to hold it, or choose a score to end your turn.";
+          ? text("choose")
+          : text("hold");
 
   function startNewGame() {
     if (matchInProgress()) setConfirmReset(true);
@@ -134,40 +132,40 @@ export default function CpuGame({ difficulty, onChangeDifficulty, className }: P
             opponent={{ game: cpuGame }}
             options={humanTurn ? scoreOptions(humanGame) : {}}
             onScore={scoreForHuman}
-            opponentLabel="CPU"
+            opponentLabel={t("opponent")}
           />
         }
       >
         <div className={styles.roomBar}>
           <div className={styles.players}>
             <div className={`${styles.player} ${currentPlayer === 0 && !finished ? styles.activePlayer : ""}`}>
-              <span className={styles.playerName}>You</span>
+              <span className={styles.playerName}>{t("you")}</span>
               <strong>{humanTotal}</strong>
-              <small>{currentPlayer === 0 && !finished ? "Your turn" : "Score"}</small>
+              <small>{t(currentPlayer === 0 && !finished ? "yourTurn" : "score")}</small>
             </div>
             <div className={`${styles.player} ${currentPlayer === 1 && !finished ? styles.activePlayer : ""}`}>
-              <span className={styles.playerName}>{difficultyLabels[difficulty]} CPU</span>
+              <span className={styles.playerName}>{t("cpuName", { difficulty: difficultyLabel })}</span>
               <strong>{cpuTotal}</strong>
-              <small>{currentPlayer === 1 && !finished ? "Thinking…" : "Score"}</small>
+              <small>{t(currentPlayer === 1 && !finished ? "thinking" : "score")}</small>
             </div>
           </div>
           <div className={styles.difficulty}>
-            <span>CPU LEVEL</span>
-            <strong>{difficultyLabels[difficulty]}</strong>
-            <button type="button" onClick={requestDifficultyChange}>Change</button>
+            <span>{t("level")}</span>
+            <strong>{difficultyLabel}</strong>
+            <button type="button" onClick={requestDifficultyChange}>{t("change")}</button>
           </div>
         </div>
       </GameBoard>
       <Dialog
         open={confirmReset}
-        title={pendingDifficultyChange ? "Change CPU difficulty?" : "Start a new match?"}
-        description="Your current match progress will be lost."
+        title={t(pendingDifficultyChange ? "changeTitle" : "resetTitle")}
+        description={t("resetDescription")}
         onClose={cancelReset}
         actions={
           <>
-            <button type="button" onClick={cancelReset}>Keep playing</button>
+            <button type="button" onClick={cancelReset}>{t("cancel")}</button>
             <button type="button" data-variant="primary" onClick={resetGame}>
-              {pendingDifficultyChange ? "Choose difficulty" : "Start new match"}
+              {t(pendingDifficultyChange ? "confirmChange" : "confirmReset")}
             </button>
           </>
         }

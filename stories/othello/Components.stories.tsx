@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import GamePanel from "../../components/othello/GamePanel/GamePanel";
 import OthelloBoard from "../../components/othello/OthelloBoard/OthelloBoard";
@@ -20,6 +21,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 function BoardDemo({ panel = false }: { panel?: boolean }) {
+  const t = useTranslations("othello.examples");
   const [board, setBoard] = useState(createBoard);
   const [turn, setTurn] = useState<Player | null>(1);
   const moves = turn ? legalMoves(board, turn) : [];
@@ -31,7 +33,7 @@ function BoardDemo({ panel = false }: { panel?: boolean }) {
   }
   if (panel) {
     return <GamePanel board={board} turn={turn} moves={moves} blackName="Alex" whiteName="Jamie"
-      playerColor={1} status={turn ? `${turn === 1 ? "Black" : "White"} to move` : "Game over"}
+      playerColor={1} status={turn ? t("toMove", { color: t(turn === 1 ? "black" : "white") }) : t("gameOver")}
       onMove={move} onNewGame={() => { setBoard(createBoard()); setTurn(1); }} />;
   }
   return <OthelloBoard board={board} moves={moves} disabled={!turn} onMove={move} />;

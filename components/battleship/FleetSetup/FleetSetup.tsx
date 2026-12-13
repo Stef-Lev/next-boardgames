@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { DndContext, DragOverlay, PointerSensor, pointerWithin, useSensor, useSensors, type DragEndEvent, type DragOverEvent, type DragStartEvent } from "@dnd-kit/core";
 import { faArrowRight, faArrowRotateLeft, faRotate, faShuffle } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -30,6 +31,9 @@ function dropPosition(event: Pick<DragEndEvent, "over"> | Pick<DragOverEvent, "o
 }
 
 export default function FleetSetup({ ships, onChange, onReady, onReset, readyLabel, readyDisabled = false, className = "" }: Props) {
+  const t = useTranslations("battleship.fleet");
+  const shipText = useTranslations("battleship.ships");
+  const orientations = useTranslations("battleship.orientation");
   const [orientation, setOrientation] = useState<Orientation>("horizontal");
   const [selectedName, setSelectedName] = useState<string | null>(FLEET[0].name);
   const [draggedName, setDraggedName] = useState<string | null>(null);
@@ -41,6 +45,14 @@ export default function FleetSetup({ ships, onChange, onReady, onReset, readyLab
   const selectedShip = FLEET.find((ship) => ship.name === selectedName);
   const draggedShip = FLEET.find((ship) => ship.name === draggedName);
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
+  const shipName = (id: string | number) => {
+    const ship = FLEET.find((item) => item.name === id);
+    return ship ? shipText(ship.name) : String(id);
+  };
+  const rotateLabel = t("rotate", {
+    name: selectedShip ? shipText(selectedShip.name) : t("ship"),
+    orientation: orientations(orientation),
+  });
 
   useEffect(() => {
     const board = boardRef.current;
@@ -132,14 +144,14 @@ export default function FleetSetup({ ships, onChange, onReady, onReset, readyLab
 
   return <div className={`${styles.root} ${className}`}>
     <div className={styles.controls}>
-      <button className={`${styles.secondary} ${styles.rotateButton}`} type="button" disabled={!selectedShip} onClick={rotateShip} aria-label={`Rotate ${selectedShip?.name ?? "ship"} (${orientation})`} title="Rotate">
-        <span className={styles.buttonText}>Rotate {selectedShip?.name ?? "ship"} ({orientation})</span> <FontAwesomeIcon icon={faRotate} aria-hidden="true" />
+      <button className={`${styles.secondary} ${styles.rotateButton}`} type="button" disabled={!selectedShip} onClick={rotateShip} aria-label={rotateLabel} title={t("rotateTitle")}>
+        <span className={styles.buttonText}>{rotateLabel}</span> <FontAwesomeIcon icon={faRotate} aria-hidden="true" />
       </button>
-      <button className={styles.secondary} type="button" onClick={() => { onChange(randomFleet()); setSelectedName(null); }} aria-label="Random fleet" title="Random fleet">
-        <span className={styles.buttonText}>Random fleet</span><FontAwesomeIcon icon={faShuffle} aria-hidden="true" />
+      <button className={styles.secondary} type="button" onClick={() => { onChange(randomFleet()); setSelectedName(null); }} aria-label={t("random")} title={t("random")}>
+        <span className={styles.buttonText}>{t("random")}</span><FontAwesomeIcon icon={faShuffle} aria-hidden="true" />
       </button>
-      <button className={styles.secondary} type="button" onClick={onReset} aria-label="Reset fleet" title="Reset fleet">
-        <span className={styles.buttonText}>Reset fleet</span><FontAwesomeIcon icon={faArrowRotateLeft} aria-hidden="true" />
+      <button className={styles.secondary} type="button" onClick={onReset} aria-label={t("reset")} title={t("reset")}>
+        <span className={styles.buttonText}>{t("reset")}</span><FontAwesomeIcon icon={faArrowRotateLeft} aria-hidden="true" />
       </button>
       <button className={styles.primary} type="button" disabled={ships.length !== FLEET.length || readyDisabled} onClick={onReady} aria-label={readyLabel} title={readyLabel}>
         <span className={styles.buttonText}>{readyLabel}</span> <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
@@ -147,38 +159,38 @@ export default function FleetSetup({ ships, onChange, onReady, onReset, readyLab
     </div>
     <DndContext id="fleet-placement" sensors={sensors} collisionDetection={pointerWithin}
       accessibility={{
-        screenReaderInstructions: { draggable: "Drag a ship to the board or back to its fleet slot. You can also select a ship and a square, or use its return button." },
+        screenReaderInstructions: { draggable: t("instructions") },
         announcements: {
-          onDragStart: ({ active }) => `Picked up ${active.id}.`,
+          onDragStart: ({ active }) => t("pickedUp", { name: shipName(active.id) }),
           onDragOver: ({ active, over }) => {
-            if (over?.data.current?.fleetName === active.id) return `${active.id} over its fleet slot.`;
+            if (over?.data.current?.fleetName === active.id) return t("overSlot", { name: shipName(active.id) });
             const position = dropPosition({ over });
-            if (!position) return `${active.id} is outside the board.`;
+            if (!position) return t("outside", { name: shipName(active.id) });
             const start = dragStartPosition(position);
-            return start.row < 0 || start.col < 0 ? `${active.id} extends outside the board.` : `${active.id} over ${coordinate(start)}.`;
+            return start.row < 0 || start.col < 0 ? t("extendsOutside", { name: shipName(active.id) }) : t("overPosition", { name: shipName(active.id), position: coordinate(start) });
           },
           onDragEnd: ({ active, over }) => {
-            if (active.data.current?.source === "board" && over?.data.current?.fleetName === active.id) return `${active.id} returned to the fleet.`;
+            if (active.data.current?.source === "board" && over?.data.current?.fleetName === active.id) return t("returned", { name: shipName(active.id) });
             const position = dropPosition({ over });
             const ship = FLEET.find((item) => item.name === active.id);
-            if (!position || !ship) return "Ship was not placed.";
+            if (!position || !ship) return t("notPlaced");
             const start = dragStartPosition(position);
             return placeFleetShip(ships, { ...ship, start, orientation })
-              ? `${ship.name} placed at ${coordinate(start)}.` : `Cannot place ${ship.name} there.`;
+              ? t("placed", { name: shipText(ship.name), position: coordinate(start) }) : t("cannotPlace", { name: shipText(ship.name) });
           },
-          onDragCancel: ({ active }) => `${active.id} placement cancelled.`,
+          onDragCancel: ({ active }) => t("cancelled", { name: shipName(active.id) }),
         },
       }}
       onDragStart={beginDrag} onDragOver={(event) => setHovered(dropPosition(event))}
       onDragEnd={finishDrag} onDragCancel={() => { setDraggedName(null); setHovered(null); }}>
       <div className={`${styles.boards} ${styles.setupBoards}`}>
-        <BoardPanel compact eyebrow="PLACE YOUR SHIPS" title="Your waters" status={`${ships.length} / 5 placed`}>
+        <BoardPanel compact eyebrow={t("placementEyebrow")} title={t("waters")} status={t("placedCount", { count: ships.length })}>
           <SeaBoard board={{ ships, shots: [] }} reveal disabled={!selectedShip} placement preview={preview}
             selectedShip={selectedName} onSelectShip={selectShip} boardRef={boardRef}
-            onSelect={(position) => { if (selectedShip) placeShip(selectedShip.name, position); }} label="Your waters" />
+            onSelect={(position) => { if (selectedShip) placeShip(selectedShip.name, position); }} label={t("waters")} />
         </BoardPanel>
         <aside className={`${styles.sidebar} ${styles.placementSidebar}`}>
-          <p className={styles.eyebrow}>YOUR FLEET</p><h2>Five ships.</h2>
+          <p className={styles.eyebrow}>{t("fleetEyebrow")}</p><h2>{t("fleetTitle")}</h2>
           <FleetPlacement ships={ships} selected={selectedName} dragged={draggedName} cellSize={cellSize} onSelect={selectShip} onReturn={returnShip} />
         </aside>
       </div>

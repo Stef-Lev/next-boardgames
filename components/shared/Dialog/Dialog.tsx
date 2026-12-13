@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import styles from "./Dialog.module.css";
@@ -16,6 +17,7 @@ type Props = {
 };
 
 export default function Dialog({ open, title, description, children, actions, onClose, className = "" }: Props) {
+  const t = useTranslations("shared.dialog");
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const descriptionId = useId();
@@ -39,7 +41,7 @@ export default function Dialog({ open, title, description, children, actions, on
       }}
       onCancel={(event) => { event.preventDefault(); onClose(); }}
       onClose={() => { if (open) onClose(); }}>
-      <button className={styles.close} type="button" aria-label="Close dialog" onClick={onClose}>
+      <button className={styles.close} type="button" aria-label={t("close")} onClick={onClose}>
         <FontAwesomeIcon icon={faXmark} aria-hidden="true" />
       </button>
       <h2 id={titleId} className={styles.title}>{title}</h2>

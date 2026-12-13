@@ -1,4 +1,5 @@
 import type { Category } from "../../../lib/yahtzee/yahtzee";
+import { useTranslations } from "next-intl";
 import styles from "./ScoreSymbol.module.css";
 
 export type SummaryIconKind = "sum" | "bonus" | "yahtzeeBonus";
@@ -34,13 +35,14 @@ export default function ScoreSymbol(props: Props) {
 }
 
 function CategorySymbol({ category, className = "" }: { category: Category; className?: string }) {
+  const t = useTranslations("yahtzee.symbols");
   const face = upperFaces[category];
   const tileText: Partial<Record<Category, { value: string; size: number }>> = {
     threeOAK: { value: "3×", size: 9 },
     fourOAK: { value: "4×", size: 9 },
-    smallS: { value: "SM", size: 7 },
-    largeS: { value: "LG", size: 7 },
-    yahtzee: { value: "Y", size: 11 },
+    smallS: { value: t("smallS"), size: 7 },
+    largeS: { value: t("largeS"), size: 7 },
+    yahtzee: { value: t("yahtzee"), size: 11 },
     chance: { value: "?", size: 13 },
   };
   const text = tileText[category];

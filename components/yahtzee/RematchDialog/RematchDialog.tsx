@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import Dialog from "../../shared/Dialog/Dialog";
 import styles from "./RematchDialog.module.css";
 
@@ -23,9 +24,10 @@ export default function RematchDialog({
   onSuggest,
   className = "",
 }: Props) {
+  const t = useTranslations("yahtzee.rematch");
   const [open, setOpen] = useState(false);
   const [dismissedSuggestion, setDismissedSuggestion] = useState(false);
-  const actionLabel = otherSuggested ? "Accept rematch" : "Suggest rematch";
+  const actionLabel = t(otherSuggested ? "accept" : "suggest");
   const incomingSuggestion = otherSuggested && !ownSuggested;
   const close = () => {
     setOpen(false);
@@ -36,10 +38,10 @@ export default function RematchDialog({
     <div className={`${styles.rematch} ${className}`}>
       <p className={styles.message} aria-live="polite">
         {ownSuggested
-          ? `Rematch suggested. Waiting for ${otherPlayerName}…`
+          ? t("waiting", { player: otherPlayerName })
           : otherSuggested
-            ? `${otherPlayerName} suggested a rematch.`
-            : "Want to play again?"}
+            ? t("incoming", { player: otherPlayerName })
+            : t("prompt")}
       </p>
       <button
         className={styles.trigger}
@@ -47,18 +49,18 @@ export default function RematchDialog({
         onClick={() => setOpen(true)}
         disabled={disabled || ownSuggested}
       >
-        {ownSuggested ? "Suggestion sent" : actionLabel}
+        {ownSuggested ? t("sent") : actionLabel}
       </button>
       <Dialog
         open={finished && (open || (incomingSuggestion && !dismissedSuggestion))}
-        title={otherSuggested ? "Accept the rematch?" : "Suggest a rematch?"}
+        title={t(otherSuggested ? "acceptTitle" : "suggestTitle")}
         description={otherSuggested
-          ? `${otherPlayerName} is ready for another game. Accept to start a new one.`
-          : `Send ${otherPlayerName} a rematch suggestion. A new game starts when they accept.`}
+          ? t("acceptDescription", { player: otherPlayerName })
+          : t("suggestDescription", { player: otherPlayerName })}
         onClose={close}
         actions={
           <>
-            <button type="button" onClick={close}>Not now</button>
+            <button type="button" onClick={close}>{t("cancel")}</button>
             <button type="button" data-variant="primary" onClick={() => {
               onSuggest();
               close();

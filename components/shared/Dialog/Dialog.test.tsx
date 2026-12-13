@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { useState } from "react";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, screen } from "@testing-library/react";
+import { render } from "../../../test-utils/intl";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import Dialog from "./Dialog";
 

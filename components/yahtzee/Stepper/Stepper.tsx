@@ -1,4 +1,5 @@
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
+import { useTranslations } from "next-intl";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import styles from "./Stepper.module.css";
 
@@ -15,6 +16,7 @@ type Props = {
 };
 
 export default function Stepper({ steps, currentStep, ariaLabel, className = "" }: Props) {
+  const t = useTranslations("yahtzee.stepper");
   const currentIndex = steps.findIndex((step) => step.id === currentStep);
 
   return (
@@ -29,7 +31,7 @@ export default function Stepper({ steps, currentStep, ariaLabel, className = "" 
               key={step.id}
               className={styles.step}
               aria-current={current ? "step" : undefined}
-              aria-label={`${step.label}, ${completed ? "completed" : current ? "current step" : "upcoming"}`}
+              aria-label={t(completed ? "completed" : current ? "current" : "upcoming", { label: step.label })}
             >
               <div className={styles.progress}>
                 <span

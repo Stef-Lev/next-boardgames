@@ -1,0 +1,61 @@
+{
+  "name": "Battleship",
+  "caption": "THE NAVAL STRATEGY CLASSIC",
+  "homeDescription": "Position your fleet and find the enemy ships.",
+  "examples": {
+    "ready": "Ready to play",
+    "opponentBoard": "Opponent board",
+    "oceanGrid": "Ocean grid",
+    "placeShips": "Place your ships",
+    "boardContent": "Board content"
+  },
+  "ships": {
+    "Carrier": "Carrier",
+    "Battleship": "Battleship",
+    "Cruiser": "Cruiser",
+    "Submarine": "Submarine",
+    "Destroyer": "Destroyer"
+  },
+  "orientation": {
+    "horizontal": "horizontal",
+    "vertical": "vertical"
+  },
+  "fleet": {
+    "unplaced": "{name}, {length} squares, not placed",
+    "return": "Return {name} to fleet",
+    "onBoard": "On board",
+    "squares": "{length} squares",
+    "ship": "ship",
+    "rotate": "Rotate {name} ({orientation})",
+    "rotateTitle": "Rotate",
+    "random": "Random fleet",
+    "reset": "Reset fleet",
+    "instructions": "Drag a ship to the board or back to its fleet slot. You can also select a ship and a square, or use its return button.",
+    "pickedUp": "Picked up {name}.",
+    "overSlot": "{name} over its fleet slot.",
+    "outside": "{name} is outside the board.",
+    "extendsOutside": "{name} extends outside the board.",
+    "overPosition": "{name} over {position}.",
+    "returned": "{name} returned to the fleet.",
+    "notPlaced": "Ship was not placed.",
+    "placed": "{name} placed at {position}.",
+    "cannotPlace": "Cannot place {name} there.",
+    "cancelled": "{name} placement cancelled.",
+    "placementEyebrow": "PLACE YOUR SHIPS",
+    "waters": "Your waters",
+    "placedCount": "{count} / 5 placed",
+    "fleetEyebrow": "YOUR FLEET",
+    "fleetTitle": "Five ships."
+  },
+  "seaBoard": {
+    "placedShip": "{name}, placed at {position}, {orientation}",
+    "hit": "hit",
+    "miss": "miss",
+    "sunk": "sunk",
+    "shot": "{position}, {shot}",
+    "ship": "{position}, {name}",
+    "shotShip": "{position}, {shot}, {name}",
+    "sunkShip": "{position}, {name}, sunk",
+    "shotSunkShip": "{position}, {shot}, {name}, sunk"
+  }
+}

@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, screen } from "@testing-library/react";
+import { render } from "../../../test-utils/intl";
 import { afterEach, expect, it, vi } from "vitest";
 import ScoreItem from "./ScoreItem";
 import ScoreSymbol from "../ScoreSymbol/ScoreSymbol";

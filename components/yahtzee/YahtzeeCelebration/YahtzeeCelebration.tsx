@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { isNewYahtzeeRoll, type Game } from "../../../lib/yahtzee/yahtzee";
 import styles from "./YahtzeeCelebration.module.css";
 
 export default function YahtzeeCelebration({ game, className }: { game: Game; className?: string }) {
+  const t = useTranslations("yahtzee.celebration");
   const previous = useRef(game);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [celebration, setCelebration] = useState(0);
@@ -31,8 +33,8 @@ export default function YahtzeeCelebration({ game, className }: { game: Game; cl
         >
           <div className={styles.message}>
             <span className={styles.sparkles} aria-hidden="true">✦ &nbsp; ✧ &nbsp; ✦</span>
-            <strong>YAHTZEE!</strong>
-            <span className={styles.subtitle}>FIVE OF A KIND</span>
+            <strong>{t("title")}</strong>
+            <span className={styles.subtitle}>{t("subtitle")}</span>
           </div>
         </div>
       )}

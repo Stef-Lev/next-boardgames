@@ -1,4 +1,5 @@
 import ScoreItem from "../ScoreItem/ScoreItem";
+import { useTranslations } from "next-intl";
 import {
   upperCategories,
   lowerCategories,
@@ -8,12 +9,6 @@ import {
 } from "../../../lib/yahtzee/yahtzee";
 import styles from "./ScoreTable.module.css";
 
-const labels: Record<Category, string> = {
-  one: "Ones", two: "Twos", three: "Threes", four: "Fours", five: "Fives", six: "Sixes",
-  threeOAK: "Three of a kind", fourOAK: "Four of a kind", fullHouse: "Full house",
-  smallS: "Small straight", largeS: "Large straight", yahtzee: "Yahtzee", chance: "Chance",
-};
-
 type Props = {
   game: Game;
   options: Partial<Record<Category, number>>;
@@ -22,11 +17,13 @@ type Props = {
 };
 
 export default function ScoreTable({ game, options, onScore, className = "" }: Props) {
+  const t = useTranslations("yahtzee.scores");
+  const board = useTranslations("yahtzee.board");
   const { upper, bonus, total } = totals(game);
   const item = (category: Category) => (
     <ScoreItem
       key={category}
-      title={labels[category]}
+      title={t(category)}
       value={game.scores[category]}
       preview={options[category]}
       onSelect={options[category] !== undefined ? () => onScore(category) : undefined}
@@ -34,17 +31,17 @@ export default function ScoreTable({ game, options, onScore, className = "" }: P
   );
 
   return (
-    <div className={`${styles.table} ${className}`} aria-label="Scorecard">
-      <div className={styles.column} role="group" aria-label="Upper section">
+    <div className={`${styles.table} ${className}`} aria-label={board("scorecard")}>
+      <div className={styles.column} role="group" aria-label={t("upper")}>
         {upperCategories.map(item)}
-        <ScoreItem title="Sum" value={upper} variant="sum" />
-        <ScoreItem title="Bonus (63+)" value={bonus} variant="summary" />
+        <ScoreItem title={t("sum")} value={upper} variant="sum" />
+        <ScoreItem title={t("bonus")} value={bonus} variant="summary" />
       </div>
-      <div className={styles.column} role="group" aria-label="Lower section">
+      <div className={styles.column} role="group" aria-label={t("lower")}>
         {lowerCategories.map(item)}
-        <ScoreItem title="Yahtzee bonus" value={game.yahtzeeBonus} variant="summary" />
+        <ScoreItem title={t("yahtzeeBonus")} value={game.yahtzeeBonus} variant="summary" />
       </div>
-      <ScoreItem title="Total score" value={total} variant="total" />
+      <ScoreItem title={t("total")} value={total} variant="total" />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { DndContext } from "@dnd-kit/core";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { fn } from "storybook/test";
@@ -37,22 +38,30 @@ function FleetDemo() {
 }
 
 function SetupDemo() {
+  const t = useTranslations("battleship.examples");
   const [placed, setPlaced] = useState<Ship[]>([]);
   return <FleetSetup ships={placed} onChange={setPlaced} onReady={fn()}
-    onReset={() => setPlaced([])} readyLabel="Ready to play" />;
+    onReset={() => setPlaced([])} readyLabel={t("ready")} />;
 }
 
 function BoardDemo() {
+  const t = useTranslations("battleship.examples");
   const [board, setBoard] = useState<BoardState>({ ships, shots: [] });
   return <DndContext><SeaBoard board={board} reveal={false} disabled={false}
-    label="Opponent board" onSelect={(position) => setBoard((current) => fire(current, position))} /></DndContext>;
+    label={t("opponentBoard")} onSelect={(position) => setBoard((current) => fire(current, position))} /></DndContext>;
+}
+
+function PanelDemo() {
+  const t = useTranslations("battleship.examples");
+  const fleet = useTranslations("battleship.fleet");
+  return <BoardPanel eyebrow={fleet("fleetEyebrow")} title={t("oceanGrid")} status={t("placeShips")}>
+    <p>{t("boardContent")}</p>
+  </BoardPanel>;
 }
 
 export const Panel: Story = {
   name: "BoardPanel",
-  render: () => <BoardPanel eyebrow="YOUR FLEET" title="Ocean grid" status="Place your ships">
-    <p>Board content</p>
-  </BoardPanel>,
+  render: () => <PanelDemo />,
 };
 export const Fleet: Story = { name: "FleetPlacement", render: () => <FleetDemo /> };
 export const Setup: Story = { name: "FleetSetup", render: () => <SetupDemo /> };
