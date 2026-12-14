@@ -34,11 +34,11 @@ function FormDemo() {
     <div style={{ display: "grid", gap: "var(--ui-space-20)", maxWidth: 360 }}>
       <TextField label={copy.playerName} value={name} onChange={(event) => setName(event.currentTarget.value)}
         hint={copy.nameHint} placeholder={copy.namePlaceholder} />
-      <Select label={copy.difficulty} value={difficulty} onChange={(event) => setDifficulty(event.currentTarget.value)}>
-        <option value="easy">{messages.yahtzee.cpu.easy}</option>
-        <option value="medium">{messages.yahtzee.cpu.medium}</option>
-        <option value="hard">{messages.yahtzee.cpu.hard}</option>
-      </Select>
+      <Select label={copy.difficulty} value={difficulty} onChange={setDifficulty} options={[
+        { value: "easy", label: messages.yahtzee.cpu.easy },
+        { value: "medium", label: messages.yahtzee.cpu.medium },
+        { value: "hard", label: messages.yahtzee.cpu.hard },
+      ]} />
     </div>
   );
 }
@@ -72,9 +72,8 @@ export const FormControls: Story = { render: () => <FormDemo /> };
 export const Validation: Story = {
   render: () => <div style={{ display: "grid", gap: "var(--ui-space-20)", maxWidth: 360 }}>
     <TextField label={copy.playerName} defaultValue="" required error={copy.nameError} />
-    <Select label={copy.game} defaultValue="" required error={copy.gameError}>
-      <option value="">{copy.chooseOne}</option><option value="othello">{messages.othello.name}</option>
-    </Select>
+    <Select label={copy.game} placeholder={copy.chooseOne} required error={copy.gameError}
+      options={[{ value: "othello", label: messages.othello.name }]} />
     <TextField label={copy.roomCode} value="ABC12" disabled readOnly />
   </div>,
 };

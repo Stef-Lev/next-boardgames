@@ -28,16 +28,22 @@ Storybook runs at [http://localhost:6006](http://localhost:6006). The catalog
 contains shared UI elements and game-specific components from all four
 projects. Stories live in the root `stories` directory. Board and setup
 stories use local example state; they do not connect to multiplayer servers.
-Reusable components are in `components/shared`, with Yahtzee as the design
-reference and props for game-specific variations. Game-only components remain
-in their respective game folders.
+In most cases, the `next-yahtzee` sibling project is the reference for the
+migration. Reusable components are in `components/shared`, with props for
+game-specific variations. Game-only components remain in their respective
+game folders.
 
 Components accept an optional `className` alongside their built-in styles.
-For `TextField` and `Select`, it styles the input or select; for `AudioSettings`,
-it styles the trigger, while `dialogClassName` styles the dialog. `CpuGame`
+For `TextField` and `Select`, it styles the input or dropdown trigger; for
+`AudioSettings`, it styles the trigger, while `dialogClassName` styles the dialog. `CpuGame`
 forwards its class to its game board. `FleetSetup` uses a `display: contents`
 wrapper by default; override `display` when the wrapper itself needs a box.
 Normal CSS cascade and specificity determine which styles win.
+
+`TextField` and `Select` use React Aria Components. The text field retains a
+native input for accessibility and form behavior; the dropdown uses a custom
+listbox with keyboard support. Pass `Select` an `options` array and handle
+selection with `onChange(value)`; `name` enables normal form submission.
 
 Storybook's **Main elements / Pages / Error page** includes 404 and 500
 examples. `ErrorPage` accepts custom content and actions; `ButtonLink` provides
