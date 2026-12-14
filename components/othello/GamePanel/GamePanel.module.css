@@ -1,11 +1,7 @@
 .page { min-height: 100vh; padding: var(--ui-space-24) clamp(var(--ui-space-16), 4vw, var(--ui-space-48)) var(--ui-space-48); background: radial-gradient(ellipse at 25% 0, #274e46, transparent 40%), var(--ui-color-background); }
 .shell { max-width: 1180px; margin: auto; }
 .header { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-space-18); padding-bottom: 25px; border-bottom: 1px solid #ffffff16; }
-.brand { display: flex; align-items: center; gap: var(--ui-space-12); color: var(--ui-color-text); text-decoration: none; }
-.brandMark { width: 42px; height: 42px; flex-shrink: 0; }
-.brand small, .playerName small { display: block; margin-bottom: 3px; color: #91aa9f; font-size: var(--ui-font-size-9); font-weight: var(--ui-font-weight-extrabold); letter-spacing: .15em; }
-.brand strong { font-family: var(--ui-font-display); font-size: var(--ui-font-size-21); }
-.brand strong span { color: var(--ui-color-accent); }
+.playerName small { display: block; margin-bottom: 3px; color: #91aa9f; font-size: var(--ui-font-size-9); font-weight: var(--ui-font-weight-extrabold); letter-spacing: .15em; }
 .headerActions { display: flex; gap: 9px; }
 .secondaryButton { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; padding: 0 var(--ui-space-14); border: 1px solid #5b776e; border-radius: 8px; background: transparent; color: #e5eee8; font-size: var(--ui-font-size-12); font-weight: var(--ui-font-weight-bold); text-decoration: none; cursor: pointer; }
 .secondaryButton:hover, .secondaryButton:focus-visible { border-color: var(--ui-color-accent); color: var(--ui-color-text-strong); outline: none; }
@@ -35,9 +31,8 @@
 .score { color: #f4d5a5; font-family: var(--ui-font-display); font-size: 20px; }
 .vs { color: #769087; font-size: var(--ui-font-size-9); font-weight: var(--ui-font-weight-extrabold); letter-spacing: .1em; }
 .boardNote { margin: 13px 0 0; color: #83a196; font-size: var(--ui-font-size-11); }
-.sidePanel { margin-top: 54px; padding: 25px; border: 1px solid #ffffff16; border-radius: 14px; background: #172a2c; }
-.sidePanel h2 { margin: 0 0 var(--ui-space-12); color: var(--ui-color-text-strong); font-family: var(--ui-font-display); font-size: 30px; line-height: 1.08; letter-spacing: -.03em; }
-.sidePanel > p:not(.eyebrow) { margin: 0; color: #a9beb4; font-size: var(--ui-font-size-13); line-height: 1.65; }
+.sidePanel { margin-top: 54px; }
+.rulesDescription { margin: 0; color: #a9beb4; font-size: var(--ui-font-size-13); line-height: 1.65; }
 .rule { display: grid; grid-template-columns: 25px 1fr; gap: var(--ui-space-12) var(--ui-space-8); margin: var(--ui-space-24) 0; }
 .rule span { color: var(--ui-color-accent-muted); font-size: var(--ui-font-size-9); font-weight: var(--ui-font-weight-extrabold); }
 .rule p { margin: -3px 0 0; color: #d5e0d9; font-size: var(--ui-font-size-11); line-height: 1.5; }
@@ -48,8 +43,6 @@
 }
 @media (max-width: 500px) {
   .header { flex-wrap: wrap; padding-bottom: 17px; }
-  .brandMark { width: 36px; height: 36px; }
-  .brand strong { font-size: 18px; }
   .headerActions { flex: 1 1 100%; flex-wrap: wrap; justify-content: flex-end; }
   .secondaryButton { min-height: 36px; padding: 0 var(--ui-space-10); font-size: var(--ui-font-size-11); }
   .game { padding-top: 22px; }

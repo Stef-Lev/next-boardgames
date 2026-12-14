@@ -38,9 +38,7 @@
 }
 .settingsOverlay[open] { display: grid; grid-template-rows: auto 1fr; }
 .settingsHeader { display: flex; width: min(100%, 1080px); align-items: center; justify-content: space-between; margin: 0 auto; }
-.brand { display: flex; align-items: center; gap: var(--ui-space-12); text-decoration: none; }
-.brandIcon { width: 42px; height: 42px; flex-shrink: 0; }
-.brand small, .eyebrow {
+.eyebrow {
   display: block;
   margin: 0;
   color: var(--ui-color-accent-muted);
@@ -48,15 +46,6 @@
   font-weight: var(--ui-font-weight-extrabold);
   letter-spacing: 0.17em;
 }
-.brand strong {
-  display: block;
-  margin: 2px 0 0;
-  color: var(--ui-color-text-strong);
-  font-family: var(--ui-font-display);
-  font-size: 28px;
-  line-height: 1;
-}
-.brand strong span { color: #dda86d; }
 .settingsContent {
   width: min(100%, 560px);
   align-self: center;

@@ -2,12 +2,10 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { fn } from "storybook/test";
-import Brand from "../../components/connect-4/Brand/Brand";
 import Disc from "../../components/connect-4/Disc/Disc";
 import GameBoard from "../../components/connect-4/GameBoard/GameBoard";
 import GamePanel from "../../components/connect-4/GamePanel/GamePanel";
-import InfoCard from "../../components/connect-4/InfoCard/InfoCard";
-import PageCard from "../../components/connect-4/PageCard/PageCard";
+import TutorialCard from "../../components/shared/TutorialCard/TutorialCard";
 import PlayerCard from "../../components/connect-4/PlayerCard/PlayerCard";
 import { newGame, playMove } from "../../lib/connect-4/connect4";
 
@@ -40,15 +38,11 @@ function BoardDemo({ panel = false }: { panel?: boolean }) {
   return <GameBoard game={game} disabled={disabled} onMove={move} />;
 }
 
-function InformationDemo({ page = false }: { page?: boolean }) {
+function InformationDemo() {
   const t = useTranslations("connect4.examples");
-  const gameText = useTranslations("connect4");
-  return page
-    ? <PageCard eyebrow={t("howToPlay")} title={gameText("name")} intro={t("intro")}>{t("instructions")}</PageCard>
-    : <InfoCard eyebrow={t("howToPlay")} title={t("takeTurns")}>{t("drop")}</InfoCard>;
+  return <TutorialCard as="aside" aboveTitle={t("howToPlay")} title={t("takeTurns")}>{t("drop")}</TutorialCard>;
 }
 
-export const Branding: Story = { name: "Brand", render: () => <Brand /> };
 export const Discs: Story = {
   name: "Disc",
   render: () => <div style={{ display: "flex", gap: "var(--ui-space-12)" }}>
@@ -59,12 +53,8 @@ export const Discs: Story = {
 export const Board: Story = { name: "GameBoard", render: () => <BoardDemo /> };
 export const Panel: Story = { name: "GamePanel", render: () => <BoardDemo panel /> };
 export const Information: Story = {
-  name: "InfoCard",
+  name: "Tutorial card",
   render: () => <InformationDemo />,
-};
-export const InformationPage: Story = {
-  name: "PageCard",
-  render: () => <InformationDemo page />,
 };
 export const Player: Story = {
   name: "PlayerCard",

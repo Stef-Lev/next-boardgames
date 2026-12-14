@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import AudioSettings from "../../shared/AudioSettings/AudioSettings";
+import Brand from "../../shared/Brand/Brand";
 import GameResult from "../../shared/GameResult/GameResult";
 import Die from "../Die/Die";
 import ScoreTable from "../ScoreTable/ScoreTable";
@@ -207,13 +207,8 @@ export default function GameBoard({
       <YahtzeeCelebration game={game} />
       <div className={`${styles.game} ${children ? styles.multiplayer : ""} ${singlePlayer ? styles.singlePlayer : ""}`}>
         <header className={styles.topbar}>
-          <Link className={styles.brand} href="/" aria-label={t("home")}>
-            <Image className={styles.brandIcon} src="/images/yahtzee/logo.svg" alt="" width={42} height={42} />
-            <div>
-              <span className={styles.brandCaption}>{gameText("caption")}</span>
-              <h1>{gameText("name")}<span>.</span></h1>
-            </div>
-          </Link>
+          <Brand name={gameText("name")} caption={gameText("caption")} logoSrc="/images/yahtzee/logo.svg"
+            ariaLabel={t("home")} titleAs="h1" responsive="compact" />
           <div className={styles.topbarActions}>
             <div className={styles.headerStat}>
               <span>{t("turn")}</span>

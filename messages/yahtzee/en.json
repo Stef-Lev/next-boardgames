@@ -115,19 +115,6 @@
     "confirmReset": "Start new match",
     "opponent": "CPU"
   },
-  "rematch": {
-    "accept": "Accept rematch",
-    "suggest": "Suggest rematch",
-    "waiting": "Rematch suggested. Waiting for {player}…",
-    "incoming": "{player} suggested a rematch.",
-    "prompt": "Want to play again?",
-    "sent": "Suggestion sent",
-    "acceptTitle": "Accept the rematch?",
-    "suggestTitle": "Suggest a rematch?",
-    "acceptDescription": "{player} is ready for another game. Accept to start a new one.",
-    "suggestDescription": "Send {player} a rematch suggestion. A new game starts when they accept.",
-    "cancel": "Not now"
-  },
   "stepper": {
     "completed": "{label}, completed",
     "current": "{label}, current step",

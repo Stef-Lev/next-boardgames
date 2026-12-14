@@ -30,7 +30,7 @@
   color: var(--ui-color-accent-muted);
 }
 
-.card h2 {
+.title {
   margin: var(--ui-space-8) 0 var(--ui-space-14);
   color: var(--ui-color-text-dark);
   font-family: var(--ui-font-display);
@@ -38,6 +38,6 @@
   line-height: 1.15;
 }
 
-.dark h2 {
+.dark .title {
   color: var(--ui-color-text-strong);
 }

@@ -39,6 +39,5 @@
     "red": "RED",
     "yellow": "YELLOW",
     "you": "{color} · YOU"
-  },
-  "back": "Back to home"
+  }
 }

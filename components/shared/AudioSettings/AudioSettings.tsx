@@ -1,11 +1,10 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { faGear, faVolumeHigh, faVolumeXmark, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import Brand from "../Brand/Brand";
 import styles from "./AudioSettings.module.css";
 
 type Props = {
@@ -57,10 +56,8 @@ export default function AudioSettings({
         }}
         onClose={() => { setOpen(false); button.current?.focus(); }}>
         <header className={styles.settingsHeader}>
-          <Link className={styles.brand} href={homeHref} aria-label={t("home", { game: gameName })}>
-            <Image className={styles.brandIcon} src={logoSrc} alt="" width={42} height={42} />
-            <span><small>{gameCaption}</small><strong>{gameName}<span>.</span></strong></span>
-          </Link>
+          <Brand name={gameName} caption={gameCaption} logoSrc={logoSrc} href={homeHref}
+            ariaLabel={t("home", { game: gameName })} responsive="none" />
           <button ref={closeButton} type="button" className={styles.settingsClose} aria-label={t("close")}
             onClick={() => dialog.current?.close()}>
             <FontAwesomeIcon icon={faXmark} aria-hidden="true" />

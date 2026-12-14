@@ -8,7 +8,7 @@ import { faRightFromBracket, faRotateRight } from "@fortawesome/free-solid-svg-i
 import { getOutcome, type Game, type Player } from "../../../lib/connect-4/connect4";
 import AudioSettings from "../../shared/AudioSettings/AudioSettings";
 import useGameAudio from "../hooks/useGameAudio";
-import Brand from "../Brand/Brand";
+import Brand from "../../shared/Brand/Brand";
 import Button from "../../shared/Button/Button";
 import Dialog from "../../shared/Dialog/Dialog";
 import GameBoard from "../GameBoard/GameBoard";
@@ -62,7 +62,7 @@ export default function GamePanel({
     <main className={`${styles.page} ${className}`}>
       <div className={styles.shell}>
         <header className={styles.header}>
-          <Brand />
+          <Brand name={gameText("brandName")} caption={gameText("caption")} logoSrc="/images/connect-4/logo.svg" />
           <div className={styles.actions}>
             {headerActions}
             {onNewGame && <Button variant="secondary" onClick={() => request("new-game")}><FontAwesomeIcon icon={faRotateRight} aria-hidden="true" /> <span className={styles.label}>{t("newGame")}</span></Button>}

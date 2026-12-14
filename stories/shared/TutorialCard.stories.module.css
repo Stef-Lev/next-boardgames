@@ -1,0 +1,27 @@
+.page {
+  min-height: 100vh;
+  padding: var(--ui-space-24);
+  background: var(--ui-color-background);
+  color: var(--ui-color-text);
+  font-family: var(--ui-font-body);
+}
+
+.page section,
+.page aside {
+  max-width: 500px;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.2em;
+  line-height: 1.6;
+}
+
+.steps li + li {
+  margin-top: var(--ui-space-12);
+}
+
+.steps li::marker {
+  color: var(--ui-color-accent);
+  font-weight: var(--ui-font-weight-extrabold);
+}

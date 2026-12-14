@@ -1,13 +1,13 @@
 "use client";
 
-import Link from "next/link";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import AudioSettings from "../../shared/AudioSettings/AudioSettings";
+import Brand from "../../shared/Brand/Brand";
 import Dialog from "../../shared/Dialog/Dialog";
 import GameResult from "../../shared/GameResult/GameResult";
+import TutorialCard from "../../shared/TutorialCard/TutorialCard";
 import OthelloBoard from "../OthelloBoard/OthelloBoard";
 import { getGameOutcome, type Board, type CpuDifficulty, type Player, type Position } from "../../../lib/othello/othello";
 import styles from "./GamePanel.module.css";
@@ -240,10 +240,7 @@ export default function GamePanel({
       <audio ref={moveSound} src="/audio/othello/clicking-effect.mp3" preload="auto" aria-hidden="true" />
       <div className={styles.shell}>
         <header className={styles.header}>
-          <Link className={styles.brand} href="/">
-            <Image className={styles.brandMark} src="/images/othello/logo.svg" alt="" width={42} height={42} />
-            <span><small>{gameText("caption")}</small><strong>{gameText("name")}<span>.</span></strong></span>
-          </Link>
+          <Brand name={gameText("name")} caption={gameText("caption")} logoSrc="/images/othello/logo.svg" />
           <div className={styles.headerActions}>
             {onDifficultyChange && <button className={styles.secondaryButton} onClick={() => requestAction("difficulty")} type="button">{t("changeLevel")}</button>}
             {onNewGame && <button className={styles.secondaryButton} onClick={() => requestAction("new-game")} type="button">{t("newGame")}</button>}
@@ -296,17 +293,16 @@ export default function GamePanel({
             </div>
             <p className={styles.boardNote}>{t("boardNote")}</p>
           </section>
-          <aside className={styles.sidePanel}>
-            <p className={styles.eyebrow}>{t("rulesEyebrow")}</p>
-            <h2>{t("rulesTitleFirst")}<br />{t("rulesTitleSecond")}</h2>
-            <p>{t("rulesDescription")}</p>
+          <TutorialCard as="aside" className={styles.sidePanel} aboveTitle={t("rulesEyebrow")}
+            title={<>{t("rulesTitleFirst")}<br />{t("rulesTitleSecond")}</>}>
+            <p className={styles.rulesDescription}>{t("rulesDescription")}</p>
             <div className={styles.rule}>
               <span>01</span><p>{t("rule1")}</p>
               <span>02</span><p>{t("rule2")}</p>
               <span>03</span><p>{t("rule3")}</p>
             </div>
             <div className={styles.winNote}>{t("winNote")}</div>
-          </aside>
+          </TutorialCard>
         </div>
       </div>
       <Dialog

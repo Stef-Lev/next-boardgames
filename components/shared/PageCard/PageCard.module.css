@@ -2,6 +2,8 @@
   min-height: 100vh;
   padding: clamp(var(--ui-space-20), 5vw, 60px);
   background: radial-gradient(ellipse at 20% 5%, var(--ui-color-surface-raised), transparent 46%), var(--ui-color-background);
+  color: var(--ui-color-text);
+  font-family: var(--ui-font-body);
 }
 .card {
   max-width: 580px;
@@ -27,7 +29,7 @@
   font-weight: var(--ui-font-weight-extrabold);
   letter-spacing: 0.18em;
 }
-.card h1 {
+.title {
   margin: 15px 0;
   color: var(--ui-color-text-strong);
   font-family: var(--ui-font-display);
@@ -35,7 +37,7 @@
   line-height: 0.99;
   letter-spacing: -0.05em;
 }
-.card h1 em {
+.title em {
   color: var(--ui-color-accent);
   font-weight: var(--ui-font-weight-regular);
 }

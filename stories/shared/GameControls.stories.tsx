@@ -2,10 +2,13 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import AudioSettings from "../../components/shared/AudioSettings/AudioSettings";
+import Brand from "../../components/shared/Brand/Brand";
 import ColorPicker from "../../components/shared/ColorPicker/ColorPicker";
 import GameResult from "../../components/shared/GameResult/GameResult";
+import RematchDialog from "../../components/shared/RematchDialog/RematchDialog";
 import StrategyTip from "../../components/shared/StrategyTip/StrategyTip";
 import Disc from "../../components/connect-4/Disc/Disc";
+import { fn } from "storybook/test";
 
 const meta = {
   title: "Main elements/Game controls",
@@ -17,6 +20,11 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+function BrandDemo({ game, logoSrc }: { game: "yahtzee" | "othello" | "connect4" | "battleship"; logoSrc: string }) {
+  const t = useTranslations();
+  return <Brand name={t(`${game}.name`)} caption={t(`${game}.caption`)} logoSrc={logoSrc} />;
+}
 
 function AudioDemo({ game, logoSrc }: { game: "yahtzee" | "othello" | "connect4" | "battleship"; logoSrc: string }) {
   const t = useTranslations();
@@ -52,6 +60,10 @@ export const AudioYahtzee: Story = { name: "Audio settings - Yahtzee", render: (
 export const AudioOthello: Story = { name: "Audio settings - Othello", render: () => <AudioDemo game="othello" logoSrc="/images/othello/logo.svg" /> };
 export const AudioConnectFour: Story = { name: "Audio settings - Connect 4", render: () => <AudioDemo game="connect4" logoSrc="/images/connect-4/logo.svg" /> };
 export const AudioBattleship: Story = { name: "Audio settings - Battleship", render: () => <AudioDemo game="battleship" logoSrc="/images/battleship/logo.svg" /> };
+export const BrandYahtzee: Story = { name: "Brand - Yahtzee", render: () => <BrandDemo game="yahtzee" logoSrc="/images/yahtzee/logo.svg" /> };
+export const BrandOthello: Story = { name: "Brand - Othello", render: () => <BrandDemo game="othello" logoSrc="/images/othello/logo.svg" /> };
+export const BrandConnectFour: Story = { name: "Brand - Connect 4", render: () => <BrandDemo game="connect4" logoSrc="/images/connect-4/logo.svg" /> };
+export const BrandBattleship: Story = { name: "Brand - Battleship", render: () => <BrandDemo game="battleship" logoSrc="/images/battleship/logo.svg" /> };
 export const ColorOthello: Story = { name: "Color picker - Othello", render: () => <ColorDemo game="othello" /> };
 export const ColorConnectFour: Story = { name: "Color picker - Connect 4", render: () => <ColorDemo game="connect-4" /> };
 function ResultDemo() {
@@ -69,6 +81,21 @@ function TipDemo() {
   return <StrategyTip number="01" title={t("tipTitle")} description={t("tipDescription")} />;
 }
 export const Result: Story = { name: "Game result", render: () => <ResultDemo /> };
+export const Rematch: Story = {
+  name: "Rematch dialog",
+  render: () => <RematchDialog finished ownSuggested={false} otherSuggested={false}
+    otherPlayerName="Alex" disabled={false} onSuggest={fn()} />,
+};
+export const RematchIncoming: Story = {
+  name: "Rematch dialog - incoming",
+  render: () => <RematchDialog finished ownSuggested={false} otherSuggested
+    otherPlayerName="Alex" disabled={false} onSuggest={fn()} />,
+};
+export const RematchWaiting: Story = {
+  name: "Rematch dialog - waiting",
+  render: () => <RematchDialog finished ownSuggested otherSuggested={false}
+    otherPlayerName="Alex" disabled={false} onSuggest={fn()} />,
+};
 export const Tip: Story = {
   name: "Strategy tip",
   render: () => <TipDemo />,

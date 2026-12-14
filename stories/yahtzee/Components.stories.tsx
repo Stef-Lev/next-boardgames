@@ -5,14 +5,12 @@ import { fn } from "storybook/test";
 import Die from "../../components/yahtzee/Die/Die";
 import GameBoard from "../../components/yahtzee/GameBoard/GameBoard";
 import MultiplayerScoreTable from "../../components/yahtzee/MultiplayerScoreTable/MultiplayerScoreTable";
-import RematchDialog from "../../components/yahtzee/RematchDialog/RematchDialog";
 import ScoreItem from "../../components/yahtzee/ScoreItem/ScoreItem";
 import ScoreRuleList from "../../components/yahtzee/ScoreRuleList/ScoreRuleList";
 import ScoreSymbol from "../../components/yahtzee/ScoreSymbol/ScoreSymbol";
 import ScoreTable from "../../components/yahtzee/ScoreTable/ScoreTable";
 import SelectionCard from "../../components/yahtzee/SelectionCard/SelectionCard";
 import Stepper from "../../components/yahtzee/Stepper/Stepper";
-import TutorialCard from "../../components/yahtzee/TutorialCard/TutorialCard";
 import YahtzeeCelebration from "../../components/yahtzee/YahtzeeCelebration/YahtzeeCelebration";
 import CpuGame from "../../components/yahtzee/CpuGame/CpuGame";
 import SoloGame from "../../components/yahtzee/SoloGame/SoloGame";
@@ -97,22 +95,12 @@ function StepsDemo() {
   ]} />;
 }
 
-function TutorialDemo() {
-  const t = useTranslations("yahtzee.examples");
-  return <TutorialCard aboveTitle={t("howToPlay")} title={t("rollDice")} mode="dark">{t("tutorial")}</TutorialCard>;
-}
-
 export const DieStory: Story = { name: "Die", render: () => <DieDemo /> };
 export const Board: Story = { name: "GameBoard", render: () => <GameBoardDemo /> };
 export const MultiplayerScores: Story = {
   name: "MultiplayerScoreTable",
   render: () => <MultiplayerScoreTable ownPlayer={{ game: exampleGame }} opponent={{ game: newGame() }}
     options={scoreOptions(exampleGame)} onScore={fn()} />,
-};
-export const Rematch: Story = {
-  name: "RematchDialog",
-  render: () => <RematchDialog finished ownSuggested={false} otherSuggested={false}
-    otherPlayerName="Alex" disabled={false} onSuggest={fn()} />,
 };
 export const ScoreItems: Story = {
   name: "ScoreItem",
@@ -139,10 +127,6 @@ export const Selection: Story = {
 export const Steps: Story = {
   name: "Stepper",
   render: () => <StepsDemo />,
-};
-export const Tutorial: Story = {
-  name: "TutorialCard",
-  render: () => <TutorialDemo />,
 };
 export const Celebration: Story = { name: "YahtzeeCelebration", render: () => <CelebrationDemo /> };
 export const Solo: Story = { name: "SoloGame", render: () => <SoloGame /> };

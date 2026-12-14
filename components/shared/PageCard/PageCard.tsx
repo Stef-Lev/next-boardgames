@@ -10,17 +10,19 @@ type Props = {
   title: ReactNode;
   intro: string;
   children: ReactNode;
+  backHref?: string;
+  backLabel?: string;
   className?: string;
 };
 
-export default function PageCard({ eyebrow, title, intro, children, className = "" }: Props) {
-  const t = useTranslations("connect4");
+export default function PageCard({ eyebrow, title, intro, children, backHref = "/", backLabel, className = "" }: Props) {
+  const t = useTranslations("shared.pageCard");
   return (
     <main className={`${styles.page} ${className}`}>
       <section className={styles.card}>
-        <Link className={styles.back} href="/"><FontAwesomeIcon icon={faArrowLeft} aria-hidden="true" /> {t("back")}</Link>
+        <Link className={styles.back} href={backHref}><FontAwesomeIcon icon={faArrowLeft} aria-hidden="true" /> {backLabel ?? t("back")}</Link>
         <p className={styles.eyebrow}>{eyebrow}</p>
-        <h1>{title}</h1>
+        <h1 className={styles.title}>{title}</h1>
         <p className={styles.intro}>{intro}</p>
         {children}
       </section>

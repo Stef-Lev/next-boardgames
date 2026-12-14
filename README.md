@@ -40,6 +40,27 @@ forwards its class to its game board. `FleetSetup` uses a `display: contents`
 wrapper by default; override `display` when the wrapper itself needs a box.
 Normal CSS cascade and specificity determine which styles win.
 
+The shared `RematchDialog` accepts multiplayer match and suggestion state,
+the opponent's name, a disabled flag, and an `onSuggest` callback. Use that
+callback for both suggesting and accepting a rematch; the multiplayer game
+must supply the state and handle starting the next match. Multiplayer is not
+integrated yet.
+
+`TutorialCard` is shared by all games and uses Yahtzee's card styling.
+Pass a `title`, optional `aboveTitle`, and any React `children`, such as text,
+lists, or game-specific rule tables. `mode` selects `"dark"` (the default) or
+`"light"`; `as="aside"` changes the default section to an aside when the card
+is supplementary. The caller supplies and styles its own content.
+
+`Brand` provides the shared game header logo, caption, name, and home link.
+Pass `name`, `caption`, and `logoSrc`; use `href` and `ariaLabel` to customize
+the link, `titleAs="h1"` when it is the page heading, and `responsive` for
+standard, compact, or non-collapsing layouts.
+
+`PageCard` provides a full-page card with a back link, eyebrow, title, intro,
+and arbitrary children. Its back link defaults to the home page; `backHref` and
+`backLabel` can adapt it for other game pages.
+
 `TextField` and `Select` use React Aria Components. The text field retains a
 native input for accessibility and form behavior; the dropdown uses a custom
 listbox with keyboard support. Pass `Select` an `options` array and handle
