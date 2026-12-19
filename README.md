@@ -1,7 +1,7 @@
 # Board Games
 
-An initial Next.js app for a future collection of Yahtzee, Othello, Connect 4,
-and Battleship. The games have **not** been integrated yet.
+A collection of Yahtzee, Othello, Connect 4, and Battleship. Single-player
+games are available from the home page; multiplayer is not integrated yet.
 
 ## Getting started
 
@@ -106,15 +106,12 @@ The sibling projects use Next.js 16.4.6, React 19.3.1, TypeScript, the App
 Router, CSS Modules, and Socket.IO. They can be combined in one application,
 but their existing code cannot simply be copied without changes.
 
-A possible next step is to integrate one game at a time under routes such as
-`/yahtzee`, `/othello`, `/connect-4`, and `/battleship`, keeping each game's
-components, rules, and tests separate initially. Update its internal links,
-invite URLs, metadata, and global styles as it moves. Components and the
-assets needed for their stories are already separated by game; the game
-routes and multiplayer servers have not been integrated.
+Single-player routes live at `/<game>/single`, with components, rules, and
+tests separated by game. Game home pages, instructions, multiplayer routes,
+and servers have not been integrated.
 
 Battleship's music, hit, and sinking sound files are available in
-`public/audio/battleship` for the eventual game integration.
+`public/audio/battleship`.
 
 Multiplayer needs special attention: all four games currently initialize a
 Socket.IO server from `/api/socket`, use the default Socket.IO transport path,

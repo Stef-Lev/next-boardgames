@@ -4,7 +4,8 @@
 
 Bring the four sibling projects into one Next.js application without losing
 their gameplay, appearance, accessibility, or multiplayer behavior. The
-current app is a starter; none of the games are integrated yet.
+current app includes single-player routes for all four games; multiplayer and
+the other game pages are not yet integrated.
 
 This document defines the first two stages. The order and scope of subsequent
 stages will be discussed later; the proposed structure below is a guide, not a
@@ -92,8 +93,8 @@ from each game, including Yahtzee's solo and CPU game components. Reusable
 dialogs, link cards, buttons, audio settings, color pickers, result overlays,
 and strategy tips live under `components/shared`, with props for game-specific
 content. Yahtzee is the reference for their shared presentation. Existing game-rule, CPU, and audio-preference tests
-were converted to Vitest. Game routes, multiplayer servers, socket tests, and
-end-to-end integration are still future work.
+were converted to Vitest. Single-player routes are integrated; multiplayer
+servers, socket tests, and the remaining game routes are still future work.
 
 ### Initial component comparison
 

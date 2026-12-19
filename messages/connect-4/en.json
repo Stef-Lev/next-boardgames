@@ -3,6 +3,23 @@
   "brandName": "CONNECT 4",
   "caption": "THE FOUR-IN-A-ROW CLASSIC",
   "homeDescription": "Line up four discs before your opponent does.",
+  "single": {
+    "eyebrow": "JUST YOU & THE CPU",
+    "title": "Pick your",
+    "titleEmphasis": "color.",
+    "intro": "Red moves first. Choose a color and start playing against the CPU.",
+    "start": "Start game",
+    "gameEyebrow": "SOLO GAME",
+    "gameTitle": "Play",
+    "gameTitleEmphasis": "solo.",
+    "you": "You",
+    "cpu": "CPU",
+    "win": "You connected four!",
+    "lose": "The CPU connected four.",
+    "draw": "It's a draw!",
+    "yourTurn": "Your turn. Drop a {color} disc.",
+    "cpuThinking": "The CPU is thinking…"
+  },
   "examples": {
     "playTogether": "PLAY TOGETHER",
     "chooseColumn": "Choose a column",

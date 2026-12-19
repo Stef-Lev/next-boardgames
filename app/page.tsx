@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import Link from "next/link";
 
 export default function Home() {
   const t = useTranslations("shared.home");
@@ -6,8 +7,9 @@ export default function Home() {
   const othello = useTranslations("othello");
   const connect4 = useTranslations("connect4");
   const battleship = useTranslations("battleship");
-  const games = [yahtzee, othello, connect4, battleship].map((game) => ({
+  const games = [yahtzee, othello, connect4, battleship].map((game, index) => ({
     name: game("name"), description: game("homeDescription"),
+    href: ["/yahtzee/single", "/othello/single", "/connect-4/single", "/battleship/single"][index],
   }));
   return (
     <main className="container">
@@ -20,7 +22,7 @@ export default function Home() {
       <section aria-labelledby="games-heading">
         <div className="section-heading">
           <h2 id="games-heading">{t("collection")}</h2>
-          <span>{t("comingSoon")}</span>
+          <span>{t("singlePlayer")}</span>
         </div>
         <ul className="games">
           {games.map((game, index) => (
@@ -28,7 +30,7 @@ export default function Home() {
               <span className="game-number">0{index + 1}</span>
               <h3>{game.name}</h3>
               <p>{game.description}</p>
-              <span className="status">{t("notIntegrated")}</span>
+              <Link className="status" href={game.href} aria-label={t("playGame", { game: game.name })}>{t("play")}</Link>
             </li>
           ))}
         </ul>

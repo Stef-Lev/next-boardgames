@@ -1,0 +1,7 @@
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.disc { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.black { background: radial-gradient(circle at 35% 28%, #4b5354, #101719 70%); }
+.white { background: radial-gradient(circle at 35% 28%, #fffef5, #d6d4c8 80%); }
+@media (max-width: 600px) {
+  .choices { grid-template-columns: 1fr; }
+}

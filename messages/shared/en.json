@@ -6,10 +6,11 @@
   "home": {
     "eyebrow": "A collection in the making",
     "title": "Board games, together.",
-    "description": "One place for four games. The collection is being built; the games are not yet playable here.",
+    "description": "One place for four classic games. Play solo or challenge the CPU.",
     "collection": "The collection",
-    "comingSoon": "Coming soon",
-    "notIntegrated": "Not yet integrated"
+    "singlePlayer": "Single player",
+    "play": "Play",
+    "playGame": "Play {game}"
   },
   "audio": {
     "title": "Audio settings",
