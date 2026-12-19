@@ -47,7 +47,6 @@
 .wordmark,
 .topNote,
 .gameArt,
-.playButton,
 .footer {
   display: flex;
 }
@@ -68,7 +67,7 @@
   align-items: center;
   gap: 11px;
   color: var(--cream);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .17em;
   text-decoration: none;
@@ -102,7 +101,7 @@
   gap: 9px;
   margin: 0;
   color: #9ab5aa;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -126,7 +125,7 @@
 .eyebrow {
   margin: 0 0 10px;
   color: #dbb181;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: .18em;
   text-transform: uppercase;
@@ -371,7 +370,7 @@
   position: absolute;
   bottom: 19px;
   color: #8eaa9d;
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: .17em;
   text-transform: uppercase;
@@ -398,7 +397,7 @@
   min-height: 42px;
   margin: 0 0 18px;
   color: #a9c0b5;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.65;
 }
 
@@ -407,53 +406,53 @@
   gap: 11px;
 }
 
-.playButton {
+.modeButton {
+  display: flex;
   min-height: 43px;
+  width: 100%;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 10px;
   padding: 0 14px;
   border-radius: 7px;
-  color: #1d302d;
-  background: var(--gold);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-decoration: none;
   transition: background .18s ease, transform .18s ease;
 }
 
-.playButton:hover,
-.playButton:focus-visible {
+.modeButton:hover,
+.modeButton:focus-visible {
   transform: translateY(-1px);
   outline: 2px solid #fffaf099;
   outline-offset: 3px;
+}
+
+.singlePlayerButton {
+  color: #1d302d;
+  background: var(--gold);
+}
+
+.singlePlayerButton:hover,
+.singlePlayerButton:focus-visible {
   background: var(--goldBright);
 }
 
-.friendLink {
-  width: fit-content;
-  color: #dbb181;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .1em;
-  text-decoration: underline;
-  text-transform: uppercase;
-}
-
-.friendLink:hover,
-.friendLink:focus-visible {
+.multiplayerButton {
+  border: 1px solid #a9c0b566;
   color: var(--cream);
+  background: #ffffff08;
 }
 
-.friendLink:focus-visible,
+.multiplayerButton:hover,
+.multiplayerButton:focus-visible {
+  background: #ffffff14;
+}
+
+.modeButton:focus-visible,
 .wordmark:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 4px;
-}
-
-.buttonArrow {
-  font-size: 16px;
-  font-weight: 500;
 }
 
 .cardNumber {
@@ -461,7 +460,7 @@
   top: 14px;
   right: 17px;
   color: #c9d9cf45;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: .15em;
 }
@@ -472,7 +471,7 @@
   gap: 13px;
   margin-top: 35px;
   color: #779388;
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: .14em;
   text-align: center;
@@ -526,13 +525,13 @@
 
   .topNote {
     gap: 7px;
-    font-size: 7px;
-    letter-spacing: .1em;
+    font-size: 8px;
+    letter-spacing: .08em;
   }
 
   .wordmark {
     gap: 8px;
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .wordmarkIcon {
@@ -599,40 +598,23 @@
 
   .artCaption {
     bottom: 15px;
-    font-size: 7px;
+    font-size: 8px;
     letter-spacing: .1em;
   }
 
   .gameInfo { padding: 26px 15px 19px 10px; }
   .gameInfo h2 { font-size: 29px; }
-  .gameDescription { min-height: 48px; margin-bottom: 12px; font-size: 10px; }
-  .playButton { min-height: 40px; padding: 0 10px; font-size: 10px; }
-  .friendLink { font-size: 8px; letter-spacing: .06em; }
+  .gameDescription { min-height: 48px; margin-bottom: 12px; font-size: 12px; }
+  .modeButton { min-height: 42px; padding: 0 10px; font-size: 12px; }
 
   .footer {
     flex-wrap: wrap;
     gap: 8px;
-    font-size: 7px;
+    font-size: 8px;
   }
 }
 
 @media (max-width: 360px) {
   .gameCard { grid-template-columns: 84px minmax(0, 1fr); }
   .gameInfo h2 { font-size: 26px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .intro,
-  .gameCard,
-  .die,
-  .othelloBoard,
-  .battleshipGrid,
-  .connect4Board {
-    animation: none;
-  }
-
-  .gameCard,
-  .playButton {
-    transition: none;
-  }
 }

@@ -14,9 +14,9 @@
     "playModes": "Choose a mode",
     "topNote": "Four classics, always ready",
     "play": "Play",
-    "playGame": "Play {game}",
-    "playMultiplayer": "Play with a friend",
-    "playMultiplayerGame": "Play {game} with a friend",
+    "playGame": "Play {game} single player",
+    "multiplayer": "Multiplayer",
+    "playMultiplayerGame": "Play {game} multiplayer",
     "footerTagline": "Made for one more round",
     "footerDetails": "Four classics · Play solo · Challenge a friend"
   },

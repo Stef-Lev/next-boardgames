@@ -76,11 +76,11 @@ export default function Home() {
                 <h2>{game("name")}</h2>
                 <p className={styles.gameDescription}>{game("homeDescription")}</p>
                 <div className={styles.gameActions}>
-                  <Link className={styles.playButton} href={href} aria-label={t("playGame", { game: game("name") })}>
-                    <span>{t("play")}</span><span className={styles.buttonArrow} aria-hidden="true">↗</span>
+                  <Link className={`${styles.modeButton} ${styles.singlePlayerButton}`} href={href} aria-label={t("playGame", { game: game("name") })}>
+                    {t("singlePlayer")}
                   </Link>
-                  <Link className={styles.friendLink} href={multiplayerHref} aria-label={t("playMultiplayerGame", { game: game("name") })}>
-                    {t("playMultiplayer")}
+                  <Link className={`${styles.modeButton} ${styles.multiplayerButton}`} href={multiplayerHref} aria-label={t("playMultiplayerGame", { game: game("name") })}>
+                    {t("multiplayer")}
                   </Link>
                 </div>
               </div>

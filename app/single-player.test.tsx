@@ -37,9 +37,15 @@ afterEach(() => {
 
 it("links each game to its single-player and multiplayer routes", () => {
   render(<Home />);
-  for (const [name, path] of [["Yahtzee", "yahtzee"], ["Othello", "othello"], ["Connect 4", "connect-4"], ["Battleship", "battleship"]]) {
-    expect(screen.getByRole("link", { name: `Play ${name}` }).getAttribute("href")).toBe(`/${path}/single`);
-    expect(screen.getByRole("link", { name: `Play ${name} with a friend` }).getAttribute("href")).toBe(`/${path}/multi`);
+  const games = [["Yahtzee", "yahtzee"], ["Othello", "othello"], ["Battleship", "battleship"], ["Connect 4", "connect-4"]];
+  for (const [index, [name, path]] of games.entries()) {
+    const card = within(screen.getAllByRole("article")[index]);
+    const singlePlayer = card.getByRole("link", { name: `Play ${name} single player` });
+    const multiplayer = card.getByRole("link", { name: `Play ${name} multiplayer` });
+    expect(singlePlayer.getAttribute("href")).toBe(`/${path}/single`);
+    expect(singlePlayer.textContent).toBe("Single player");
+    expect(multiplayer.getAttribute("href")).toBe(`/${path}/multi`);
+    expect(multiplayer.textContent).toBe("Multiplayer");
   }
 });
 
