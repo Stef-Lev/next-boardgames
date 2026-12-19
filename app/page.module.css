@@ -1,0 +1,638 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap");
+
+.pageShell {
+  --night: #101f28;
+  --panel: #172a2c;
+  --cream: #fffaf0;
+  --soft: #83a196;
+  --gold: #e5b47c;
+  --goldBright: #f0c995;
+
+  min-height: 100vh;
+  color: #e8f1ec;
+  background:
+    radial-gradient(ellipse at 18% 0%, #315c534c, transparent 38rem),
+    radial-gradient(ellipse at 96% 58%, #c28a4d0b, transparent 36rem),
+    var(--night);
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.pageShell,
+.pageShell * {
+  box-sizing: border-box;
+}
+
+.pageShell a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pageShell ::selection {
+  color: var(--panel);
+  background: var(--gold);
+}
+
+.pageShell {
+  width: 100%;
+}
+
+.content {
+  width: min(calc(100% - 64px), 1120px);
+  margin: 0 auto;
+  padding: 34px 0 25px;
+}
+
+.topbar,
+.wordmark,
+.topNote,
+.gameArt,
+.playButton,
+.footer {
+  display: flex;
+}
+
+.topbar,
+.intro,
+.games,
+.footer {
+  width: 100%;
+}
+
+.topbar {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wordmark {
+  align-items: center;
+  gap: 11px;
+  color: var(--cream);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .17em;
+  text-decoration: none;
+}
+
+.wordmarkIcon {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  grid-template: repeat(2, 1fr) / repeat(2, 1fr);
+  gap: 4px;
+  padding: 7px;
+  transform: rotate(-8deg);
+  border: 1px solid #e5b47c66;
+  border-radius: 9px;
+  background: #e5b47c12;
+}
+
+.wordmarkIcon span {
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.wordmarkIcon span:nth-child(2),
+.wordmarkIcon span:nth-child(3) {
+  opacity: .46;
+}
+
+.topNote {
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: #9ab5aa;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8bc69b;
+  box-shadow: 0 0 12px #8bc69b85;
+}
+
+.intro {
+  max-width: 660px;
+  margin-left: 0;
+  padding: clamp(34px, 5vh, 48px) 0 28px;
+  animation: riseIn .7s both;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: #dbb181;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0 0 17px;
+  color: var(--cream);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(49px, 7.3vw, 82px);
+  font-weight: 500;
+  letter-spacing: -.052em;
+  line-height: .99;
+}
+
+.title em {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.description {
+  max-width: 560px;
+  margin: 0;
+  color: #a9c0b5;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 18px;
+}
+
+.gameCard {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(135px, .7fr) 1.3fr;
+  overflow: hidden;
+  border: 1px solid #ffffff1a;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #1a3031, #17282d 76%);
+  box-shadow: 0 22px 65px #080f1430;
+  animation: riseIn .65s both;
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.gameCard:nth-child(2) { animation-delay: .12s; }
+.gameCard:nth-child(3) { animation-delay: .24s; }
+.gameCard:nth-child(4) { animation-delay: .36s; }
+
+.gameCard:hover {
+  transform: translateY(-4px);
+  border-color: #e5b47c55;
+  box-shadow: 0 25px 70px #080f1452;
+}
+
+.othello {
+  background: linear-gradient(145deg, #1a3330, #17282d 76%);
+}
+
+.battleship {
+  background: linear-gradient(145deg, #193845, #17282d 76%);
+}
+
+.connect4 {
+  background: linear-gradient(145deg, #30394a, #17282d 76%);
+}
+
+.gameArt {
+  position: relative;
+  min-height: 262px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 45%, #dbb18115, transparent 66%);
+}
+
+.gameArt::before,
+.gameArt::after {
+  position: absolute;
+  border: 1px solid #ffffff0b;
+  border-radius: 50%;
+  content: "";
+}
+
+.gameArt::before {
+  width: 190px;
+  height: 190px;
+}
+
+.gameArt::after {
+  width: 145px;
+  height: 145px;
+}
+
+.die {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 82px;
+  height: 82px;
+  transform: rotate(-11deg);
+  border: 1px solid #fff2d88c;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #f3d09d, #c58f5e);
+  box-shadow: 0 15px 32px #090f176b, inset 0 2px 2px #fff5df;
+  animation: floatDie 4s ease-in-out infinite;
+}
+
+.die i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #29443b;
+  box-shadow: inset 0 1px 2px #10231eaa;
+}
+
+.pipOne { top: 16px; left: 16px; }
+.pipTwo { top: 16px; right: 16px; }
+.pipThree { top: 36px; left: 36px; }
+.pipFour { bottom: 16px; left: 16px; }
+.pipFive { right: 16px; bottom: 16px; }
+
+.othelloBoard,
+.battleshipGrid,
+.connect4Board {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 108px;
+  height: 108px;
+  border: 1px solid #b6d2b666;
+  border-radius: 12px;
+  box-shadow: 0 15px 32px #090f176b, inset 0 0 22px #122e25;
+}
+
+.othelloBoard {
+  transform: rotate(7deg);
+  background-color: #36705b;
+  background-image:
+    linear-gradient(#d2e0d433 1px, transparent 1px),
+    linear-gradient(90deg, #d2e0d433 1px, transparent 1px);
+  background-position: 8px 8px;
+  background-size: 23px 23px;
+  animation: floatOthello 4s ease-in-out -1.5s infinite;
+}
+
+.discDark,
+.discLight {
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  border: 1px solid #ffffff85;
+  border-radius: 50%;
+  box-shadow: 0 2px 3px #0005, inset 0 1px 2px #ffffff5c;
+}
+
+.discDark {
+  top: 33px;
+  left: 33px;
+  background: linear-gradient(145deg, #3b4743, #111a18 65%);
+}
+
+.discLight {
+  top: 33px;
+  right: 33px;
+  background: linear-gradient(145deg, #fffdf2, #c9cfc5);
+}
+
+.discLight:nth-of-type(3) { top: 56px; left: 33px; }
+.discDark:nth-of-type(4) { top: 56px; right: 33px; }
+
+.battleshipGrid {
+  transform: rotate(-5deg);
+  border-color: #b6d2d766;
+  background-color: #2c6170;
+  background-image:
+    linear-gradient(#d2e0d433 1px, transparent 1px),
+    linear-gradient(90deg, #d2e0d433 1px, transparent 1px);
+  background-position: 8px 8px;
+  background-size: 18px 18px;
+  animation: floatBattleship 4s ease-in-out -2.5s infinite;
+}
+
+.shipOne,
+.shipTwo {
+  position: absolute;
+  display: block;
+  border: 1px solid #f3d8aa;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #e5b47c, #9e7049);
+  box-shadow: 0 3px 5px #10231e66;
+}
+
+.shipOne { top: 24px; left: 14px; width: 54px; height: 12px; }
+.shipTwo { right: 20px; bottom: 14px; width: 12px; height: 38px; }
+
+.shotOne,
+.shotTwo {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fffaf0;
+  box-shadow: 0 0 8px #fffaf099;
+}
+
+.shotOne { top: 21px; right: 24px; }
+.shotTwo { bottom: 20px; left: 20px; }
+
+.connect4Board {
+  transform: rotate(4deg);
+  border-color: #a9c0d888;
+  background:
+    radial-gradient(circle, #17282d 0 8px, transparent 8.5px) 4px 4px / 27px 27px,
+    linear-gradient(145deg, #456b9a, #2d4f78);
+  box-shadow: 0 15px 32px #090f176b, inset 0 0 18px #10243a;
+  animation: floatConnect4 4s ease-in-out -3.5s infinite;
+}
+
+.connect4Board i {
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px #09101899, inset 0 1px 2px #ffffff80;
+}
+
+.connect4Red { background: linear-gradient(145deg, #ff7b72, #bd3f45); }
+.connect4Yellow { background: linear-gradient(145deg, #ffe07a, #c79538); }
+.connect4Board i:nth-child(1) { top: 31px; left: 31px; }
+.connect4Board i:nth-child(2) { top: 31px; right: 31px; }
+.connect4Three { top: 58px; left: 31px; }
+.connect4Four { top: 58px; right: 31px; }
+
+.artCaption {
+  position: absolute;
+  bottom: 19px;
+  color: #8eaa9d;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+
+.gameInfo {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  padding: 29px 27px 27px 13px;
+}
+
+.gameInfo h2 {
+  margin: 0 0 8px;
+  color: var(--cream);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 33px;
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+
+.gameDescription {
+  max-width: 240px;
+  min-height: 42px;
+  margin: 0 0 18px;
+  color: #a9c0b5;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.gameActions {
+  display: grid;
+  gap: 11px;
+}
+
+.playButton {
+  min-height: 43px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 14px;
+  border-radius: 7px;
+  color: #1d302d;
+  background: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .18s ease, transform .18s ease;
+}
+
+.playButton:hover,
+.playButton:focus-visible {
+  transform: translateY(-1px);
+  outline: 2px solid #fffaf099;
+  outline-offset: 3px;
+  background: var(--goldBright);
+}
+
+.friendLink {
+  width: fit-content;
+  color: #dbb181;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-decoration: underline;
+  text-transform: uppercase;
+}
+
+.friendLink:hover,
+.friendLink:focus-visible {
+  color: var(--cream);
+}
+
+.friendLink:focus-visible,
+.wordmark:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.buttonArrow {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.cardNumber {
+  position: absolute;
+  top: 14px;
+  right: 17px;
+  color: #c9d9cf45;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .15em;
+}
+
+.footer {
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin-top: 35px;
+  color: #779388;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.footerDivider {
+  color: #d6aa73;
+  font-size: 11px;
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatDie {
+  0%, 100% { transform: translateY(0) rotate(-11deg); }
+  50% { transform: translateY(-7px) rotate(-8deg); }
+}
+
+@keyframes floatOthello {
+  0%, 100% { transform: translateY(0) rotate(7deg); }
+  50% { transform: translateY(-7px) rotate(4deg); }
+}
+
+@keyframes floatBattleship {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-7px) rotate(-2deg); }
+}
+
+@keyframes floatConnect4 {
+  0%, 100% { transform: translateY(0) rotate(4deg); }
+  50% { transform: translateY(-7px) rotate(7deg); }
+}
+
+@media (max-width: 850px) {
+  .content { width: min(calc(100% - 42px), 650px); }
+  .intro { padding-top: 34px; }
+  .games { grid-template-columns: 1fr; }
+  .gameCard { grid-template-columns: minmax(155px, .65fr) 1.35fr; }
+  .gameArt { min-height: 240px; }
+  .gameInfo { padding-left: 17px; }
+}
+
+@media (max-width: 520px) {
+  .content {
+    width: min(calc(100% - 36px), 420px);
+    padding-top: 22px;
+  }
+
+  .topNote {
+    gap: 7px;
+    font-size: 7px;
+    letter-spacing: .1em;
+  }
+
+  .wordmark {
+    gap: 8px;
+    font-size: 9px;
+  }
+
+  .wordmarkIcon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .intro { padding: 34px 0 23px; }
+  .title { font-size: clamp(46px, 12vw, 59px); }
+
+  .gameCard { grid-template-columns: 112px minmax(0, 1fr); }
+  .gameArt { min-height: 230px; }
+  .gameArt::before { width: 142px; height: 142px; }
+  .gameArt::after { width: 112px; height: 112px; }
+
+  .die {
+    width: 68px;
+    height: 68px;
+    border-radius: 15px;
+  }
+
+  .die i { width: 7px; height: 7px; }
+  .pipOne { top: 13px; left: 13px; }
+  .pipTwo { top: 13px; right: 13px; }
+  .pipThree { top: 30px; left: 30px; }
+  .pipFour { bottom: 13px; left: 13px; }
+  .pipFive { right: 13px; bottom: 13px; }
+
+  .othelloBoard,
+  .battleshipGrid,
+  .connect4Board {
+    width: 89px;
+    height: 89px;
+  }
+
+  .othelloBoard,
+  .battleshipGrid {
+    background-position: 7px 7px;
+    background-size: 18px 18px;
+  }
+
+  .connect4Board { background-size: 22px 22px; }
+  .connect4Board i { width: 14px; height: 14px; }
+  .connect4Board i:nth-child(1),
+  .connect4Three { left: 26px; }
+  .connect4Board i:nth-child(2),
+  .connect4Four { right: 26px; }
+  .connect4Board i:nth-child(1),
+  .connect4Board i:nth-child(2) { top: 26px; }
+  .connect4Three,
+  .connect4Four { top: 48px; }
+
+  .shipOne { top: 20px; left: 12px; width: 44px; height: 10px; }
+  .shipTwo { right: 16px; bottom: 12px; width: 10px; height: 31px; }
+  .shotOne { top: 17px; right: 20px; }
+  .shotTwo { bottom: 16px; left: 16px; }
+
+  .discDark { top: 27px; left: 27px; }
+  .discLight { top: 27px; right: 27px; }
+  .discLight:nth-of-type(3) { top: 46px; left: 27px; }
+  .discDark:nth-of-type(4) { top: 46px; right: 27px; }
+  .discDark,
+  .discLight { width: 16px; height: 16px; }
+
+  .artCaption {
+    bottom: 15px;
+    font-size: 7px;
+    letter-spacing: .1em;
+  }
+
+  .gameInfo { padding: 26px 15px 19px 10px; }
+  .gameInfo h2 { font-size: 29px; }
+  .gameDescription { min-height: 48px; margin-bottom: 12px; font-size: 10px; }
+  .playButton { min-height: 40px; padding: 0 10px; font-size: 10px; }
+  .friendLink { font-size: 8px; letter-spacing: .06em; }
+
+  .footer {
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 7px;
+  }
+}
+
+@media (max-width: 360px) {
+  .gameCard { grid-template-columns: 84px minmax(0, 1fr); }
+  .gameInfo h2 { font-size: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro,
+  .gameCard,
+  .die,
+  .othelloBoard,
+  .battleshipGrid,
+  .connect4Board {
+    animation: none;
+  }
+
+  .gameCard,
+  .playButton {
+    transition: none;
+  }
+}

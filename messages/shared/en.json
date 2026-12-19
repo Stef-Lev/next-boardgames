@@ -6,14 +6,19 @@
   "home": {
     "eyebrow": "A collection in the making",
     "title": "Board games, together.",
+    "titleLead": "Board games,",
+    "titleEmphasis": "together.",
     "description": "One place for four classic games. Play solo, challenge the CPU, or invite a friend.",
     "collection": "The collection",
     "singlePlayer": "Single player",
     "playModes": "Choose a mode",
+    "topNote": "Four classics, always ready",
     "play": "Play",
     "playGame": "Play {game}",
     "playMultiplayer": "Play with a friend",
-    "playMultiplayerGame": "Play {game} with a friend"
+    "playMultiplayerGame": "Play {game} with a friend",
+    "footerTagline": "Made for one more round",
+    "footerDetails": "Four classics · Play solo · Challenge a friend"
   },
   "audio": {
     "title": "Audio settings",
