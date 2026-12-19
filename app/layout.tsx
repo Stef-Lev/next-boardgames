@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
+import OfflineSupport from "./OfflineSupport";
 import "../ui/tokens.css";
 import "./globals.css";
 
@@ -13,7 +14,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const locale = await getLocale();
   return (
     <html lang={locale}>
-      <body><NextIntlClientProvider>{children}</NextIntlClientProvider></body>
+      <body><NextIntlClientProvider>{children}<OfflineSupport /></NextIntlClientProvider></body>
     </html>
   );
 }

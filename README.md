@@ -110,6 +110,12 @@ Single-player routes live at `/<game>/single`, with components, rules, and
 tests separated by game. Game home pages, instructions, multiplayer routes,
 and servers have not been integrated.
 
+The app caches its home page and all four single-player games for offline use.
+Open the app while online once to let the service worker cache the pages and
+their assets; afterwards, the games can be reopened or refreshed without a
+connection. This requires a browser that supports service workers and a secure
+context (HTTPS, or localhost during development).
+
 Battleship's music, hit, and sinking sound files are available in
 `public/audio/battleship`.
 
