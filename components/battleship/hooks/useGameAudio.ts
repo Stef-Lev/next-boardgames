@@ -1,15 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
+import useHydratedAudioPreferences, {
+  defaultAudioPreferences,
+  type AudioPreferences,
+} from "../../shared/AudioSettings/useHydratedAudioPreferences";
 
-type AudioPreferences = {
-  musicVolume: number;
-  effectsVolume: number;
-  lastMusicVolume: number;
-  lastEffectsVolume: number;
-};
-
-const defaults: AudioPreferences = { musicVolume: 20, effectsVolume: 100, lastMusicVolume: 20, lastEffectsVolume: 100 };
 const storageKey = "battleship-audio-settings";
 
 function validVolume(value: unknown): value is number {
@@ -17,10 +13,9 @@ function validVolume(value: unknown): value is number {
 }
 
 function loadPreferences(): AudioPreferences {
-  if (typeof window === "undefined") return defaults;
   try {
     const stored = window.localStorage.getItem(storageKey);
-    if (!stored) return defaults;
+    if (!stored) return defaultAudioPreferences;
     const value: unknown = JSON.parse(stored);
     if (typeof value === "object" && value !== null &&
       "musicVolume" in value && validVolume(value.musicVolume) &&
@@ -36,7 +31,7 @@ function loadPreferences(): AudioPreferences {
   } catch (error) {
     console.error("Could not load saved audio settings", error);
   }
-  return defaults;
+  return defaultAudioPreferences;
 }
 
 function play(audio: HTMLAudioElement) {
@@ -47,19 +42,24 @@ function play(audio: HTMLAudioElement) {
 }
 
 export default function useGameAudio() {
-  const [preferences, setPreferences] = useState(loadPreferences);
-  const current = useRef(preferences);
+  const { preferences, setPreferences, ready } = useHydratedAudioPreferences(loadPreferences);
+  const current = useRef(defaultAudioPreferences);
   const music = useRef<HTMLAudioElement>(null);
   const hit = useRef<HTMLAudioElement>(null);
   const bomb = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
+    current.current = preferences;
+  }, [preferences]);
+
+  useEffect(() => {
+    if (!ready) return;
     try {
       window.localStorage.setItem(storageKey, JSON.stringify(preferences));
     } catch (error) {
       console.error("Could not save audio settings", error);
     }
-  }, [preferences]);
+  }, [preferences, ready]);
 
   useEffect(() => {
     const tracks = [music.current, hit.current, bomb.current];
@@ -69,19 +69,19 @@ export default function useGameAudio() {
   const startMusic = useCallback(() => {
     const track = music.current;
     const volume = current.current.musicVolume;
-    if (!track || !volume || !track.paused) return;
+    if (!ready || !track || !volume || !track.paused) return;
     track.volume = volume / 100;
     play(track);
-  }, []);
+  }, [ready]);
 
   const playEffect = useCallback((effect: "hit" | "bomb" | null) => {
-    if (!effect || current.current.effectsVolume === 0) return;
+    if (!ready || !effect || current.current.effectsVolume === 0) return;
     const track = effect === "hit" ? hit.current : bomb.current;
     if (!track) return;
     track.volume = current.current.effectsVolume / 100;
     track.currentTime = 0;
     play(track);
-  }, []);
+  }, [ready]);
 
   function updateMusicVolume(volume: number) {
     const next = { ...current.current, musicVolume: volume, lastMusicVolume: volume > 0 ? volume : current.current.lastMusicVolume };

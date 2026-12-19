@@ -34,6 +34,7 @@
   letter-spacing: 0.12em;
 }
 .text strong {
+  color: var(--ui-color-text-strong);
   font-size: var(--ui-font-size-14);
 }
 @media (max-width: 640px) {

@@ -4,6 +4,10 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import AudioSettings from "../../shared/AudioSettings/AudioSettings";
+import useHydratedAudioPreferences, {
+  defaultAudioPreferences,
+  type AudioPreferences,
+} from "../../shared/AudioSettings/useHydratedAudioPreferences";
 import Brand from "../../shared/Brand/Brand";
 import Dialog from "../../shared/Dialog/Dialog";
 import GameResult from "../../shared/GameResult/GameResult";
@@ -14,25 +18,11 @@ import styles from "./GamePanel.module.css";
 
 type PendingAction = "new-game" | "difficulty" | "leave";
 
-type AudioPreferences = {
-  musicVolume: number;
-  effectsVolume: number;
-  lastMusicVolume: number;
-  lastEffectsVolume: number;
-};
-
 type StoredAudioPreferences = Pick<AudioPreferences, "musicVolume" | "effectsVolume"> &
   Partial<Pick<AudioPreferences, "lastMusicVolume" | "lastEffectsVolume">> & {
     musicMuted?: boolean;
     effectsMuted?: boolean;
   };
-
-const defaultAudioPreferences: AudioPreferences = {
-  musicVolume: 20,
-  effectsVolume: 100,
-  lastMusicVolume: 20,
-  lastEffectsVolume: 100,
-};
 
 function isValidVolume(volume: unknown): volume is number {
   return typeof volume === "number" && Number.isFinite(volume) && volume >= 0 && volume <= 100;
@@ -99,7 +89,8 @@ export default function GamePanel({
   const difficultyText = useTranslations("othello.difficulty");
   const router = useRouter();
   const [pendingAction, setPendingAction] = useState<PendingAction | null>(null);
-  const [audioPreferences, setAudioPreferences] = useState(loadAudioPreferences);
+  const { preferences: audioPreferences, setPreferences: setAudioPreferences, ready: audioReady } =
+    useHydratedAudioPreferences(loadAudioPreferences);
   const { musicVolume, effectsVolume, lastMusicVolume, lastEffectsVolume } = audioPreferences;
   const backgroundMusic = useRef<HTMLAudioElement | null>(null);
   const moveSound = useRef<HTMLAudioElement | null>(null);
@@ -109,14 +100,16 @@ export default function GamePanel({
   const gameInProgress = turn !== null && (lastMove != null || blackScore + whiteScore > 4);
 
   useEffect(() => {
+    if (!audioReady) return;
     try {
       window.localStorage.setItem("othello-audio-settings", JSON.stringify(audioPreferences));
     } catch (error) {
       console.error("Could not save audio settings", error);
     }
-  }, [audioPreferences]);
+  }, [audioPreferences, audioReady]);
 
   useEffect(() => {
+    if (!audioReady) return;
     const music = backgroundMusic.current;
     if (!music) return;
     music.volume = musicVolume / 100;
@@ -126,9 +119,10 @@ export default function GamePanel({
       return;
     }
     void music.play().catch(() => music.pause());
-  }, [musicVolume]);
+  }, [audioReady, musicVolume]);
 
   useEffect(() => {
+    if (!audioReady) return;
     const sound = moveSound.current;
     if (!sound) return;
     sound.volume = effectsVolume / 100;
@@ -137,7 +131,7 @@ export default function GamePanel({
       sound.pause();
       sound.currentTime = 0;
     }
-  }, [effectsVolume]);
+  }, [audioReady, effectsVolume]);
 
   useEffect(() => () => {
     backgroundMusic.current?.pause();
@@ -146,7 +140,7 @@ export default function GamePanel({
 
   function playMusic(volume = musicVolume) {
     const music = backgroundMusic.current;
-    if (!music || volume === 0) return;
+    if (!audioReady || !music || volume === 0) return;
     music.volume = volume / 100;
     music.muted = false;
     void music.play().catch(() => music.pause());
@@ -191,7 +185,7 @@ export default function GamePanel({
   }
 
   function handleMove(position: Position) {
-    if (effectsVolume > 0 && moveSound.current) {
+    if (audioReady && effectsVolume > 0 && moveSound.current) {
       moveSound.current.volume = effectsVolume / 100;
       moveSound.current.muted = false;
       moveSound.current.currentTime = 0;

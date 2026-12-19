@@ -1,10 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import AudioSettings from "../../shared/AudioSettings/AudioSettings";
+import useHydratedAudioPreferences, {
+  defaultAudioPreferences,
+  type AudioPreferences,
+} from "../../shared/AudioSettings/useHydratedAudioPreferences";
 import Brand from "../../shared/Brand/Brand";
 import GameResult from "../../shared/GameResult/GameResult";
 import Die from "../Die/Die";
@@ -13,24 +17,10 @@ import YahtzeeCelebration from "../YahtzeeCelebration/YahtzeeCelebration";
 import { categories, isNewYahtzeeRoll, scoreOptions, totals, type Category, type Game } from "../../../lib/yahtzee/yahtzee";
 import styles from "./GameBoard.module.css";
 
-type AudioPreferences = {
-  musicVolume: number;
-  effectsVolume: number;
-  lastMusicVolume: number;
-  lastEffectsVolume: number;
-};
-
 type StoredAudioSettings = Pick<AudioPreferences, "musicVolume" | "effectsVolume"> &
   Partial<Pick<AudioPreferences, "lastMusicVolume" | "lastEffectsVolume">> & {
   musicMuted?: boolean;
   effectsMuted?: boolean;
-};
-
-const defaultAudioSettings: AudioPreferences = {
-  musicVolume: 20,
-  effectsVolume: 100,
-  lastMusicVolume: 20,
-  lastEffectsVolume: 100,
 };
 
 function isValidVolume(volume: unknown): volume is number {
@@ -49,7 +39,6 @@ function isAudioSettings(value: unknown): value is StoredAudioSettings {
 }
 
 function getAudioSettings(): AudioPreferences {
-  if (typeof window === "undefined") return defaultAudioSettings;
   try {
     const stored = window.localStorage.getItem("yahtzee-audio-settings");
     if (stored) {
@@ -70,7 +59,7 @@ function getAudioSettings(): AudioPreferences {
   } catch (error) {
     console.error("Could not load saved audio settings", error);
   }
-  return defaultAudioSettings;
+  return defaultAudioPreferences;
 }
 
 type Props = {
@@ -97,7 +86,8 @@ export default function GameBoard({
 }: Props) {
   const t = useTranslations("yahtzee.board");
   const gameText = useTranslations("yahtzee");
-  const [audioSettings, setAudioSettings] = useState(getAudioSettings);
+  const { preferences: audioSettings, setPreferences: setAudioSettings, ready: audioReady } =
+    useHydratedAudioPreferences(getAudioSettings);
   const { musicVolume, effectsVolume, lastMusicVolume, lastEffectsVolume } = audioSettings;
   const backgroundMusic = useRef<HTMLAudioElement | null>(null);
   const diceRollSound = useRef<HTMLAudioElement | null>(null);
@@ -149,14 +139,16 @@ export default function GameBoard({
   }
 
   useEffect(() => {
+    if (!audioReady) return;
     try {
       window.localStorage.setItem("yahtzee-audio-settings", JSON.stringify(audioSettings));
     } catch (error) {
       console.error("Could not save audio settings", error);
     }
-  }, [audioSettings]);
+  }, [audioReady, audioSettings]);
 
   useEffect(() => {
+    if (!audioReady) return;
     const music = backgroundMusic.current;
     if (!music) return;
     music.volume = musicVolume / 100;
@@ -167,17 +159,21 @@ export default function GameBoard({
       musicStarted.current = true;
       void music.play().catch(() => music.pause());
     }
-  }, [musicVolume]);
+  }, [audioReady, musicVolume]);
 
   function playMusic(volume = musicVolume) {
     const music = backgroundMusic.current;
-    if (!music || volume === 0) return;
+    if (!audioReady || !music || volume === 0) return;
     music.muted = false;
     music.volume = volume / 100;
     void music.play().catch(() => music.pause());
   }
 
   useEffect(() => {
+    if (!audioReady) {
+      previousGame.current = game;
+      return;
+    }
     const previous = previousGame.current;
     const rolledDice = game.rollsLeft < previous.rollsLeft &&
       game.dice.some((die, index) => die.rollId > (previous.dice[index]?.rollId ?? 0));
@@ -199,7 +195,7 @@ export default function GameBoard({
     }
 
     previousGame.current = game;
-  }, [effectsVolume, game]);
+  }, [audioReady, effectsVolume, game]);
 
   return (
     <main className={`${styles.page} ${className}`}>
