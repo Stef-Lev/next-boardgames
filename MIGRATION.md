@@ -4,8 +4,8 @@
 
 Bring the four sibling projects into one Next.js application without losing
 their gameplay, appearance, accessibility, or multiplayer behavior. The
-current app includes single-player routes for all four games; multiplayer and
-the other game pages are not yet integrated.
+current app includes single-player and multiplayer routes for all four games.
+Game home and instruction pages remain outside the integrated app.
 
 This document defines the first two stages. The order and scope of subsequent
 stages will be discussed later; the proposed structure below is a guide, not a
@@ -93,8 +93,9 @@ from each game, including Yahtzee's solo and CPU game components. Reusable
 dialogs, link cards, buttons, audio settings, color pickers, result overlays,
 and strategy tips live under `components/shared`, with props for game-specific
 content. Yahtzee is the reference for their shared presentation. Existing game-rule, CPU, and audio-preference tests
-were converted to Vitest. Single-player routes are integrated; multiplayer
-servers, socket tests, and the remaining game routes are still future work.
+were converted to Vitest. Single-player and multiplayer routes are integrated;
+the multiplayer server uses one Socket.IO instance with isolated namespaces
+and a central `/api/socket` bootstrap.
 
 ### Initial component comparison
 
@@ -156,16 +157,20 @@ public/
     battleship/
 pages/
   api/
-    yahtzee/socket.ts
-    othello/socket.ts
-    connect-4/socket.ts
-    battleship/socket.ts
+    socket.ts                    # shared Socket.IO bootstrap
+lib/
+  shared/
+    socket-client.ts
+  yahtzee/socket-server.ts
+  othello/socket-server.ts
+  connect-4/socket-server.ts
+  battleship/socket-server.ts
 ```
 
-The API paths above are a possible organization for the existing Pages Router
-handlers, not a complete Socket.IO design. Keep game rules and server-only
-room logic separated, regardless of final directory names. Assets in
-`public/audio/yahtzee/`, for example, are addressed as `/audio/yahtzee/...`.
+The shared API route bootstraps the single Socket.IO server and registers the
+game-specific namespace handlers. Keep game rules and server-only room logic
+separated. Assets in `public/audio/yahtzee/`, for example, are addressed as
+`/audio/yahtzee/...`.
 
 ## Practices and migration considerations
 
@@ -184,13 +189,10 @@ room logic separated, regardless of final directory names. Assets in
   `public/logo.svg`. Update every asset reference. Connect 4's README says its
   audio is absent, but the inspected repository tracks both listed MP3s;
   verify the assets and update documentation during migration.
-- **Multiplayer isolation.** All four projects currently initialize Socket.IO
-  through `/api/socket` with the default transport path; several use the same
-  `server.io` property. Moving the API handlers to separate folders alone does
-  not isolate Socket.IO. Choose either a shared server with isolated game
-  namespaces and room handling, or separate transport paths and server
-  registrations. Update both client and server initialization, test
-  concurrent games, and prevent cross-game event or room collisions.
+- **Multiplayer isolation.** One shared server is initialized at
+  `/api/socket`; game-specific handlers register under isolated namespaces.
+  Use the shared client lifecycle helper, keep game rooms and protocol types
+  separate, and test simultaneous connections across namespaces.
 - **Preserve security and sessions.** Keep server-side move and fleet
   validation, Battleship's hidden opponent fleet, and each game's existing
   room, invite, reconnect, rematch, expiration, and lobby behavior where
@@ -201,10 +203,11 @@ room logic separated, regardless of final directory names. Assets in
   suitable shared state and Socket.IO routing strategy. Do not promise
   persistence or horizontal scaling without implementing and testing it.
 - **Testing.** Carry over the existing rules, CPU, multiplayer, socket, and
-  audio-preference tests where present. Add targeted regression tests for
-  routing, shared components, game isolation, and simultaneous multiplayer
-  sessions. Run lint, tests, production build, and Storybook checks as
-  relevant to each change.
+  audio-preference tests where present. The unified socket integration test
+  exercises the four namespaces, room creation/joining, Yahtzee matchmaking,
+  turn validation, and Battleship's private fleet state. Continue adding
+  targeted regressions for shared components and simultaneous sessions. Run
+  lint, tests, production build, and Storybook checks as relevant.
 - **Accessibility and audio.** Preserve keyboard and touch interactions,
   accessible labels and dialogs, and responsive layouts. Retain independent
   audio settings where supported and start audio only after user interaction.

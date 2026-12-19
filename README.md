@@ -1,7 +1,7 @@
 # Board Games
 
-A collection of Yahtzee, Othello, Connect 4, and Battleship. Single-player
-games are available from the home page; multiplayer is not integrated yet.
+A collection of Yahtzee, Othello, Connect 4, and Battleship. Single-player and
+online multiplayer modes are available for all four games from the home page.
 
 ## Getting started
 
@@ -106,9 +106,10 @@ The sibling projects use Next.js 16.4.6, React 19.3.1, TypeScript, the App
 Router, CSS Modules, and Socket.IO. They can be combined in one application,
 but their existing code cannot simply be copied without changes.
 
-Single-player routes live at `/<game>/single`, with components, rules, and
-tests separated by game. Game home pages, instructions, multiplayer routes,
-and servers have not been integrated.
+Single-player routes live at `/<game>/single` and multiplayer routes at
+`/<game>/multi`. The multiplayer setup carries over each sibling game's
+room-creation, joining, turn validation, reconnect, rematch, and lobby features.
+Yahtzee also retains its online player challenge lobby.
 
 The app caches its home page and all four single-player games for offline use.
 Open the app while online once to let the service worker cache the pages and
@@ -119,18 +120,16 @@ context (HTTPS, or localhost during development).
 Battleship's music, hit, and sinking sound files are available in
 `public/audio/battleship`.
 
-Multiplayer needs special attention: all four games currently initialize a
-Socket.IO server from `/api/socket`, use the default Socket.IO transport path,
-and store rooms in memory. Some also use the same `server.io` property. A
-combined app needs an intentionally shared server with isolated game
-namespaces and room handling, or separate Socket.IO paths and initialization.
-Simply copying the handlers would conflict. Preserve each game's validation,
-reconnection behavior, and room isolation, and test multiple games at once.
+The single `/api/socket` endpoint starts one Socket.IO server. It registers
+separate `/yahtzee`, `/othello`, `/connect-4`, and `/battleship` namespaces,
+with game-specific room handlers under `lib/<game>/socket-server.ts`. Client
+startup and cleanup are shared through `lib/shared/socket-client.ts`. This
+keeps room events and in-memory state isolated while allowing all games to
+share the same HTTP server.
 
-The current multiplayer implementations require a persistent Node.js server
-and WebSocket-capable proxy. Rooms are lost on restart; scaling across server
-instances requires suitable shared state and Socket.IO session routing. The
-starter app does not yet include multiplayer infrastructure.
+Multiplayer requires a persistent Node.js server and a WebSocket-capable
+proxy. Rooms are kept in memory and are lost on restart; multi-instance
+deployment requires shared room state and Socket.IO session routing.
 
 See the [migration plan](./MIGRATION.md) for the initial stages, proposed
 structure, and practices.

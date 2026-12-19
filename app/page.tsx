@@ -10,6 +10,7 @@ export default function Home() {
   const games = [yahtzee, othello, connect4, battleship].map((game, index) => ({
     name: game("name"), description: game("homeDescription"),
     href: ["/yahtzee/single", "/othello/single", "/connect-4/single", "/battleship/single"][index],
+    multiplayerHref: ["/yahtzee/multi", "/othello/multi", "/connect-4/multi", "/battleship/multi"][index],
   }));
   return (
     <main className="container">
@@ -22,7 +23,7 @@ export default function Home() {
       <section aria-labelledby="games-heading">
         <div className="section-heading">
           <h2 id="games-heading">{t("collection")}</h2>
-          <span>{t("singlePlayer")}</span>
+          <span>{t("playModes")}</span>
         </div>
         <ul className="games">
           {games.map((game, index) => (
@@ -30,7 +31,10 @@ export default function Home() {
               <span className="game-number">0{index + 1}</span>
               <h3>{game.name}</h3>
               <p>{game.description}</p>
-              <Link className="status" href={game.href} aria-label={t("playGame", { game: game.name })}>{t("play")}</Link>
+              <div className="game-actions">
+                <Link className="status" href={game.href} aria-label={t("playGame", { game: game.name })}>{t("play")}</Link>
+                <Link className="status" href={game.multiplayerHref} aria-label={t("playMultiplayerGame", { game: game.name })}>{t("playMultiplayer")}</Link>
+              </div>
             </li>
           ))}
         </ul>

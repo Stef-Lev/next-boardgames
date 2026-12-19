@@ -97,8 +97,14 @@ h1 {
   line-height: 1.5;
 }
 
-.status {
+.game-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
   margin-top: auto;
+}
+
+.status {
   color: #a04e37;
 }
 

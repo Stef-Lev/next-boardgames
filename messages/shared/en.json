@@ -6,11 +6,14 @@
   "home": {
     "eyebrow": "A collection in the making",
     "title": "Board games, together.",
-    "description": "One place for four classic games. Play solo or challenge the CPU.",
+    "description": "One place for four classic games. Play solo, challenge the CPU, or invite a friend.",
     "collection": "The collection",
     "singlePlayer": "Single player",
+    "playModes": "Choose a mode",
     "play": "Play",
-    "playGame": "Play {game}"
+    "playGame": "Play {game}",
+    "playMultiplayer": "Play with a friend",
+    "playMultiplayerGame": "Play {game} with a friend"
   },
   "audio": {
     "title": "Audio settings",

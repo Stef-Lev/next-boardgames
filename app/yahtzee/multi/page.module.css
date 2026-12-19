@@ -1,0 +1,121 @@
+.lobby {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px;
+  background: radial-gradient(ellipse at 20% 5%, #315c53, transparent 46%), #101f28;
+}
+
+.lobbyCard {
+  width: min(100%, 520px);
+  padding: clamp(24px, 5vw, 46px);
+  border: 1px solid #536e65;
+  border-radius: 20px;
+  background: #19333a;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, .25);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #b7ccc2;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.back svg { flex: 0 0 14px; width: 14px; height: 14px; }
+.back:hover { color: white; }
+.eyebrow { margin: 40px 0 10px; color: #d6aa73; font-size: 10px; font-weight: 800; letter-spacing: .17em; }
+.lobbyCard h1 { margin: 0; color: #fffaf0; font-family: Georgia, serif; font-size: 38px; }
+.description { margin: 14px 0 30px; color: #b7cfc2; line-height: 1.6; }
+.form { display: grid; gap: 10px; }
+.form label, .invite label { color: #b7d0bc; font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+.form input, .invite input { min-width: 0; border: 1px solid #607c72; border-radius: 9px; background: #132d30; color: #f9f6ec; font: inherit; }
+.form input { padding: 14px; }
+.form input::placeholder { color: #93aa9e; }
+.form button, .invite button { border: 0; border-radius: 9px; background: #e5b47c; color: #1d3836; font: inherit; font-weight: 800; cursor: pointer; }
+.form button { margin-top: 6px; padding: 14px; }
+.form button:disabled { opacity: .5; cursor: default; }
+.form button:hover:not(:disabled), .invite button:hover { background: #f5ca96; }
+.connection { margin: 18px 0 0; color: #a9c2b5; font-size: 12px; }
+.error, .roomError { color: #ffd2be; font-size: 13px; line-height: 1.5; }
+.playChoices button:focus-visible, .playerList button:focus-visible, .challenge button:focus-visible, .textButton:focus-visible {
+  outline: 2px solid #f0c894;
+  outline-offset: 3px;
+}
+.playChoices { display: grid; gap: 10px; }
+.playChoices > button:not(.textButton) { display: grid; gap: 5px; padding: 16px; border: 1px solid #607c72; border-radius: 10px; background: #132d30; color: #f9f6ec; text-align: left; cursor: pointer; }
+.playChoices > button:not(.textButton):hover:not(:disabled) { border-color: #e5b47c; background: #1d3d3d; }
+.playChoices > button:disabled { opacity: .55; cursor: default; }
+.playChoices strong { color: #f0c894; font-size: 16px; }
+.playChoices span { color: #b7cfc2; font-size: 12px; }
+.textButton { justify-self: start; padding: 5px 0; border: 0; background: transparent; color: #b7ccc2; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.textButton:hover { color: white; }
+.textButton:disabled { opacity: .5; cursor: default; }
+.playChoices .textButton { margin-top: 4px; }
+.playerList { display: grid; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.playerList li { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid #536e65; border-radius: 10px; background: #132d30; color: #f9f6ec; }
+.playerIcon { display: grid; flex: 0 0 42px; width: 42px; height: 42px; place-items: center; border-radius: 50%; background: #264943; color: #e5b47c; }
+.playerIcon svg { width: 17px; height: 17px; }
+.playerList li strong { overflow: hidden; flex: 1; text-overflow: ellipsis; }
+.onlineStatus { color: #a9c2b5; font-size: 11px; }
+.playerList button, .challenge button { padding: 9px 12px; border: 0; border-radius: 8px; background: #e5b47c; color: #1d3836; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+.playerList button:disabled, .challenge button:disabled { opacity: .55; cursor: default; }
+.emptyPlayers { margin: 18px 0 0; padding: 16px; border: 1px dashed #607c72; border-radius: 10px; color: #b7cfc2; font-size: 13px; line-height: 1.5; }
+.challenge { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-top: 16px; padding: 12px; border: 1px solid #e5b47c; border-radius: 11px; background: rgba(229, 180, 124, .1); }
+.challengeText { display: grid; flex: 1; gap: 4px; min-width: 150px; color: #fffaf0; }
+.challengeText span { color: #b7cfc2; font-size: 11px; }
+.challenge .declineButton { border: 1px solid #607c72; background: transparent; color: #d6e0d7; }
+.pendingChallenge { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; padding: 12px; border-radius: 9px; background: #264943; color: #f0c894; font-size: 13px; }
+.pendingChallenge .textButton { flex-shrink: 0; }
+
+.roomBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px clamp(24px, 3vw, 42px);
+  border-bottom: 1px solid rgba(255, 255, 255, .09);
+  background: #1c3c3b;
+}
+.players { display: flex; flex-wrap: wrap; gap: 10px; }
+.player, .waiting { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; min-width: 130px; padding: 9px 12px; border: 1px solid #57766a; border-radius: 9px; color: #f9f6ec; font-size: 12px; }
+.activePlayer { border-color: #e5b47c; background: rgba(229, 180, 124, .1); }
+.playerName { overflow-wrap: anywhere; font-weight: 700; }
+.player strong { color: #e5b47c; }
+.player small { grid-column: 1 / -1; color: #adc8ba; font-size: 10px; }
+.waiting { display: flex; align-items: center; border-style: dashed; color: #b7ccc2; }
+.invite { width: min(100%, 340px); }
+.invite > div { display: flex; gap: 6px; margin-top: 6px; }
+.invite input { flex: 1; padding: 8px; font-size: 12px; }
+.invite button { padding: 8px 12px; font-size: 12px; }
+.roomError { flex-basis: 100%; margin: 0; }
+
+@media (max-width: 900px), (max-height: 600px) {
+  .roomBar { gap: 5px; padding: 6px 12px; }
+  .players { width: 100%; flex-wrap: nowrap; gap: 6px; }
+  .player, .waiting {
+    flex: 1;
+    min-width: 0;
+    gap: 0 5px;
+    padding: 4px 7px;
+    font-size: 11px;
+  }
+
+  .playerName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .player small { font-size: 9px; }
+  .invite { display: flex; align-items: center; gap: 8px; width: 100%; }
+  .invite label { flex-shrink: 0; font-size: 9px; }
+  .invite > div { flex: 1; min-width: 0; margin: 0; }
+  .invite input { padding: 5px 7px; font-size: 16px; }
+  .invite button { padding: 5px 10px; }
+}
+
+@media (min-width: 540px) and (max-height: 600px) {
+  .players { width: auto; flex: 1; }
+  .invite { width: auto; flex: 1; }
+}

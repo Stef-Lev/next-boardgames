@@ -1,0 +1,77 @@
+.lobby {
+  width: min(100%, 600px);
+  margin: 60px auto 0;
+  padding: clamp(24px, 5vw, 48px);
+  border: 1px solid #536e65;
+  border-radius: 16px;
+  background: #172a2c;
+}
+.lobby h1 {
+  margin: 0;
+  font:
+    40px Georgia,
+    serif;
+  color: #fffaf0;
+}
+.lobby h1 em {
+  color: #e5b47c;
+}
+.lobby p {
+  color: #afc4b8;
+  line-height: 1.6;
+}
+.lobby [role="alert"] {
+  color: #ffbba7;
+}
+.lobby label,
+.invite label {
+  display: block;
+  margin: 20px 0 7px;
+  color: #dbb181;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.lobby label span {
+  color: #afc4b8;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.lobby input,
+.invite input {
+  min-width: 0;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #718a7e;
+  border-radius: 8px;
+  background: #101f28;
+  color: #f9f6ec;
+  font-size: 14px;
+}
+.roomBar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+  color: #f9f6ec;
+  font-size: 13px;
+}
+.roomBar span {
+  color: #afc4b8;
+  margin: 0 8px;
+}
+.invite {
+  width: min(100%, 520px);
+}
+.invite label {
+  margin-top: 0;
+}
+.invite > div {
+  display: flex;
+  gap: 8px;
+}
+.invite button {
+  flex-shrink: 0;
+}

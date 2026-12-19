@@ -1,0 +1,27 @@
+.page { display: grid; min-height: 100vh; place-items: center; padding: 24px; background: radial-gradient(ellipse at 20% 5%, #315c53, transparent 46%), #101f28; }
+.card { width: min(100%, 460px); padding: clamp(25px, 6vw, 45px); border: 1px solid #ffffff20; border-radius: 18px; background: #172a2c; box-shadow: 0 24px 70px #080f1466; }
+.back { display: inline-block; margin-bottom: 38px; color: #afc4b8; font-size: 12px; text-decoration: none; }
+.back:hover { color: #f9f6ec; }
+.eyebrow { margin: 0 0 10px; color: #dbb181; font-size: 10px; font-weight: 800; letter-spacing: .17em; }
+.card h1 { margin: 0; color: #fffaf0; font-family: Georgia, serif; font-size: clamp(42px, 10vw, 58px); line-height: .98; letter-spacing: -.04em; }
+.card h1 em { color: #e5b47c; font-weight: 400; }
+.intro { margin: 18px 0 27px; color: #afc4b8; font-size: 14px; line-height: 1.6; }
+.colorHint { margin: -12px 0 12px; color: #afc4b8; font-size: 11px; line-height: 1.5; }
+.label { display: block; margin-bottom: 8px; color: #d5e0d9; font-size: 9px; font-weight: 800; letter-spacing: .15em; }
+.input { width: 100%; min-width: 0; height: 46px; padding: 0 13px; border: 1px solid #557067; border-radius: 8px; outline: none; background: #102124; color: #f9f6ec; font-size: 13px; }
+.input:focus { border-color: #e5b47c; }
+.input::placeholder { color: #7e9a8f; }
+.primaryButton, .joinButton { display: flex; height: 46px; align-items: center; justify-content: center; gap: 14px; border: 0; border-radius: 8px; background: #e5b47c; color: #1d302d; font-size: 13px; font-weight: 800; cursor: pointer; }
+.primaryButton { width: 100%; margin-top: 12px; }
+.primaryButton:hover:not(:disabled), .joinButton:hover:not(:disabled) { background: #f0c995; }
+.primaryButton:disabled, .joinButton:disabled { cursor: not-allowed; opacity: .55; }
+.divider { display: flex; align-items: center; gap: 12px; margin: 24px 0 14px; color: #789187; font-size: 8px; font-weight: 800; letter-spacing: .14em; }
+.divider::before, .divider::after { height: 1px; flex: 1; background: #ffffff19; content: ""; }
+.joinRow { display: flex; gap: 9px; }
+.joinRow .input { letter-spacing: .15em; }
+.joinButton { min-width: 82px; padding: 0 18px; }
+.connection { margin: 17px 0 0; color: #88a99a; font-size: 10px; }
+.error { margin: 10px 0 0; color: #ffb5a8; font-size: 12px; line-height: 1.5; }
+.waiting { width: min(100%, 460px); margin-top: 16px; padding: 20px; border: 1px solid #557067; border-radius: 12px; background: #172a2c; }
+.waiting p { color: #afc4b8; font-size: 13px; }
+.waiting .joinButton { height: 38px; }

@@ -41,5 +41,5 @@ export default function SinglePage() {
     status={status} game={game} names={humanColor === 1 ? [t("you"), t("cpu")] : [t("cpu"), t("you")]}
     you={humanColor} disabled={game.turn !== humanColor}
     onMove={(column) => setGame((current) => playMove(current, column))}
-    onNewGame={() => setStarted(false)} />;
+    onNewGame={() => setGame(newGame())} />;
 }

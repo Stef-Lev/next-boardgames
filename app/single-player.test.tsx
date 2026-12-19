@@ -35,10 +35,11 @@ afterEach(() => {
   Reflect.deleteProperty(Element.prototype, "getAnimations");
 });
 
-it("links each game to its single-player route", () => {
+it("links each game to its single-player and multiplayer routes", () => {
   render(<Home />);
   for (const [name, path] of [["Yahtzee", "yahtzee"], ["Othello", "othello"], ["Connect 4", "connect-4"], ["Battleship", "battleship"]]) {
     expect(screen.getByRole("link", { name: `Play ${name}` }).getAttribute("href")).toBe(`/${path}/single`);
+    expect(screen.getByRole("link", { name: `Play ${name} with a friend` }).getAttribute("href")).toBe(`/${path}/multi`);
   }
 });
 
@@ -73,6 +74,18 @@ it("plays a human and CPU turn in Connect 4", () => {
   act(() => vi.advanceTimersByTime(450));
   expect(screen.getByText("Your turn. Drop a Red disc.")).toBeTruthy();
   expect(screen.getByRole("button", { name: /Row 6, column 1: red/ })).toBeTruthy();
+});
+
+it("starts a new Connect 4 match without changing the selected color", () => {
+  vi.useFakeTimers();
+  render(<Connect4 />);
+  fireEvent.click(screen.getByRole("button", { name: /Yellow/ }));
+  fireEvent.click(screen.getByRole("button", { name: "Start game" }));
+  fireEvent.click(screen.getByRole("button", { name: "New game" }));
+
+  expect(screen.getByText("YELLOW · YOU")).toBeTruthy();
+  expect(screen.getByText("The CPU is thinking…")).toBeTruthy();
+  expect(screen.getAllByRole("button", { name: /empty/ })).toHaveLength(42);
 });
 
 it("sets up a random Battleship fleet and fires at the enemy", () => {
