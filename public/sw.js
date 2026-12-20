@@ -1,4 +1,4 @@
-const CACHE_NAME = "boardgames-offline-v1";
+const CACHE_NAME = "boardgames-offline-v2";
 const ROUTES = [
   "/",
   "/yahtzee/single",
@@ -100,8 +100,26 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (url.pathname.startsWith("/_next/static/") ||
-      url.pathname.startsWith("/audio/") ||
+  if (url.pathname.startsWith("/_next/static/")) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      let response;
+
+      try {
+        response = await fetch(request, { cache: "no-cache" });
+      } catch {
+        const cached = await cache.match(request, { ignoreVary: true });
+        if (cached) return cached;
+        throw new Error(`No offline asset is available for ${url.pathname}`);
+      }
+
+      if (response.ok) await cache.put(request, response.clone());
+      return response;
+    })());
+    return;
+  }
+
+  if (url.pathname.startsWith("/audio/") ||
       url.pathname.startsWith("/images/")) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);

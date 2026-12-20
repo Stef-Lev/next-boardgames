@@ -115,7 +115,8 @@ The app caches its home page and all four single-player games for offline use.
 Open the app while online once to let the service worker cache the pages and
 their assets; afterwards, the games can be reopened or refreshed without a
 connection. This requires a browser that supports service workers and a secure
-context (HTTPS, or localhost during development).
+context (HTTPS, or localhost during development). Next.js assets are refreshed
+from the network when available and fall back to the offline cache.
 
 Battleship's music, hit, and sinking sound files are available in
 `public/audio/battleship`.
