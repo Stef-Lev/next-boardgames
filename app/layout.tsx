@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
+import "@fortawesome/fontawesome-svg-core/styles.css";
 import OfflineSupport from "./OfflineSupport";
 import "../ui/tokens.css";
 import "./globals.css";

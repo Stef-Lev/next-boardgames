@@ -99,6 +99,9 @@ it("starts a new Connect 4 match without changing the selected color", () => {
 it("sets up a random Battleship fleet and fires at the enemy", () => {
   render(<Battleship />);
   fireEvent.click(screen.getByRole("button", { name: /Medium/ }));
+  const continueToFleet = screen.getByRole("button", { name: "Start battle" }) as HTMLButtonElement;
+  expect(continueToFleet.disabled).toBe(false);
+  fireEvent.click(continueToFleet);
   const start = screen.getByRole("button", { name: "Start battle" }) as HTMLButtonElement;
   expect(start.disabled).toBe(true);
   fireEvent.click(screen.getByRole("button", { name: "Random fleet" }));

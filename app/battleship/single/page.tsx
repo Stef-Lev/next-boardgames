@@ -26,6 +26,7 @@ export default function SinglePage() {
   const [enemy, setEnemy] = useState<Board>({ ships: [], shots: [] });
   const [phase, setPhase] = useState<Phase>("setup");
   const [difficulty, setDifficulty] = useState<CpuDifficulty | null>(null);
+  const [difficultyConfirmed, setDifficultyConfirmed] = useState(false);
   const [setupKey, setSetupKey] = useState(0);
   const cpuStreak = useRef(0);
   const { music, hit, bomb, preferences, startMusic, playEffect, updateMusicVolume, updateEffectsVolume, toggleMusicMute, toggleEffectsMute } = useGameAudio();
@@ -62,7 +63,7 @@ export default function SinglePage() {
   }
 
   const setup = phase === "setup";
-  const choosingDifficulty = setup && difficulty === null;
+  const choosingDifficulty = setup && !difficultyConfirmed;
   return (
     <main className={styles.page} onClick={startMusic}>
       <audio ref={music} src="/audio/battleship/music.mp3" loop preload="metadata" aria-hidden="true" />
@@ -87,9 +88,11 @@ export default function SinglePage() {
             <div className={styles.difficultyChoices} aria-label={t("difficultyLabel")}>
               {(["easy", "medium", "hard"] as const).map((level, index) => (
                 <SelectionCard key={level} number={`0${index + 1}`} title={t(level)} description={t(`${level}Description`)}
-                  onClick={() => setDifficulty(level)} />
+                  selected={difficulty === level} onClick={() => setDifficulty(level)} />
               ))}
             </div>
+            <button className={`${styles.primary} ${styles.difficultyStart}`} type="button" disabled={!difficulty}
+              onClick={() => setDifficultyConfirmed(true)}>{t("start")}</button>
           </section>
         ) : (
           <>
@@ -99,7 +102,11 @@ export default function SinglePage() {
                 <h1>{t(setup ? "setupTitle" : "gameTitle")} <em>{t(setup ? "setupEmphasis" : "gameEmphasis")}</em></h1>
               </div>
               {!setup && <button className={styles.secondary} type="button" onClick={reset}>{t("newGame")}</button>}
-              {setup && difficulty && <button className={styles.secondary} type="button" onClick={() => { reset(); setDifficulty(null); }}>{t("changeDifficulty")}</button>}
+              {setup && difficultyConfirmed && difficulty && <button className={styles.secondary} type="button" onClick={() => {
+                reset();
+                setDifficulty(null);
+                setDifficultyConfirmed(false);
+              }}>{t("changeDifficulty")}</button>}
             </div>
             {setup ? <FleetSetup key={setupKey} ships={player.ships} onChange={(ships) => setPlayer({ ships, shots: [] })} onReset={reset}
               onReady={() => { if (difficulty && player.ships.length === FLEET.length) { setEnemy({ ships: randomFleet(), shots: [] }); setPhase("player"); } }} readyLabel={t("start")} /> : <>
