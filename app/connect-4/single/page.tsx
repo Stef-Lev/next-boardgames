@@ -7,7 +7,9 @@ import ColorPicker from "../../../components/shared/ColorPicker/ColorPicker";
 import PageCard from "../../../components/shared/PageCard/PageCard";
 import Disc from "../../../components/connect-4/Disc/Disc";
 import GamePanel from "../../../components/connect-4/GamePanel/GamePanel";
-import { cpuMove, getOutcome, newGame, playMove, type Player } from "../../../lib/connect-4/connect4";
+import SelectionCard from "../../../components/yahtzee/SelectionCard/SelectionCard";
+import { cpuMove, getOutcome, newGame, playMove, type CpuDifficulty, type Player } from "../../../lib/connect-4/connect4";
+import styles from "./page.module.css";
 
 export default function SinglePage() {
   const t = useTranslations("connect4.single");
@@ -15,15 +17,16 @@ export default function SinglePage() {
   const picker = useTranslations("shared.colorPicker");
   const [started, setStarted] = useState(false);
   const [humanColor, setHumanColor] = useState<Player>(1);
+  const [difficulty, setDifficulty] = useState<CpuDifficulty>("medium");
   const [game, setGame] = useState(newGame);
   const cpuColor: Player = humanColor === 1 ? 2 : 1;
   const outcome = getOutcome(game, humanColor);
 
   useEffect(() => {
     if (!started || game.turn !== cpuColor || outcome) return;
-    const timer = window.setTimeout(() => setGame((current) => current === game ? playMove(current, cpuMove(current)) : current), 450);
+    const timer = window.setTimeout(() => setGame((current) => current === game ? playMove(current, cpuMove(current, difficulty)) : current), 450);
     return () => window.clearTimeout(timer);
-  }, [started, game, cpuColor, outcome]);
+  }, [started, game, cpuColor, difficulty, outcome]);
 
   if (!started) return (
     <PageCard eyebrow={t("eyebrow")} title={<>{t("title")}<br /><em>{t("titleEmphasis")}</em></>} intro={t("intro")}>
@@ -31,7 +34,13 @@ export default function SinglePage() {
         { value: 1, name: colors("red"), hint: picker("first"), icon: <Disc color={1} /> },
         { value: 2, name: colors("yellow"), hint: picker("second"), icon: <Disc color={2} /> },
       ]} />
-      <Button onClick={() => { setGame(newGame()); setStarted(true); }}>{t("start")}</Button>
+      <div className={styles.choices} aria-label={t("difficultyLabel")}>
+        {(["easy", "medium", "hard"] as const).map((level, index) => (
+          <SelectionCard key={level} number={`0${index + 1}`} title={t(level)} description={t(`${level}Description`)}
+            selected={difficulty === level} className={difficulty === level ? styles.selected : ""} onClick={() => setDifficulty(level)} />
+        ))}
+      </div>
+      <Button className={styles.startButton} onClick={() => { setGame(newGame()); setStarted(true); }}>{t("start")}</Button>
     </PageCard>
   );
 

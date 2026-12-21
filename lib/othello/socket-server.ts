@@ -1,7 +1,8 @@
 import { randomBytes } from "node:crypto";
 import type { Namespace } from "socket.io";
 import { createBoard, nextPlayer, playMove, type Board, type Player } from "./othello";
-import type { ClientEvents, Result, RoomState, ServerEvents } from "./socket-events";
+import type { ClientEvents, Result, RoomState, Seat, ServerEvents } from "./socket-events";
+import { registerPlayerLobby, type LobbyClientEvents, type LobbyServerEvents } from "../shared/player-lobby";
 
 type GameNamespace = Namespace<ClientEvents, ServerEvents>;
 type Room = {
@@ -15,6 +16,32 @@ const ROOM_CODE_LENGTH = 5;
 
 export function registerOthelloSockets(io: GameNamespace) {
     const rooms = new Map<string, Room>();
+    const lobby = registerPlayerLobby(io as unknown as Namespace<LobbyClientEvents, LobbyServerEvents, Record<string, never>>, {
+      isBusy: (socketId) => Array.from(rooms.values()).some((room) => room.players.some((player) => player.id === socketId)),
+      startMatch: async (fromId, toId, names) => {
+        const from = io.sockets.get(fromId);
+        const to = io.sockets.get(toId);
+        if (!from || !to) throw new Error("That player is no longer available.");
+        let id = "";
+        do {
+          id = randomBytes(3).toString("hex").toUpperCase().slice(0, ROOM_CODE_LENGTH);
+        } while (rooms.has(id));
+        const room: Room = {
+          id,
+          board: createBoard(),
+          turn: 1,
+          players: [
+            { id: fromId, name: names.from, connected: true },
+            { id: toId, name: names.to, connected: true },
+          ],
+        };
+        rooms.set(id, room);
+        await Promise.all([from.join(id), to.join(id)]);
+        from.emit("lobby:match-found", { roomId: id, player: 1 } satisfies Seat);
+        to.emit("lobby:match-found", { roomId: id, player: 2 } satisfies Seat);
+        publish(room);
+      },
+    });
 
     function state(room: Room): RoomState {
       return {
@@ -38,6 +65,7 @@ export function registerOthelloSockets(io: GameNamespace) {
       client.on("room:create", async (input, reply) => {
         if (typeof reply !== "function") return;
         try {
+          if (lobby.isPending(client.id)) throw new Error("Cancel your player request before creating a room.");
           const name = input?.name?.trim();
           if (!name) throw new Error("Enter your name first.");
           if (name.length > 20) throw new Error("Names must be 20 characters or fewer.");
@@ -67,6 +95,7 @@ export function registerOthelloSockets(io: GameNamespace) {
       client.on("room:join", async (input, reply) => {
         if (typeof reply !== "function") return;
         try {
+          if (lobby.isPending(client.id)) throw new Error("Cancel your player request before joining a room.");
           const id = input?.roomId?.trim().toUpperCase();
           const name = input?.name?.trim();
           if (!name) throw new Error("Enter your name first.");

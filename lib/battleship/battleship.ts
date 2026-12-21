@@ -13,6 +13,7 @@ export type ShipName = (typeof FLEET)[number]["name"];
 export type Ship = { name: ShipName; length: number; start: Position; orientation: Orientation };
 export type Shot = Position & { hit: boolean };
 export type Board = { ships: Ship[]; shots: Shot[] };
+export type CpuDifficulty = "easy" | "medium" | "hard";
 
 export function cells(ship: Ship): Position[] {
   return Array.from({ length: ship.length }, (_, i) => ({
@@ -82,7 +83,7 @@ export function defeated(board: Board): boolean {
   return board.ships.length === FLEET.length && board.ships.every((ship) => isSunk(ship, board.shots));
 }
 
-export function cpuTarget(board: Board): Position {
+export function cpuTarget(board: Board, difficulty: CpuDifficulty = "medium", random = Math.random): Position {
   const available: Position[] = [];
   for (let row = 0; row < SIZE; row++) {
     for (let col = 0; col < SIZE; col++) {
@@ -90,14 +91,57 @@ export function cpuTarget(board: Board): Position {
     }
   }
   if (!available.length) throw new Error("No shots remaining.");
+  if (difficulty === "easy") {
+    return available[Math.max(0, Math.min(Math.floor(random() * available.length), available.length - 1))];
+  }
   const hits = board.shots.filter((shot) => shot.hit && !board.ships.some((ship) =>
     isSunk(ship, board.shots) && cells(ship).some((cell) => samePosition(cell, shot)),
   ));
+  if (difficulty === "hard") return hardCpuTarget(board, available, hits, random);
   const nearby = available.filter((p) => hits.some((hit) =>
     Math.abs(hit.row - p.row) + Math.abs(hit.col - p.col) === 1,
   ));
   const choices = nearby.length ? nearby : available;
-  return choices[Math.floor(Math.random() * choices.length)];
+  return choices[Math.max(0, Math.min(Math.floor(random() * choices.length), choices.length - 1))];
+}
+
+function hardCpuTarget(board: Board, available: Position[], hits: Position[], random: () => number): Position {
+  const key = ({ row, col }: Position) => `${row},${col}`;
+  const misses = new Set(board.shots.filter((shot) => !shot.hit).map(key));
+  const sunkCells = new Set(board.ships
+    .filter((ship) => isSunk(ship, board.shots))
+    .flatMap((ship) => cells(ship).map(key)));
+  const shipLengths = board.ships.length
+    ? board.ships.filter((ship) => !isSunk(ship, board.shots)).map((ship) => ship.length)
+    : FLEET.map((ship) => ship.length);
+  const availableKeys = new Set(available.map(key));
+  const probabilities = new Map<string, number>();
+
+  for (const length of shipLengths) {
+    for (const orientation of ["horizontal", "vertical"] as const) {
+      const maxRow = orientation === "vertical" ? SIZE - length : SIZE - 1;
+      const maxCol = orientation === "horizontal" ? SIZE - length : SIZE - 1;
+      for (let row = 0; row <= maxRow; row++) {
+        for (let col = 0; col <= maxCol; col++) {
+          const placement = Array.from({ length }, (_, index) => ({
+            row: row + (orientation === "vertical" ? index : 0),
+            col: col + (orientation === "horizontal" ? index : 0),
+          }));
+          const placementKeys = placement.map(key);
+          if (placementKeys.some((cell) => misses.has(cell) || sunkCells.has(cell))) continue;
+          if (hits.length && !placement.some((cell) => hits.some((hit) => samePosition(cell, hit)))) continue;
+          for (const cell of placementKeys) {
+            if (availableKeys.has(cell)) probabilities.set(cell, (probabilities.get(cell) ?? 0) + 1);
+          }
+        }
+      }
+    }
+  }
+
+  const best = available.reduce((maximum, position) => Math.max(maximum, probabilities.get(key(position)) ?? 0), 0);
+  if (best === 0) return available[Math.max(0, Math.min(Math.floor(random() * available.length), available.length - 1))];
+  const targets = available.filter((position) => (probabilities.get(key(position)) ?? 0) === best);
+  return targets[Math.max(0, Math.min(Math.floor(random() * targets.length), targets.length - 1))];
 }
 
 export function coordinate(position: Position): string {

@@ -65,14 +65,27 @@ test("shots track hits, misses, sinking and victory; invalid shots are rejected"
   assert.equal(defeated({ ships: [], shots: [] }), false);
 });
 
-test("CPU targets untried squares next to an unsunk hit", () => {
+test("easy CPU can choose any untried square", () => {
+  assert.deepEqual(cpuTarget({ ships: [], shots: [] }, "easy", () => 0), { row: 0, col: 0 });
+  assert.deepEqual(cpuTarget({ ships: [], shots: [] }, "easy", () => 0.999), { row: 9, col: 9 });
+});
+
+test("medium CPU targets untried squares next to an unsunk hit", () => {
   const ship: Ship = { ...FLEET[0], start: { row: 4, col: 4 }, orientation: "horizontal" };
   const board: Board = { ships: [ship], shots: [{ row: 4, col: 4, hit: true }, { row: 3, col: 4, hit: false }] };
   for (let i = 0; i < 20; i++) {
-    const target = cpuTarget(board);
+    const target = cpuTarget(board, "medium");
     assert.equal(Math.abs(target.row - 4) + Math.abs(target.col - 4), 1);
     assert.notDeepEqual(target, { row: 3, col: 4 });
   }
+});
+
+test("hard CPU uses valid ship placements to follow up on a hit", () => {
+  const ship: Ship = { ...FLEET[0], start: { row: 4, col: 4 }, orientation: "horizontal" };
+  const board: Board = { ships: [ship], shots: [{ row: 4, col: 4, hit: true }, { row: 3, col: 4, hit: false }] };
+  const target = cpuTarget(board, "hard", () => 0);
+  assert.equal(Math.abs(target.row - 4) + Math.abs(target.col - 4), 1);
+  assert.notDeepEqual(target, { row: 3, col: 4 });
 });
 
 test("shot effects distinguish misses, hits and sunk ships", () => {

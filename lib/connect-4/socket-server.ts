@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto";
 import type { Namespace } from "socket.io";
 import { newGame, playMove, type Game, type Player } from "./connect4";
 import type { ClientEvents, Rematch, Result, RoomState, Seat, ServerEvents } from "./socket-events";
+import { registerPlayerLobby, type LobbyClientEvents, type LobbyServerEvents } from "../shared/player-lobby";
 
 type GameNamespace = Namespace<ClientEvents, ServerEvents>;
 type RoomPlayer = { name: string; token: string; socketId: string | null };
@@ -10,6 +11,32 @@ const ROOM_TTL = 60 * 60 * 1000;
 
 export function registerConnect4Sockets(io: GameNamespace) {
     const rooms = new Map<string, Room>();
+    const lobby = registerPlayerLobby(io as unknown as Namespace<LobbyClientEvents, LobbyServerEvents, Record<string, never>>, {
+      isBusy: (socketId) => Boolean(io.sockets.get(socketId)?.data.roomId),
+      startMatch: async (fromId, toId, names) => {
+        const from = io.sockets.get(fromId);
+        const to = io.sockets.get(toId);
+        if (!from || !to) throw new Error("That player is no longer available.");
+        let id: string;
+        do { id = randomBytes(3).toString("hex").toUpperCase(); } while (rooms.has(id));
+        const fromPlayer = { name: names.from, token: randomBytes(24).toString("hex"), socketId: from.id };
+        const toPlayer = { name: names.to, token: randomBytes(24).toString("hex"), socketId: to.id };
+        const room: Room = {
+          id, game: newGame(), players: [
+            fromPlayer,
+            toPlayer,
+          ],
+          rematch: { from: null, declined: false }, touched: Date.now(),
+        };
+        rooms.set(id, room);
+        from.data.roomId = id;
+        to.data.roomId = id;
+        await Promise.all([from.join(id), to.join(id)]);
+        from.emit("lobby:match-found", { roomId: id, player: 1, token: fromPlayer.token });
+        to.emit("lobby:match-found", { roomId: id, player: 2, token: toPlayer.token });
+        publish(room);
+      },
+    });
     const timer = setInterval(() => {
       for (const [id, room] of rooms) {
         if (room.players.some((player) => !player?.socketId) && Date.now() - room.touched > ROOM_TTL) rooms.delete(id);
@@ -55,6 +82,7 @@ export function registerConnect4Sockets(io: GameNamespace) {
       client.on("room:create", async (input, reply) => {
         if (typeof reply !== "function") return;
         try {
+          if (lobby.isPending(client.id)) throw new Error("Cancel your player request before creating a room.");
           const name = validateName(input?.name);
           const color = input?.color;
           if (color !== 1 && color !== 2) throw new Error("Choose red or yellow.");
@@ -69,6 +97,7 @@ export function registerConnect4Sockets(io: GameNamespace) {
       client.on("room:join", async (input, reply) => {
         if (typeof reply !== "function") return;
         try {
+          if (lobby.isPending(client.id)) throw new Error("Cancel your player request before joining a room.");
           const name = validateName(input?.name);
           const id = typeof input?.roomId === "string" ? input.roomId.trim().toUpperCase() : "";
           const room = rooms.get(id);

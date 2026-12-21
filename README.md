@@ -2,6 +2,7 @@
 
 A collection of Yahtzee, Othello, Connect 4, and Battleship. Single-player and
 online multiplayer modes are available for all four games from the home page.
+All four games offer easy, medium, and hard CPU difficulty levels.
 
 ## Getting started
 
@@ -107,9 +108,9 @@ Router, CSS Modules, and Socket.IO. They can be combined in one application,
 but their existing code cannot simply be copied without changes.
 
 Single-player routes live at `/<game>/single` and multiplayer routes at
-`/<game>/multi`. The multiplayer setup carries over each sibling game's
-room-creation, joining, turn validation, reconnect, rematch, and lobby features.
-Yahtzee also retains its online player challenge lobby.
+`/<game>/multi`. Every multiplayer game supports private room invites and an
+online player lobby for challenging available players. Each game retains its
+own room creation, joining, turn validation, reconnect, and rematch behavior.
 
 The app caches its home page and all four single-player games for offline use.
 Open the app while online once to let the service worker cache the pages and

@@ -1,0 +1,21 @@
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.selected {
+  border-color: var(--ui-color-accent);
+  background: #25433f;
+}
+
+.startButton {
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .choices {
+    grid-template-columns: 1fr;
+  }
+}

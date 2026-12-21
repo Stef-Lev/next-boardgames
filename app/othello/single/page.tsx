@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
+import Button from "../../../components/shared/Button/Button";
 import ColorPicker from "../../../components/shared/ColorPicker/ColorPicker";
 import PageCard from "../../../components/shared/PageCard/PageCard";
 import SelectionCard from "../../../components/yahtzee/SelectionCard/SelectionCard";
@@ -13,7 +14,8 @@ export default function SinglePlayerPage() {
   const t = useTranslations("othello.single");
   const colors = useTranslations("othello.examples");
   const picker = useTranslations("shared.colorPicker");
-  const [difficulty, setDifficulty] = useState<CpuDifficulty | null>(null);
+  const [difficulty, setDifficulty] = useState<CpuDifficulty>("medium");
+  const [started, setStarted] = useState(false);
   const [humanColor, setHumanColor] = useState<Player>(1);
   const [board, setBoard] = useState<Board>(createBoard);
   const [turn, setTurn] = useState<Player | null>(1);
@@ -28,7 +30,7 @@ export default function SinglePlayerPage() {
       : t("cpuThinking");
 
   useEffect(() => {
-    if (!difficulty || turn === null || turn === humanColor) return;
+    if (!started || turn === null || turn === humanColor) return;
     const timer = window.setTimeout(() => {
       const move = chooseCpuMove(board, difficulty, cpuColor);
       if (move) {
@@ -41,7 +43,7 @@ export default function SinglePlayerPage() {
       }
     }, 550);
     return () => window.clearTimeout(timer);
-  }, [board, cpuColor, difficulty, humanColor, turn]);
+  }, [board, cpuColor, difficulty, humanColor, started, turn]);
 
   function reset() {
     setBoard(createBoard());
@@ -49,7 +51,7 @@ export default function SinglePlayerPage() {
     setLastMove(null);
   }
 
-  if (!difficulty) {
+  if (!started) {
     return (
       <PageCard eyebrow={t("eyebrow")} title={<>{t("title")}<br /><em>{t("titleEmphasis")}</em></>} intro={t("intro")}>
         <ColorPicker label={picker("label")} value={humanColor} onChange={setHumanColor} options={[
@@ -59,9 +61,10 @@ export default function SinglePlayerPage() {
         <div className={styles.choices} aria-label={t("difficultyLabel")}>
           {(["easy", "medium", "hard"] as const).map((level, index) => (
             <SelectionCard key={level} number={`0${index + 1}`} title={t(level)} description={t(`${level}Description`)}
-              onClick={() => setDifficulty(level)} />
+              selected={difficulty === level} className={difficulty === level ? styles.selected : ""} onClick={() => setDifficulty(level)} />
           ))}
         </div>
+        <Button className={styles.startButton} onClick={() => { reset(); setStarted(true); }}>{t("start")}</Button>
       </PageCard>
     );
   }
@@ -69,7 +72,7 @@ export default function SinglePlayerPage() {
   return <GamePanel board={board} turn={turn} moves={moves} blackName={humanColor === 1 ? t("you") : t("cpu")}
     whiteName={humanColor === 2 ? t("you") : t("cpu")} playerColor={humanColor} status={status}
     difficulty={difficulty} busy={turn !== humanColor} lastMove={lastMove}
-    onDifficultyChange={() => { reset(); setDifficulty(null); }}
+    onDifficultyChange={() => { reset(); setStarted(false); }}
     onMove={(position) => {
       if (turn !== humanColor) return;
       const next = playMove(board, humanColor, position.row, position.col);

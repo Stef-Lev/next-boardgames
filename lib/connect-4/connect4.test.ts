@@ -40,7 +40,14 @@ test("detects a draw when the final space is filled", () => {
   assert.equal(game.winner, null);
 });
 
-test("CPU takes a win or blocks an immediate threat", () => {
+test("easy CPU makes a random legal move", () => {
+  assert.equal(cpuMove(newGame(), "easy", () => 0), 3);
+  assert.equal(cpuMove(newGame(), "easy", () => 0.999), 6);
+});
+
+test("medium and hard CPUs take a win or block an immediate threat", () => {
   assert.equal(cpuMove(moves([6, 0, 6, 1, 5, 2, 5])), 3);
   assert.equal(cpuMove(moves([0, 6, 1, 6, 2])), 3);
+  assert.equal(cpuMove(moves([6, 0, 6, 1, 5, 2, 5]), "hard"), 3);
+  assert.equal(cpuMove(moves([0, 6, 1, 6, 2]), "hard"), 3);
 });

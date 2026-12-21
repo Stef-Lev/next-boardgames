@@ -23,6 +23,15 @@
 .lobby [role="alert"] {
   color: #ffbba7;
 }
+.divider {
+  margin: 24px 0 14px;
+  padding-top: 18px;
+  border-top: 1px solid #536e65;
+  color: #dbb181;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
 .lobby label,
 .invite label {
   display: block;

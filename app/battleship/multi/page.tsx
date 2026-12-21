@@ -12,8 +12,10 @@ import FleetSetup from "../../../components/battleship/FleetSetup/FleetSetup";
 import SeaBoard from "../../../components/battleship/SeaBoard/SeaBoard";
 import useGameAudio from "../../../components/battleship/hooks/useGameAudio";
 import GameResult from "../../../components/shared/GameResult/GameResult";
+import OnlinePlayers from "../../../components/shared/OnlinePlayers/OnlinePlayers";
 import useDelayedValue from "../../../components/battleship/hooks/useDelayedValue";
 import { closeGameSocket, startGameSocket } from "../../../lib/shared/socket-client";
+import { usePlayerLobby, type LobbySocket } from "../../../lib/shared/use-player-lobby";
 import { FLEET, isSunk, type Position, type Ship } from "../../../lib/battleship/battleship";
 import type { Credentials, RoomAction, RoomState } from "../../../lib/battleship/multiplayer";
 import type { ClientEvents, ServerEvents } from "../../../lib/battleship/socket-events";
@@ -33,6 +35,8 @@ export default function MultiplayerPage() {
   const [setupKey, setSetupKey] = useState(0);
   const [origin, setOrigin] = useState("");
   const [connected, setConnected] = useState(false);
+  const [lobbySocket, setLobbySocket] = useState<GameSocket | null>(null);
+  const [onlineMode, setOnlineMode] = useState(false);
   const [sessionReady, setSessionReady] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -40,6 +44,8 @@ export default function MultiplayerPage() {
   const socket = useRef<GameSocket | null>(null);
   const seatRef = useRef<Credentials | null>(null);
   const roomRef = useRef<RoomState | null>(null);
+  const lobby = usePlayerLobby(lobbySocket as unknown as LobbySocket | null);
+  const disableLobby = lobby.disable;
   const { music, hit, bomb, preferences, startMusic, playEffect, updateMusicVolume, updateEffectsVolume, toggleMusicMute, toggleEffectsMute } = useGameAudio();
 
   useEffect(() => {
@@ -57,6 +63,7 @@ export default function MultiplayerPage() {
         const token = id ? window.sessionStorage.getItem(tokenKey(id)) : null;
         if (token) seatRef.current = { roomId: id, token, player: 0 };
         socket.current = connection;
+        setLobbySocket(connection);
         connection.on("room:state", (state) => {
           if (!active) return;
           const previous = roomRef.current;
@@ -80,6 +87,16 @@ export default function MultiplayerPage() {
           setRoom(null);
           setSessionReady(false);
           setError("This room expired. Create a new room to play again.");
+        });
+        connection.on("lobby:match-found", (matchSeat) => {
+          disableLobby();
+          setOnlineMode(false);
+          window.sessionStorage.setItem(tokenKey(matchSeat.roomId), matchSeat.token);
+          seatRef.current = matchSeat;
+          setSeat(matchSeat);
+          setRoomId(matchSeat.roomId);
+          setSessionReady(true);
+          window.history.replaceState(null, "", `/battleship/multi?room=${matchSeat.roomId}`);
         });
         connection.on("connect", async () => {
           if (!active) return;
@@ -120,7 +137,15 @@ export default function MultiplayerPage() {
     }
     void connect();
     return () => { active = false; closeGameSocket(socket.current); socket.current = null; };
-  }, [playEffect]);
+  }, [disableLobby, playEffect]);
+
+  async function findOnlinePlayers() {
+    if (!name.trim()) {
+      setError("Enter your name first.");
+      return;
+    }
+    if (await lobby.register(name.trim())) setOnlineMode(true);
+  }
 
   async function enterRoom(join: boolean) {
     const connection = socket.current;
@@ -216,6 +241,22 @@ export default function MultiplayerPage() {
             </button>
             {roomId && <button type="button" className={styles.secondary} disabled={!connected || busy || !name.trim()} onClick={() => void enterRoom(false)}>Create a new room</button>}
           </div>
+          <div className={multi.divider}>OR PLAY SOMEONE ONLINE</div>
+          <button className={styles.primary} type="button" disabled={!connected || busy || !name.trim() || lobby.busy} onClick={() => void findOnlinePlayers()}>
+            {lobby.busy ? "Joining lobby…" : "Find an online player"}
+          </button>
+          {onlineMode && <OnlinePlayers
+            players={lobby.players}
+            incomingChallenge={lobby.incomingChallenge}
+            outgoingChallengeId={lobby.outgoingChallengeId}
+            busyPlayerId={lobby.busyPlayerId}
+            busy={lobby.busy}
+            error={lobby.error}
+            onChallenge={(id) => void lobby.challenge(id)}
+            onRespond={(accept) => void lobby.respond(accept)}
+            onCancel={() => void lobby.cancel()}
+          />}
+          {!onlineMode && lobby.error && <p className={styles.error} role="alert">{lobby.error}</p>}
           <p className={styles.status} aria-live="polite">{seat && !room ? "Joining your room…" : !connected ? "Connecting to the multiplayer server…" : ""}</p>
           {error && <p className={styles.error} role="alert">{error}</p>}
         </section> : <>

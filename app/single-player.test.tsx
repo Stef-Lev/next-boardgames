@@ -65,6 +65,8 @@ it("starts Othello with the CPU moving first when white is selected", () => {
   render(<Othello />);
   fireEvent.click(screen.getByRole("button", { name: /White/ }));
   fireEvent.click(screen.getByRole("button", { name: /Easy/ }));
+  expect(screen.queryByText("The CPU is considering its move…")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Start game" }));
   expect(screen.getByText("The CPU is considering its move…")).toBeTruthy();
   act(() => vi.advanceTimersByTime(550));
   expect(screen.getByText("Your turn — you're playing White.")).toBeTruthy();
@@ -96,6 +98,7 @@ it("starts a new Connect 4 match without changing the selected color", () => {
 
 it("sets up a random Battleship fleet and fires at the enemy", () => {
   render(<Battleship />);
+  fireEvent.click(screen.getByRole("button", { name: /Medium/ }));
   const start = screen.getByRole("button", { name: "Start battle" }) as HTMLButtonElement;
   expect(start.disabled).toBe(true);
   fireEvent.click(screen.getByRole("button", { name: "Random fleet" }));

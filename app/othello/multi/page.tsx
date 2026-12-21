@@ -5,7 +5,9 @@ import Link from "next/link";
 import type { Socket } from "socket.io-client";
 import ColorPicker from "../../../components/shared/ColorPicker/ColorPicker";
 import GamePanel from "../../../components/othello/GamePanel/GamePanel";
+import OnlinePlayers from "../../../components/shared/OnlinePlayers/OnlinePlayers";
 import { closeGameSocket, startGameSocket } from "../../../lib/shared/socket-client";
+import { usePlayerLobby, type LobbySocket } from "../../../lib/shared/use-player-lobby";
 import { createBoard, legalMoves, type Board, type Player, type Position } from "../../../lib/othello/othello";
 import type { ClientEvents, Result, RoomState, ServerEvents } from "../../../lib/othello/socket-events";
 import gameStyles from "../single/page.module.css";
@@ -17,12 +19,15 @@ type Seat = { roomId: string; player: Player };
 export default function MultiplayerPage() {
   const [name, setName] = useState("");
   const [roomCode, setRoomCode] = useState("");
+  const [onlineMode, setOnlineMode] = useState(false);
   const [roomColor, setRoomColor] = useState<Player>(1);
   const [seat, setSeat] = useState<Seat | null>(null);
   const [room, setRoom] = useState<RoomState | null>(null);
   const [socket, setSocket] = useState<GameSocket | null>(null);
   const [connected, setConnected] = useState(false);
   const [error, setError] = useState("");
+  const lobby = usePlayerLobby(socket as unknown as LobbySocket | null);
+  const disableLobby = lobby.disable;
 
   useEffect(() => {
     let active = true;
@@ -38,6 +43,13 @@ export default function MultiplayerPage() {
         connection.on("connect", () => setConnected(true));
         connection.on("disconnect", () => setConnected(false));
         connection.on("room:state", (state) => setRoom(state));
+        connection.on("lobby:match-found", (matchSeat) => {
+          disableLobby();
+          setOnlineMode(false);
+          setSeat(matchSeat);
+          setRoomCode(matchSeat.roomId);
+          window.history.replaceState(null, "", `/othello/multi?room=${matchSeat.roomId}`);
+        });
         connection.on("connect_error", () => setError("Could not connect to the game server. Please try again."));
         connection.connect();
       })
@@ -46,7 +58,15 @@ export default function MultiplayerPage() {
       active = false;
       closeGameSocket(connection);
     };
-  }, []);
+  }, [disableLobby]);
+
+  async function findOnlinePlayers() {
+    if (!name.trim()) {
+      setError("Enter your name first.");
+      return;
+    }
+    if (await lobby.register(name.trim())) setOnlineMode(true);
+  }
 
   const board: Board = room?.board ?? createBoard();
   const turn = room?.turn ?? null;
@@ -138,6 +158,22 @@ export default function MultiplayerPage() {
           <input className={styles.input} aria-label="Room code" maxLength={6} value={roomCode} onChange={(event) => setRoomCode(event.target.value.toUpperCase())} placeholder="ROOM CODE" />
           <button className={styles.joinButton} type="button" disabled={!connected} onClick={() => sendRoomAction("room:join", { name, roomId: roomCode })}>Join</button>
         </div>
+        <div className={styles.divider}><span>OR PLAY SOMEONE ONLINE</span></div>
+        <button className={styles.primaryButton} type="button" disabled={!connected || !name.trim() || lobby.busy} onClick={() => void findOnlinePlayers()}>
+          {lobby.busy ? "Joining lobby…" : "Find an online player"}
+        </button>
+        {onlineMode && <OnlinePlayers
+          players={lobby.players}
+          incomingChallenge={lobby.incomingChallenge}
+          outgoingChallengeId={lobby.outgoingChallengeId}
+          busyPlayerId={lobby.busyPlayerId}
+          busy={lobby.busy}
+          error={lobby.error}
+          onChallenge={(id) => void lobby.challenge(id)}
+          onRespond={(accept) => void lobby.respond(accept)}
+          onCancel={() => void lobby.cancel()}
+        />}
+        {!onlineMode && lobby.error && <p className={styles.error} role="alert">{lobby.error}</p>}
         <p className={styles.connection} aria-live="polite">{connected ? "● Server connected" : "○ Connecting to game server"}</p>
         {error && <p className={styles.error} role="alert">{error}</p>}
       </section>
