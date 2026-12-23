@@ -1,0 +1,29 @@
+.lobby { display: grid; place-items: center; min-height: 100vh; padding: 24px; background: radial-gradient(ellipse at 20% 5%, #315c53, transparent 46%), #101f28; }
+.card { width: min(100%, 520px); padding: clamp(24px, 5vw, 46px); border: 1px solid #536e65; border-radius: 20px; background: #19333a; box-shadow: 0 25px 70px rgba(0, 0, 0, .25); }
+.back { display: inline-flex; align-items: center; gap: 8px; color: #b7ccc2; font-size: 13px; font-weight: 700; text-decoration: none; }
+.back svg, .textButton svg { flex: 0 0 14px; width: 14px; height: 14px; }
+.eyebrow { margin: 40px 0 10px; color: #d6aa73; font-size: 10px; font-weight: 800; letter-spacing: .17em; }
+.card h1 { margin: 0; color: #fffaf0; font-family: Georgia, serif; font-size: 38px; }
+.description { margin: 14px 0 30px; color: #b7cfc2; line-height: 1.6; }
+.form { display: grid; gap: 20px; }
+.field { display: grid; gap: 8px; }
+.colorField > div { margin-bottom: 0; }
+.form label { color: #b7d0bc; font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+.form input, .joinRow input { min-width: 0; padding: 14px; border: 1px solid #607c72; border-radius: 9px; background: #132d30; color: #f9f6ec; font: inherit; }
+.form input::placeholder, .joinRow input::placeholder { color: #93aa9e; }
+.form > button, .primary { padding: 14px; border: 0; border-radius: 9px; background: #e5b47c; color: #1d3836; font: inherit; font-weight: 800; cursor: pointer; }
+.card button:disabled { opacity: .5; cursor: default; }
+.choices { display: grid; gap: 10px; }
+.choices button { display: grid; gap: 5px; padding: 16px; border: 1px solid #607c72; border-radius: 10px; background: #132d30; color: #f9f6ec; text-align: left; cursor: pointer; }
+.choices button:hover:not(:disabled) { border-color: #e5b47c; background: #1d3d3d; }
+.choices strong { color: #f0c894; font-size: 16px; }
+.choices span, .hint { color: #b7cfc2; font-size: 12px; }
+.hint { margin: 0; line-height: 1.5; }
+.friendControls { display: grid; justify-items: start; gap: 16px; }
+.textButton { display: inline-flex; align-items: center; gap: 8px; margin: 14px 0; padding: 5px 0; border: 0; background: transparent; color: #b7ccc2; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.divider { display: flex; align-items: center; gap: 12px; width: 100%; margin: 8px 0; color: #a9c2b5; font-size: 10px; font-weight: 800; letter-spacing: .14em; white-space: nowrap; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: #536e65; }
+.joinRow { display: flex; gap: 10px; width: 100%; }
+.joinRow input { flex: 1; }
+.connection { margin: 18px 0 0; color: #a9c2b5; font-size: 12px; }
+.error { color: #ffd2be; font-size: 13px; line-height: 1.5; }

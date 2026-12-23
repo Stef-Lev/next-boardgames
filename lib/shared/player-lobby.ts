@@ -6,7 +6,8 @@ export type IncomingChallenge = { challengeId: string; from: { name: string } };
 export type LobbyResult<T> = { ok: true; value: T } | { ok: false; error: string };
 
 export type LobbyClientEvents = {
-  "lobby:register": (input: { name: string }, reply: (result: LobbyResult<null>) => void) => void;
+  "lobby:register": (input: { name: string; color?: 1 | 2 }, reply: (result: LobbyResult<null>) => void) => void;
+  "lobby:leave": (reply: (result: LobbyResult<null>) => void) => void;
   "lobby:challenge": (input: { targetId: string }, reply: (result: LobbyResult<{ challengeId: string }>) => void) => void;
   "lobby:respond": (input: { challengeId: string; accept: boolean }, reply: (result: LobbyResult<null>) => void) => void;
   "lobby:cancel-challenge": (input: { challengeId: string }, reply: (result: LobbyResult<null>) => void) => void;
@@ -33,11 +34,11 @@ export function registerPlayerLobby(
     startMatch: (
       fromId: string,
       toId: string,
-      names: { from: string; to: string },
+      names: { from: string; to: string; fromColor: 1 | 2 },
     ) => Promise<void>;
   },
 ) {
-  const profiles = new Map<string, LobbyPlayer>();
+  const profiles = new Map<string, LobbyPlayer & { color: 1 | 2 }>();
   const challenges = new Map<string, { fromId: string; toId: string; timeout: ReturnType<typeof setTimeout> }>();
   const pendingBySocket = new Map<string, string>();
 
@@ -67,12 +68,24 @@ export function registerPlayerLobby(
       try {
         if (options.isBusy(client.id)) throw new Error("You are already in a game.");
         if (pendingBySocket.has(client.id)) throw new Error("Finish your current player request first.");
-        profiles.set(client.id, { id: client.id, name: playerName(input?.name) });
+        if (input?.color !== undefined && input.color !== 1 && input.color !== 2) throw new Error("Choose a valid color.");
+        profiles.set(client.id, { id: client.id, name: playerName(input?.name), color: input?.color ?? 1 });
         reply({ ok: true, value: null });
         broadcastLobby();
       } catch (error) {
         reply({ ok: false, error: error instanceof Error ? error.message : "The lobby could not complete that request." });
       }
+    });
+
+    client.on("lobby:leave", (reply) => {
+      if (typeof reply !== "function") return;
+      if (pendingBySocket.has(client.id)) {
+        reply({ ok: false, error: "Finish your current player request first." });
+        return;
+      }
+      profiles.delete(client.id);
+      reply({ ok: true, value: null });
+      broadcastLobby();
     });
 
     client.on("lobby:challenge", (input, reply) => {
@@ -151,7 +164,7 @@ export function registerPlayerLobby(
         profiles.delete(from.id);
         profiles.delete(client.id);
         try {
-          await options.startMatch(from.id, client.id, { from: fromProfile.name, to: toProfile.name });
+          await options.startMatch(from.id, client.id, { from: fromProfile.name, to: toProfile.name, fromColor: fromProfile.color });
         } catch (error) {
           if (io.sockets.has(from.id) && !options.isBusy(from.id)) profiles.set(from.id, fromProfile);
           if (io.sockets.has(client.id) && !options.isBusy(client.id)) profiles.set(client.id, toProfile);

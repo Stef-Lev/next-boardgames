@@ -2,6 +2,17 @@
   "name": "Battleship",
   "caption": "THE NAVAL STRATEGY CLASSIC",
   "homeDescription": "Position your fleet and find the enemy ships.",
+  "guide": {
+    "intro": "Place your fleet, find the enemy ships, and sink them before your opponent sinks yours.",
+    "setupTitle": "1. Place your fleet",
+    "setup": "Drag a ship from your fleet onto the 10 × 10 board. Drag a placed ship to move it or return it to its fleet slot, or select it and use Rotate to turn it. You can also select a ship and then a square, use the fleet slot's return button, or choose a random fleet. Ships may touch, but cannot overlap or extend off the board.",
+    "shotTitle": "2. Take your shot",
+    "shot": "Once your fleet is ready, start the battle. Choose a square in enemy waters to fire. A red dot marks a hit and a white cross marks a miss. You and your opponent take turns, and a hit earns another shot until you miss.",
+    "winTitle": "3. Sink the fleet",
+    "win": "Hit every square of a ship to sink it. The first player to sink all five opposing ships wins. Start a new game to play again.",
+    "onlineTitle": "Play online",
+    "online": "Create a private room and share the room code or invite link with a friend. Confirm your fleet when it is ready; the battle starts once both players have confirmed. After the battle, both players can agree to a rematch."
+  },
   "single": {
     "back": "Back to games",
     "eyebrow": "SOLO BATTLE",

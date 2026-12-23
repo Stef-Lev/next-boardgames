@@ -67,7 +67,7 @@
   color: #f9f6ec;
   font-size: 13px;
 }
-.roomBar span {
+.roomBar > div:first-child > span {
   color: #afc4b8;
   margin: 0 8px;
 }
@@ -76,6 +76,9 @@
 }
 .invite label {
   margin-top: 0;
+}
+.invite > div + label {
+  margin-top: 10px;
 }
 .invite > div {
   display: flex;

@@ -32,14 +32,14 @@
 .lobbyCard h1 { margin: 0; color: #fffaf0; font-family: Georgia, serif; font-size: 38px; }
 .description { margin: 14px 0 30px; color: #b7cfc2; line-height: 1.6; }
 .form { display: grid; gap: 10px; }
-.form label, .invite label { color: #b7d0bc; font-size: 10px; font-weight: 800; letter-spacing: .14em; }
-.form input, .invite input { min-width: 0; border: 1px solid #607c72; border-radius: 9px; background: #132d30; color: #f9f6ec; font: inherit; }
+.form label { color: #b7d0bc; font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+.form input { min-width: 0; border: 1px solid #607c72; border-radius: 9px; background: #132d30; color: #f9f6ec; font: inherit; }
 .form input { padding: 14px; }
 .form input::placeholder { color: #93aa9e; }
-.form button, .invite button { border: 0; border-radius: 9px; background: #e5b47c; color: #1d3836; font: inherit; font-weight: 800; cursor: pointer; }
+.form button { border: 0; border-radius: 9px; background: #e5b47c; color: #1d3836; font: inherit; font-weight: 800; cursor: pointer; }
 .form button { margin-top: 6px; padding: 14px; }
 .form button:disabled { opacity: .5; cursor: default; }
-.form button:hover:not(:disabled), .invite button:hover { background: #f5ca96; }
+.form button:hover:not(:disabled) { background: #f5ca96; }
 .connection { margin: 18px 0 0; color: #a9c2b5; font-size: 12px; }
 .error, .roomError { color: #ffd2be; font-size: 13px; line-height: 1.5; }
 .playChoices button:focus-visible, .playerList button:focus-visible, .challenge button:focus-visible, .textButton:focus-visible {
@@ -89,10 +89,7 @@
 .player strong { color: #e5b47c; }
 .player small { grid-column: 1 / -1; color: #adc8ba; font-size: 10px; }
 .waiting { display: flex; align-items: center; border-style: dashed; color: #b7ccc2; }
-.invite { width: min(100%, 340px); }
-.invite > div { display: flex; gap: 6px; margin-top: 6px; }
-.invite input { flex: 1; padding: 8px; font-size: 12px; }
-.invite button { padding: 8px 12px; font-size: 12px; }
+.roomCode { max-width: 100%; }
 .roomError { flex-basis: 100%; margin: 0; }
 
 @media (max-width: 900px), (max-height: 600px) {
@@ -108,14 +105,10 @@
 
   .playerName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .player small { font-size: 9px; }
-  .invite { display: flex; align-items: center; gap: 8px; width: 100%; }
-  .invite label { flex-shrink: 0; font-size: 9px; }
-  .invite > div { flex: 1; min-width: 0; margin: 0; }
-  .invite input { padding: 5px 7px; font-size: 16px; }
-  .invite button { padding: 5px 10px; }
+  .roomCode { width: 100%; }
 }
 
 @media (min-width: 540px) and (max-height: 600px) {
   .players { width: auto; flex: 1; }
-  .invite { width: auto; flex: 1; }
+  .roomCode { width: auto; flex: 1; }
 }

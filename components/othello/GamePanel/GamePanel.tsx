@@ -11,7 +11,7 @@ import useHydratedAudioPreferences, {
 import Brand from "../../shared/Brand/Brand";
 import Dialog from "../../shared/Dialog/Dialog";
 import GameResult from "../../shared/GameResult/GameResult";
-import TutorialCard from "../../shared/TutorialCard/TutorialCard";
+import RoomCode from "../../shared/RoomCode/RoomCode";
 import OthelloBoard from "../OthelloBoard/OthelloBoard";
 import { getGameOutcome, type Board, type CpuDifficulty, type Player, type Position } from "../../../lib/othello/othello";
 import styles from "./GamePanel.module.css";
@@ -264,7 +264,7 @@ export default function GamePanel({
                 </p>
                 {difficulty && <p className={styles.difficulty}>{t("cpuLevel")} <strong>{difficultyText(difficulty)}</strong></p>}
                 {inviteCode && (
-                  <p className={styles.inviteCode}>{t("inviteCode")} <strong>{inviteCode}</strong><span>{t("share")}</span></p>
+                  <RoomCode code={inviteCode} className={styles.inviteCode} />
                 )}
               </div>
             </div>
@@ -287,16 +287,6 @@ export default function GamePanel({
             </div>
             <p className={styles.boardNote}>{t("boardNote")}</p>
           </section>
-          <TutorialCard as="aside" className={styles.sidePanel} aboveTitle={t("rulesEyebrow")}
-            title={<>{t("rulesTitleFirst")}<br />{t("rulesTitleSecond")}</>}>
-            <p className={styles.rulesDescription}>{t("rulesDescription")}</p>
-            <div className={styles.rule}>
-              <span>01</span><p>{t("rule1")}</p>
-              <span>02</span><p>{t("rule2")}</p>
-              <span>03</span><p>{t("rule3")}</p>
-            </div>
-            <div className={styles.winNote}>{t("winNote")}</div>
-          </TutorialCard>
         </div>
       </div>
       <Dialog

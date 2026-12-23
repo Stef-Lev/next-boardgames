@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Socket } from "socket.io-client";
-import { faArrowLeft, faArrowRight, faCopy } from "@fortawesome/free-solid-svg-icons";
+import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useTranslations } from "next-intl";
 import AudioSettings from "../../../components/shared/AudioSettings/AudioSettings";
@@ -13,6 +13,8 @@ import SeaBoard from "../../../components/battleship/SeaBoard/SeaBoard";
 import useGameAudio from "../../../components/battleship/hooks/useGameAudio";
 import GameResult from "../../../components/shared/GameResult/GameResult";
 import OnlinePlayers from "../../../components/shared/OnlinePlayers/OnlinePlayers";
+import MultiplayerSetup from "../../../components/shared/MultiplayerSetup/MultiplayerSetup";
+import RoomCode from "../../../components/shared/RoomCode/RoomCode";
 import useDelayedValue from "../../../components/battleship/hooks/useDelayedValue";
 import { closeGameSocket, startGameSocket } from "../../../lib/shared/socket-client";
 import { usePlayerLobby, type LobbySocket } from "../../../lib/shared/use-player-lobby";
@@ -33,14 +35,11 @@ export default function MultiplayerPage() {
   const [room, setRoom] = useState<RoomState | null>(null);
   const [ships, setShips] = useState<Ship[]>([]);
   const [setupKey, setSetupKey] = useState(0);
-  const [origin, setOrigin] = useState("");
   const [connected, setConnected] = useState(false);
   const [lobbySocket, setLobbySocket] = useState<GameSocket | null>(null);
-  const [onlineMode, setOnlineMode] = useState(false);
   const [sessionReady, setSessionReady] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [copied, setCopied] = useState(false);
   const socket = useRef<GameSocket | null>(null);
   const seatRef = useRef<Credentials | null>(null);
   const roomRef = useRef<RoomState | null>(null);
@@ -59,7 +58,6 @@ export default function MultiplayerPage() {
         }
         const id = new URLSearchParams(window.location.search).get("room") ?? "";
         setRoomId(id);
-        setOrigin(window.location.origin);
         const token = id ? window.sessionStorage.getItem(tokenKey(id)) : null;
         if (token) seatRef.current = { roomId: id, token, player: 0 };
         socket.current = connection;
@@ -90,7 +88,6 @@ export default function MultiplayerPage() {
         });
         connection.on("lobby:match-found", (matchSeat) => {
           disableLobby();
-          setOnlineMode(false);
           window.sessionStorage.setItem(tokenKey(matchSeat.roomId), matchSeat.token);
           seatRef.current = matchSeat;
           setSeat(matchSeat);
@@ -144,7 +141,7 @@ export default function MultiplayerPage() {
       setError("Enter your name first.");
       return;
     }
-    if (await lobby.register(name.trim())) setOnlineMode(true);
+    return lobby.register(name.trim());
   }
 
   async function enterRoom(join: boolean) {
@@ -186,15 +183,6 @@ export default function MultiplayerPage() {
     }
   }
 
-  async function copyInvite() {
-    try {
-      await navigator.clipboard.writeText(`${origin}/battleship/multi?room=${roomId}`);
-      setCopied(true);
-    } catch {
-      setError("Could not copy the invite. Select and copy the link instead.");
-    }
-  }
-
   const ownPlayer = seat && room ? room.players[seat.player] : null;
   const opponent = seat && room ? room.players[seat.player === 0 ? 1 : 0] : null;
   const bothConnected = room?.players.length === 2 && room.players.every((player) => player.connected);
@@ -203,7 +191,7 @@ export default function MultiplayerPage() {
   const canPlace = setup && ownPlayer && !ownPlayer.ready;
   const status = !connected ? "Connecting to the multiplayer server…"
     : seat && !sessionReady ? "Reconnecting to your room…"
-      : !opponent ? "Share the invite and wait for your opponent."
+      : !opponent ? "Share the room code and wait for your opponent."
         : !bothConnected ? "Your opponent disconnected. Waiting for them to reconnect…"
           : room?.phase === "setup" ? ownPlayer?.ready ? "Fleet ready. Waiting for your opponent." : "Place your fleet and confirm when ready."
             : room?.phase === "finished" ? room.winner === seat?.player ? "Victory! You sank the enemy fleet." : "Your fleet was sunk. Better luck next time."
@@ -211,6 +199,19 @@ export default function MultiplayerPage() {
 
   const ownTurnView = room?.phase === "finished" ? room.winner !== seat?.player : room?.turn !== seat?.player;
   const view = useDelayedValue(ownTurnView ? "own" : "enemy", 1100);
+
+  if (!seat || !room) {
+    return <MultiplayerSetup name={name} onNameChange={setName} code={roomId} onCodeChange={setRoomId} codeLength={32}
+      connected={connected} busy={busy || lobby.busy || !!seat} status={seat ? "Joining your room…" : undefined}
+      error={error} onlineError={lobby.error} onCreate={() => void enterRoom(false)} onJoin={() => void enterRoom(true)}
+      onFindPlayers={async () => (await findOnlinePlayers()) === true} onLeaveOnline={lobby.leave}
+      canLeaveOnline={!lobby.busy && !lobby.incomingChallenge && !lobby.outgoingChallengeId}
+      onlinePlayers={<OnlinePlayers players={lobby.players} incomingChallenge={lobby.incomingChallenge}
+        outgoingChallengeId={lobby.outgoingChallengeId} busyPlayerId={lobby.busyPlayerId} busy={lobby.busy}
+        error={lobby.error} onChallenge={(id) => void lobby.challenge(id)} onRespond={(accept) => void lobby.respond(accept)}
+        onCancel={() => void lobby.cancel()} />}
+    />;
+  }
 
   return (
     <main className={styles.page} onClick={startMusic}>
@@ -227,45 +228,13 @@ export default function MultiplayerPage() {
               onToggleMusicMute={toggleMusicMute} onToggleEffectsMute={toggleEffectsMute} />
           </div>
         </header>
-        {!seat || !room ? <section className={multi.lobby}>
-          <p className={styles.eyebrow}>BETTER TOGETHER</p>
-          <h1>Challenge a <em>friend.</em></h1>
-          <p>Create a private room and share its invite, or join with a room code.</p>
-          <label htmlFor="player-name">YOUR NAME</label>
-          <input id="player-name" value={name} onChange={(event) => setName(event.target.value)} maxLength={20} autoComplete="nickname" placeholder="Enter your name" />
-          <label htmlFor="room-code">ROOM CODE <span>(leave empty to create)</span></label>
-          <input id="room-code" value={roomId} onChange={(event) => setRoomId(event.target.value.trim())} maxLength={32} placeholder="Paste a room code" />
-          <div className={styles.controls}>
-            <button type="button" className={styles.primary} disabled={!connected || busy || !name.trim()} onClick={() => void enterRoom(Boolean(roomId))}>
-              {roomId ? "Join room" : "Create room"} <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
-            </button>
-            {roomId && <button type="button" className={styles.secondary} disabled={!connected || busy || !name.trim()} onClick={() => void enterRoom(false)}>Create a new room</button>}
-          </div>
-          <div className={multi.divider}>OR PLAY SOMEONE ONLINE</div>
-          <button className={styles.primary} type="button" disabled={!connected || busy || !name.trim() || lobby.busy} onClick={() => void findOnlinePlayers()}>
-            {lobby.busy ? "Joining lobby…" : "Find an online player"}
-          </button>
-          {onlineMode && <OnlinePlayers
-            players={lobby.players}
-            incomingChallenge={lobby.incomingChallenge}
-            outgoingChallengeId={lobby.outgoingChallengeId}
-            busyPlayerId={lobby.busyPlayerId}
-            busy={lobby.busy}
-            error={lobby.error}
-            onChallenge={(id) => void lobby.challenge(id)}
-            onRespond={(accept) => void lobby.respond(accept)}
-            onCancel={() => void lobby.cancel()}
-          />}
-          {!onlineMode && lobby.error && <p className={styles.error} role="alert">{lobby.error}</p>}
-          <p className={styles.status} aria-live="polite">{seat && !room ? "Joining your room…" : !connected ? "Connecting to the multiplayer server…" : ""}</p>
-          {error && <p className={styles.error} role="alert">{error}</p>}
-        </section> : <>
+        <>
           <div className={styles.heading}>
             <div><p className={styles.eyebrow}>ONLINE BATTLE</p><h1>{setup ? <>Ready your <em>fleet.</em></> : <>Make your <em>move.</em></>}</h1></div>
           </div>
           <div className={multi.roomBar}>
             <div><strong>{ownPlayer?.name} (you)</strong> <span>vs</span> <strong>{opponent?.name ?? "Waiting for player"}</strong></div>
-            <div className={multi.invite}><label htmlFor="invite-link">INVITE LINK</label><div><input id="invite-link" readOnly value={`${origin}/battleship/multi?room=${room.id}`} onFocus={(event) => event.currentTarget.select()} /><button className={styles.secondary} type="button" onClick={() => void copyInvite()}><FontAwesomeIcon icon={faCopy} aria-hidden="true" /> {copied ? "Copied" : "Copy"}</button></div></div>
+            <RoomCode code={room.id} />
           </div>
           {!setup && <p className={styles.status} aria-live="polite">{status}</p>}
           {error && <p className={styles.error} role="alert">{error}</p>}
@@ -292,7 +261,7 @@ export default function MultiplayerPage() {
               </button>
             </aside>}
           </>}
-        </>}
+        </>
       </div>
     </main>
   );

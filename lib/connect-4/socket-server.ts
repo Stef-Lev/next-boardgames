@@ -22,18 +22,15 @@ export function registerConnect4Sockets(io: GameNamespace) {
         const fromPlayer = { name: names.from, token: randomBytes(24).toString("hex"), socketId: from.id };
         const toPlayer = { name: names.to, token: randomBytes(24).toString("hex"), socketId: to.id };
         const room: Room = {
-          id, game: newGame(), players: [
-            fromPlayer,
-            toPlayer,
-          ],
+          id, game: newGame(), players: names.fromColor === 1 ? [fromPlayer, toPlayer] : [toPlayer, fromPlayer],
           rematch: { from: null, declined: false }, touched: Date.now(),
         };
         rooms.set(id, room);
         from.data.roomId = id;
         to.data.roomId = id;
         await Promise.all([from.join(id), to.join(id)]);
-        from.emit("lobby:match-found", { roomId: id, player: 1, token: fromPlayer.token });
-        to.emit("lobby:match-found", { roomId: id, player: 2, token: toPlayer.token });
+        from.emit("lobby:match-found", { roomId: id, player: names.fromColor, token: fromPlayer.token });
+        to.emit("lobby:match-found", { roomId: id, player: names.fromColor === 1 ? 2 : 1, token: toPlayer.token });
         publish(room);
       },
     });

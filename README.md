@@ -3,6 +3,8 @@
 A collection of Yahtzee, Othello, Connect 4, and Battleship. Single-player and
 online multiplayer modes are available for all four games from the home page.
 All four games offer easy, medium, and hard CPU difficulty levels.
+Select **How to play** below a game's buttons to open its rules without leaving
+the home page.
 
 ## Getting started
 
@@ -111,6 +113,11 @@ Single-player routes live at `/<game>/single` and multiplayer routes at
 `/<game>/multi`. Every multiplayer game supports private room invites and an
 online player lobby for challenging available players. Each game retains its
 own room creation, joining, turn validation, reconnect, and rematch behavior.
+Enter a nickname first, then create a private room, join using its displayed
+room code or invite link, or challenge an online player. Click the room code
+to copy it. In Connect 4 and
+Othello, a room creator or online challenger gets their selected color; their
+opponent plays the other color. Yahtzee and Battleship use longer room codes.
 
 The app caches its home page and all four single-player games for offline use.
 Open the app while online once to let the service worker cache the pages and

@@ -13,16 +13,24 @@ export function usePlayerLobby(socket: LobbySocket | null) {
   const [busyPlayerId, setBusyPlayerId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const registeredName = useRef("");
+  const registeredProfile = useRef<{ name: string; color?: 1 | 2 } | null>(null);
   const registered = useRef(false);
   const outgoingRef = useRef<string | null>(null);
   const incomingRef = useRef<IncomingChallenge | null>(null);
 
   const disable = useCallback(() => {
     registered.current = false;
+    registeredProfile.current = null;
+    outgoingRef.current = null;
+    incomingRef.current = null;
+    setPlayers([]);
+    setIncomingChallenge(null);
+    setOutgoingChallengeId(null);
+    setBusyPlayerId(null);
+    setError("");
   }, []);
 
-  const register = useCallback(async (name: string) => {
+  const register = useCallback(async (name: string, color?: 1 | 2) => {
     if (!socket?.connected) {
       setError("Connect to the game server before joining the online lobby.");
       return false;
@@ -30,16 +38,40 @@ export function usePlayerLobby(socket: LobbySocket | null) {
     setBusy(true);
     setError("");
     try {
-      const result = await socket.timeout(10000).emitWithAck("lobby:register", { name });
+      const result = await socket.timeout(10000).emitWithAck("lobby:register", { name, color });
       if (!result.ok) {
         setError(result.error);
         return false;
       }
-      registeredName.current = name;
+      registeredProfile.current = { name, color };
       registered.current = true;
       return true;
     } catch {
       setError("Could not join the online lobby. Check your connection and try again.");
+      return false;
+    } finally {
+      setBusy(false);
+    }
+  }, [socket]);
+
+  const leave = useCallback(async () => {
+    if (!socket?.connected) {
+      setError("Reconnect before leaving the online lobby.");
+      return false;
+    }
+    setBusy(true);
+    setError("");
+    try {
+      const result = await socket.timeout(10000).emitWithAck("lobby:leave");
+      if (!result.ok) {
+        setError(result.error);
+        return false;
+      }
+      registered.current = false;
+      registeredProfile.current = null;
+      return true;
+    } catch {
+      setError("Could not leave the online lobby. Check your connection and try again.");
       return false;
     } finally {
       setBusy(false);
@@ -122,7 +154,7 @@ export function usePlayerLobby(socket: LobbySocket | null) {
       }
     };
     const onConnect = () => {
-      if (registered.current && registeredName.current) void register(registeredName.current);
+      if (registered.current && registeredProfile.current) void register(registeredProfile.current.name, registeredProfile.current.color);
     };
     socket.on("lobby:players", onPlayers);
     socket.on("lobby:incoming-challenge", onIncoming);
@@ -136,5 +168,5 @@ export function usePlayerLobby(socket: LobbySocket | null) {
     };
   }, [register, socket]);
 
-  return { players, incomingChallenge, outgoingChallengeId, busyPlayerId, busy, error, register, challenge, respond, cancel, disable };
+  return { players, incomingChallenge, outgoingChallengeId, busyPlayerId, busy, error, register, leave, challenge, respond, cancel, disable };
 }

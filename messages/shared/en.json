@@ -17,6 +17,8 @@
     "playGame": "Play {game} single player",
     "multiplayer": "Multiplayer",
     "playMultiplayerGame": "Play {game} multiplayer",
+    "howToPlay": "How to play",
+    "howToPlayGame": "How to play {game}",
     "footerTagline": "Made for one more round",
     "footerDetails": "Four classics · Play solo · Challenge a friend"
   },
@@ -39,6 +41,44 @@
   },
   "pageCard": {
     "back": "Back to home"
+  },
+  "roomCode": {
+    "label": "INVITE CODE",
+    "copy": "Copy room code {code}",
+    "share": "Share this with your opponent.",
+    "copied": "Copied!",
+    "error": "Could not copy the code. Select and copy it manually."
+  },
+  "multiplayerSetup": {
+    "back": "Back to game modes",
+    "eyebrow": "BETTER TOGETHER",
+    "progress": "Multiplayer setup progress",
+    "profile": "Profile",
+    "play": "Play",
+    "players": "Players",
+    "profileTitle": "Meet your game self",
+    "profileDescription": "Choose a nickname before you join the lobby.",
+    "nickname": "YOUR NICKNAME",
+    "nicknamePlaceholder": "What should we call you?",
+    "colorHint": "Your choice applies when you create a room or invite an online player. Otherwise, you play the other color.",
+    "continue": "Continue",
+    "welcome": "Welcome, {name}",
+    "choicesDescription": "Play a friend with a private room, or find someone who’s online now.",
+    "friend": "Play with a friend",
+    "friendHint": "Create a private room or join with a code.",
+    "online": "Find an online player",
+    "onlineHint": "See who’s available and send them a game request.",
+    "editProfile": "Edit profile",
+    "gameOptions": "Game options",
+    "friendDescription": "Create a private room and share its code, or join your friend’s room.",
+    "otherColor": "A friend who joins will automatically play the other color.",
+    "create": "Create a room",
+    "joinDivider": "OR JOIN WITH A CODE",
+    "roomCode": "Room code",
+    "roomCodePlaceholder": "ROOM CODE",
+    "join": "Join",
+    "ready": "Ready to play",
+    "connecting": "Connecting…"
   },
   "rematch": {
     "accept": "Accept rematch",

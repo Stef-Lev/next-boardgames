@@ -5,7 +5,7 @@
 .headerActions { display: flex; gap: 9px; }
 .secondaryButton { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; padding: 0 var(--ui-space-14); border: 1px solid #5b776e; border-radius: 8px; background: transparent; color: #e5eee8; font-size: var(--ui-font-size-12); font-weight: var(--ui-font-weight-bold); text-decoration: none; cursor: pointer; }
 .secondaryButton:hover, .secondaryButton:focus-visible { border-color: var(--ui-color-accent); color: var(--ui-color-text-strong); outline: none; }
-.game { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: clamp(26px, 5vw, 72px); align-items: start; padding: 30px 0; }
+.game { max-width: 650px; margin: auto; padding: 30px 0; }
 .playArea { display: flex; flex-direction: column; align-items: center; }
 .boardContainer { position: relative; width: 100%; max-width: 620px; }
 .gameHeading { display: flex; width: 100%; max-width: 620px; align-items: flex-end; justify-content: space-between; gap: var(--ui-space-20); margin: 0 0 var(--ui-space-18); }
@@ -16,9 +16,7 @@
 .status { min-height: 22px; margin: 0; color: var(--ui-color-text-muted); font-size: var(--ui-font-size-13); }
 .difficulty { display: flex; align-items: center; gap: var(--ui-space-8); margin: 0; color: #91aa9f; font-size: var(--ui-font-size-9); font-weight: var(--ui-font-weight-extrabold); letter-spacing: .12em; }
 .difficulty strong { color: var(--ui-color-accent); text-transform: capitalize; }
-.inviteCode { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--ui-space-10); margin: 0; color: var(--ui-color-accent-muted); font-size: var(--ui-font-size-9); font-weight: var(--ui-font-weight-extrabold); letter-spacing: .12em; }
-.inviteCode strong { padding: 5px var(--ui-space-8); border: 1px solid #6a8478; border-radius: 5px; background: #172a2c; color: var(--ui-color-text-strong); font-size: var(--ui-font-size-12); letter-spacing: .18em; }
-.inviteCode span { color: #91aa9f; font-size: var(--ui-font-size-10); font-weight: var(--ui-font-weight-medium); letter-spacing: normal; }
+.gameMeta .inviteCode { justify-content: flex-end; }
 .players { display: flex; width: 100%; max-width: 620px; align-items: center; gap: var(--ui-space-12); margin-bottom: var(--ui-space-12); }
 .player { display: flex; min-width: 0; flex: 1; align-items: center; gap: var(--ui-space-10); padding: var(--ui-space-10) var(--ui-space-12); border: 1px solid #ffffff16; border-radius: 10px; background: #192e32; opacity: .68; }
 .player.active { border-color: #d4ae7b; background: #263d3b; opacity: 1; }
@@ -31,16 +29,6 @@
 .score { color: #f4d5a5; font-family: var(--ui-font-display); font-size: 20px; }
 .vs { color: #769087; font-size: var(--ui-font-size-9); font-weight: var(--ui-font-weight-extrabold); letter-spacing: .1em; }
 .boardNote { margin: 13px 0 0; color: #83a196; font-size: var(--ui-font-size-11); }
-.sidePanel { margin-top: 54px; }
-.rulesDescription { margin: 0; color: #a9beb4; font-size: var(--ui-font-size-13); line-height: 1.65; }
-.rule { display: grid; grid-template-columns: 25px 1fr; gap: var(--ui-space-12) var(--ui-space-8); margin: var(--ui-space-24) 0; }
-.rule span { color: var(--ui-color-accent-muted); font-size: var(--ui-font-size-9); font-weight: var(--ui-font-weight-extrabold); }
-.rule p { margin: -3px 0 0; color: #d5e0d9; font-size: var(--ui-font-size-11); line-height: 1.5; }
-.winNote { padding-top: 17px; border-top: 1px solid #ffffff16; color: var(--ui-color-accent); font-family: var(--ui-font-display); font-size: var(--ui-font-size-14); line-height: 1.5; }
-@media (max-width: 850px) {
-  .game { grid-template-columns: minmax(0, 1fr); max-width: 650px; margin: auto; }
-  .sidePanel { display: none; }
-}
 @media (max-width: 500px) {
   .header { flex-wrap: wrap; padding-bottom: 17px; }
   .headerActions { flex: 1 1 100%; flex-wrap: wrap; justify-content: flex-end; }
@@ -53,5 +41,5 @@
   .playerDisc { width: 21px; height: 21px; }
   .playerName strong { font-size: var(--ui-font-size-11); }
   .score { font-size: 18px; }
-  .inviteCode { justify-content: flex-start; gap: 7px; }
+  .gameMeta .inviteCode { justify-content: flex-start; }
 }

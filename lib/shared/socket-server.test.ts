@@ -54,6 +54,9 @@ it("keeps all four multiplayer games isolated on one Socket.IO server", async ()
     const lobbyAlice = await connect("/yahtzee") as Socket<YahtzeeServerEvents, YahtzeeClientEvents>;
     const lobbyBob = await connect("/yahtzee") as Socket<YahtzeeServerEvents, YahtzeeClientEvents>;
     expect((await lobbyAlice.timeout(5000).emitWithAck("lobby:register", { name: "Alice" })).ok).toBe(true);
+    expect((await lobbyAlice.timeout(5000).emitWithAck("lobby:leave")).ok).toBe(true);
+    expect((await lobbyAlice.timeout(5000).emitWithAck("lobby:challenge", { targetId: "missing" })).ok).toBe(false);
+    expect((await lobbyAlice.timeout(5000).emitWithAck("lobby:register", { name: "Alice" })).ok).toBe(true);
     const incomingChallenge = new Promise<Parameters<YahtzeeServerEvents["lobby:incoming-challenge"]>[0]>((resolve) => {
       lobbyBob.once("lobby:incoming-challenge", resolve);
     });
@@ -62,6 +65,7 @@ it("keeps all four multiplayer games isolated on one Socket.IO server", async ()
     const challenge = await lobbyAlice.timeout(5000).emitWithAck("lobby:challenge", { targetId: lobbyBob.id });
     expect(challenge.ok).toBe(true);
     if (!challenge.ok) throw new Error(challenge.error);
+    expect((await lobbyAlice.timeout(5000).emitWithAck("lobby:leave")).ok).toBe(false);
     expect((await incomingChallenge).from.name).toBe("Alice");
     const aliceMatch = new Promise<Parameters<YahtzeeServerEvents["lobby:match-found"]>[0]>((resolve) => {
       lobbyAlice.once("lobby:match-found", resolve);
@@ -85,6 +89,7 @@ it("keeps all four multiplayer games isolated on one Socket.IO server", async ()
     const othelloCreated = await othelloAlice.timeout(5000).emitWithAck("room:create", { name: "Alice", color: 1 });
     expect(othelloCreated.ok).toBe(true);
     if (!othelloCreated.ok) throw new Error(othelloCreated.error);
+    expect((await othelloAlice.timeout(5000).emitWithAck("room:move", { row: 2, col: 3 })).ok).toBe(false);
     const othelloState = new Promise<Parameters<OthelloServerEvents["room:state"]>[0]>((resolve) => {
       othelloBob.once("room:state", resolve);
     });
@@ -98,7 +103,7 @@ it("keeps all four multiplayer games isolated on one Socket.IO server", async ()
 
     const othelloLobbyAlice = await connect("/othello") as Socket<OthelloServerEvents, OthelloClientEvents>;
     const othelloLobbyBob = await connect("/othello") as Socket<OthelloServerEvents, OthelloClientEvents>;
-    expect((await othelloLobbyAlice.timeout(5000).emitWithAck("lobby:register", { name: "Online Alice" })).ok).toBe(true);
+    expect((await othelloLobbyAlice.timeout(5000).emitWithAck("lobby:register", { name: "Online Alice", color: 2 })).ok).toBe(true);
     const othelloIncoming = new Promise<Parameters<OthelloServerEvents["lobby:incoming-challenge"]>[0]>((resolve) => {
       othelloLobbyBob.once("lobby:incoming-challenge", resolve);
     });
@@ -123,8 +128,10 @@ it("keeps all four multiplayer games isolated on one Socket.IO server", async ()
     })).ok).toBe(true);
     const [othelloAliceSeat, othelloBobSeat, othelloMatchedState] = await Promise.all([othelloAliceMatch, othelloBobMatch, othelloLobbyState]);
     expect(othelloAliceSeat.roomId).toBe(othelloBobSeat.roomId);
-    expect(othelloMatchedState.players.map(({ name }) => name)).toEqual(["Online Alice", "Online Bob"]);
-    expect((await othelloLobbyAlice.timeout(5000).emitWithAck("room:move", { row: 2, col: 3 })).ok).toBe(true);
+    expect(othelloAliceSeat.player).toBe(2);
+    expect(othelloBobSeat.player).toBe(1);
+    expect(othelloMatchedState.players.map(({ name }) => name)).toEqual(["Online Bob", "Online Alice"]);
+    expect((await othelloLobbyBob.timeout(5000).emitWithAck("room:move", { row: 2, col: 3 })).ok).toBe(true);
 
     const connect4Alice = await connect("/connect-4") as Socket<Connect4ServerEvents, Connect4ClientEvents>;
     const connect4Bob = await connect("/connect-4") as Socket<Connect4ServerEvents, Connect4ClientEvents>;
@@ -144,7 +151,10 @@ it("keeps all four multiplayer games isolated on one Socket.IO server", async ()
 
     const connect4LobbyAlice = await connect("/connect-4") as Socket<Connect4ServerEvents, Connect4ClientEvents>;
     const connect4LobbyBob = await connect("/connect-4") as Socket<Connect4ServerEvents, Connect4ClientEvents>;
-    expect((await connect4LobbyAlice.timeout(5000).emitWithAck("lobby:register", { name: "Online Alice" })).ok).toBe(true);
+    expect((await connect4LobbyAlice.timeout(5000).emitWithAck("lobby:register", { name: "Online Alice", color: 2 })).ok).toBe(true);
+    expect((await connect4LobbyAlice.timeout(5000).emitWithAck("lobby:leave")).ok).toBe(true);
+    expect((await connect4LobbyAlice.timeout(5000).emitWithAck("lobby:challenge", { targetId: "missing" })).ok).toBe(false);
+    expect((await connect4LobbyAlice.timeout(5000).emitWithAck("lobby:register", { name: "Online Alice", color: 2 })).ok).toBe(true);
     const connect4Incoming = new Promise<Parameters<Connect4ServerEvents["lobby:incoming-challenge"]>[0]>((resolve) => {
       connect4LobbyBob.once("lobby:incoming-challenge", resolve);
     });
@@ -153,6 +163,7 @@ it("keeps all four multiplayer games isolated on one Socket.IO server", async ()
     const connect4Challenge = await connect4LobbyAlice.timeout(5000).emitWithAck("lobby:challenge", { targetId: connect4LobbyBob.id });
     expect(connect4Challenge.ok).toBe(true);
     if (!connect4Challenge.ok) throw new Error(connect4Challenge.error);
+    expect((await connect4LobbyAlice.timeout(5000).emitWithAck("lobby:leave")).ok).toBe(false);
     expect((await connect4Incoming).from.name).toBe("Online Alice");
     const connect4AliceMatch = new Promise<Parameters<Connect4ServerEvents["lobby:match-found"]>[0]>((resolve) => {
       connect4LobbyAlice.once("lobby:match-found", resolve);
@@ -169,8 +180,10 @@ it("keeps all four multiplayer games isolated on one Socket.IO server", async ()
     })).ok).toBe(true);
     const [connect4AliceSeat, connect4BobSeat, connect4MatchedState] = await Promise.all([connect4AliceMatch, connect4BobMatch, connect4LobbyState]);
     expect(connect4AliceSeat.roomId).toBe(connect4BobSeat.roomId);
-    expect(connect4MatchedState.players.map((player) => player?.name)).toEqual(["Online Alice", "Online Bob"]);
-    expect((await connect4LobbyAlice.timeout(5000).emitWithAck("room:move", 3)).ok).toBe(true);
+    expect(connect4AliceSeat.player).toBe(2);
+    expect(connect4BobSeat.player).toBe(1);
+    expect(connect4MatchedState.players.map((player) => player?.name)).toEqual(["Online Bob", "Online Alice"]);
+    expect((await connect4LobbyBob.timeout(5000).emitWithAck("room:move", 3)).ok).toBe(true);
 
     const battleshipAlice = await connect("/battleship") as Socket<BattleshipServerEvents, BattleshipClientEvents>;
     const battleshipBob = await connect("/battleship") as Socket<BattleshipServerEvents, BattleshipClientEvents>;

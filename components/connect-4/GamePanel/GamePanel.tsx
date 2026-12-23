@@ -13,6 +13,7 @@ import Button from "../../shared/Button/Button";
 import Dialog from "../../shared/Dialog/Dialog";
 import GameBoard from "../GameBoard/GameBoard";
 import GameResult from "../../shared/GameResult/GameResult";
+import RoomCode from "../../shared/RoomCode/RoomCode";
 import PlayerCard from "../PlayerCard/PlayerCard";
 import styles from "./GamePanel.module.css";
 
@@ -27,6 +28,7 @@ type Props = {
   you: Player;
   disabled: boolean;
   confirmLeave?: boolean;
+  inviteCode?: string;
   headerActions?: ReactNode;
   side?: ReactNode;
   children?: ReactNode;
@@ -37,7 +39,7 @@ type Props = {
 };
 
 export default function GamePanel({
-  eyebrow, title, status, game, names, you, disabled, confirmLeave = false, headerActions, side, children, onMove, onNewGame, onLeave, className = "",
+  eyebrow, title, status, game, names, you, disabled, confirmLeave = false, inviteCode, headerActions, side, children, onMove, onNewGame, onLeave, className = "",
 }: Props) {
   const t = useTranslations("connect4.panel");
   const gameText = useTranslations("connect4");
@@ -87,6 +89,7 @@ export default function GamePanel({
               <PlayerCard color={2} name={names[1]} isYou={you === 2} active={game.turn === 2 && !outcome} />
             </div>
             <p className={styles.status} aria-live="polite">{status}</p>
+            {inviteCode && <RoomCode code={inviteCode} className={styles.roomCode} />}
             <div className={styles.boardContainer}>
               <GameBoard game={game} disabled={disabled || outcome !== null} onMove={onMove} />
               {outcome && <GameResult outcome={outcome} />}

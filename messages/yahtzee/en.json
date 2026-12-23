@@ -2,6 +2,49 @@
   "name": "Yahtzee",
   "caption": "THE CLASSIC DICE GAME",
   "homeDescription": "Roll the dice and build your best score.",
+  "guide": {
+    "intro": "Score the most points by filling each of the 13 scorecard categories.",
+    "turnEyebrow": "YOUR TURN",
+    "turnTitle": "Roll, hold, and score",
+    "turn1": "Roll all five dice. You can roll up to three times on a turn.",
+    "turn2": "Tap dice to hold them, then roll again to reroll the rest.",
+    "turn3": "After rolling, choose one open category and record its score. Each category can be used once.",
+    "turn4": "If your dice do not fit a useful category, you can still choose one and score zero.",
+    "upperEyebrow": "UPPER SECTION",
+    "upperTitle": "Ones through sixes",
+    "upperDescription": "Add together every die showing the selected number.",
+    "upper": {
+      "one": "Add the ones shown on all five dice.",
+      "two": "Add the twos shown on all five dice.",
+      "three": "Add the threes shown on all five dice.",
+      "four": "Add the fours shown on all five dice.",
+      "five": "Add the fives shown on all five dice.",
+      "six": "Add the sixes shown on all five dice."
+    },
+    "lowerEyebrow": "LOWER SECTION",
+    "lowerTitle": "Dice combinations",
+    "lower": {
+      "threeOAK": "At least three matching dice; score the sum of all five.",
+      "fourOAK": "At least four matching dice; score the sum of all five.",
+      "fullHouse": "Three of one number and two of another scores 25.",
+      "smallS": "Four consecutive numbers score 30.",
+      "largeS": "Five consecutive numbers score 40.",
+      "yahtzee": "Five matching dice score 50.",
+      "chance": "Score the sum of all five dice."
+    },
+    "summaryEyebrow": "SCORECARD TOTALS",
+    "summaryTitle": "Reading the symbols",
+    "summary": {
+      "sum": "The total of your Ones through Sixes scores.",
+      "bonus": "Earn 35 bonus points when your upper-section total reaches 63.",
+      "yahtzeeBonus": "After scoring 50 in Yahtzee, each extra five-of-a-kind earns 100 points."
+    },
+    "bonusLabel": "63+",
+    "extraEyebrow": "EXTRA YAHTZEE",
+    "extraTitle": "Roll five of a kind again?",
+    "extraDescription": "Use the roll as a Joker: fill its matching upper category if it is open. Otherwise, choose an open lower category, or an upper category if all lower categories are filled.",
+    "ending": "After all 13 categories are filled, the player with the highest total wins."
+  },
   "setup": {
     "backOptions": "Back to game options",
     "backHome": "Back to games",

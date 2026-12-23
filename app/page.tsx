@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import Link from "next/link";
+import GameInstructions from "../components/shared/GameInstructions/GameInstructions";
 import styles from "./page.module.css";
 
 export default function Home() {
@@ -10,10 +11,10 @@ export default function Home() {
   const connect4 = useTranslations("connect4");
   const battleship = useTranslations("battleship");
   const games = [
-    { id: "yahtzee", className: styles.yahtzee, content: yahtzee, href: "/yahtzee/single", multiplayerHref: "/yahtzee/multi" },
-    { id: "othello", className: styles.othello, content: othello, href: "/othello/single", multiplayerHref: "/othello/multi" },
-    { id: "battleship", className: styles.battleship, content: battleship, href: "/battleship/single", multiplayerHref: "/battleship/multi" },
-    { id: "connect4", className: styles.connect4, content: connect4, href: "/connect-4/single", multiplayerHref: "/connect-4/multi" },
+    { id: "yahtzee" as const, className: styles.yahtzee, name: yahtzee("name"), description: yahtzee("homeDescription"), href: "/yahtzee/single", multiplayerHref: "/yahtzee/multi" },
+    { id: "othello" as const, className: styles.othello, name: othello("name"), description: othello("homeDescription"), href: "/othello/single", multiplayerHref: "/othello/multi" },
+    { id: "battleship" as const, className: styles.battleship, name: battleship("name"), description: battleship("homeDescription"), href: "/battleship/single", multiplayerHref: "/battleship/multi" },
+    { id: "connect4" as const, className: styles.connect4, name: connect4("name"), description: connect4("homeDescription"), href: "/connect-4/single", multiplayerHref: "/connect-4/multi" },
   ];
 
   return (
@@ -41,7 +42,7 @@ export default function Home() {
         </section>
 
         <section className={styles.games} aria-label={t("collection")}>
-          {games.map(({ id, className, content: game, href, multiplayerHref }, index) => (
+          {games.map(({ id, className, name, description, href, multiplayerHref }, index) => (
             <article className={`${styles.gameCard} ${className}`} key={id}>
               <div className={styles.gameArt} aria-hidden="true">
                 {id === "yahtzee" && (
@@ -70,19 +71,20 @@ export default function Home() {
                     <i className={`${styles.connect4Yellow} ${styles.connect4Four}`} />
                   </span>
                 )}
-                <span className={styles.artCaption}>{game("name")}</span>
+                <span className={styles.artCaption}>{name}</span>
               </div>
               <div className={styles.gameInfo}>
-                <h2>{game("name")}</h2>
-                <p className={styles.gameDescription}>{game("homeDescription")}</p>
+                <h2>{name}</h2>
+                <p className={styles.gameDescription}>{description}</p>
                 <div className={styles.gameActions}>
-                  <Link className={`${styles.modeButton} ${styles.singlePlayerButton}`} href={href} aria-label={t("playGame", { game: game("name") })}>
+                  <Link className={`${styles.modeButton} ${styles.singlePlayerButton}`} href={href} aria-label={t("playGame", { game: name })}>
                     {t("singlePlayer")}
                   </Link>
-                  <Link className={`${styles.modeButton} ${styles.multiplayerButton}`} href={multiplayerHref} aria-label={t("playMultiplayerGame", { game: game("name") })}>
+                  <Link className={`${styles.modeButton} ${styles.multiplayerButton}`} href={multiplayerHref} aria-label={t("playMultiplayerGame", { game: name })}>
                     {t("multiplayer")}
                   </Link>
                 </div>
+                <GameInstructions game={id} name={name} />
               </div>
               <span className={styles.cardNumber} aria-hidden="true">0{index + 1}</span>
             </article>

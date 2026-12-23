@@ -1,17 +1,16 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import type { Socket } from "socket.io-client";
 import ColorPicker from "../../../components/shared/ColorPicker/ColorPicker";
 import GamePanel from "../../../components/othello/GamePanel/GamePanel";
 import OnlinePlayers from "../../../components/shared/OnlinePlayers/OnlinePlayers";
+import MultiplayerSetup from "../../../components/shared/MultiplayerSetup/MultiplayerSetup";
 import { closeGameSocket, startGameSocket } from "../../../lib/shared/socket-client";
 import { usePlayerLobby, type LobbySocket } from "../../../lib/shared/use-player-lobby";
 import { createBoard, legalMoves, type Board, type Player, type Position } from "../../../lib/othello/othello";
 import type { ClientEvents, Result, RoomState, ServerEvents } from "../../../lib/othello/socket-events";
 import gameStyles from "../single/page.module.css";
-import styles from "./page.module.css";
 
 type GameSocket = Socket<ServerEvents, ClientEvents>;
 type Seat = { roomId: string; player: Player };
@@ -19,12 +18,12 @@ type Seat = { roomId: string; player: Player };
 export default function MultiplayerPage() {
   const [name, setName] = useState("");
   const [roomCode, setRoomCode] = useState("");
-  const [onlineMode, setOnlineMode] = useState(false);
   const [roomColor, setRoomColor] = useState<Player>(1);
   const [seat, setSeat] = useState<Seat | null>(null);
   const [room, setRoom] = useState<RoomState | null>(null);
   const [socket, setSocket] = useState<GameSocket | null>(null);
   const [connected, setConnected] = useState(false);
+  const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const lobby = usePlayerLobby(socket as unknown as LobbySocket | null);
   const disableLobby = lobby.disable;
@@ -40,12 +39,12 @@ export default function MultiplayerPage() {
           return;
         }
         setSocket(connection);
+        setRoomCode(new URLSearchParams(window.location.search).get("room")?.toUpperCase() ?? "");
         connection.on("connect", () => setConnected(true));
         connection.on("disconnect", () => setConnected(false));
         connection.on("room:state", (state) => setRoom(state));
         connection.on("lobby:match-found", (matchSeat) => {
           disableLobby();
-          setOnlineMode(false);
           setSeat(matchSeat);
           setRoomCode(matchSeat.roomId);
           window.history.replaceState(null, "", `/othello/multi?room=${matchSeat.roomId}`);
@@ -65,7 +64,7 @@ export default function MultiplayerPage() {
       setError("Enter your name first.");
       return;
     }
-    if (await lobby.register(name.trim())) setOnlineMode(true);
+    return lobby.register(name.trim(), roomColor);
   }
 
   const board: Board = room?.board ?? createBoard();
@@ -85,7 +84,7 @@ export default function MultiplayerPage() {
     event: "room:create" | "room:join",
     input: { name: string; color: Player } | { name: string; roomId: string },
   ) {
-    if (!socket || !connected) {
+    if (!socket || !connected || pending) {
       setError("The game server is not connected yet.");
       return;
     }
@@ -94,14 +93,17 @@ export default function MultiplayerPage() {
       return;
     }
     setError("");
-    const callback = (result: Result<Seat>) => {
+    setPending(true);
+    const callback = (timeout: Error | null, result: Result<Seat>) => {
+      setPending(false);
+      if (timeout) { setError("The room request timed out. Check your connection before trying again."); return; }
       if (result.ok) setSeat(result.value);
       else setError(result.error);
     };
     if (event === "room:create" && "color" in input) {
-      socket.emit("room:create", { name: input.name, color: input.color }, callback);
+      socket.timeout(10000).emit("room:create", { name: input.name, color: input.color }, callback);
     } else if (event === "room:join" && "roomId" in input) {
-      socket.emit("room:join", { name: input.name, roomId: input.roomId }, callback);
+      socket.timeout(10000).emit("room:join", { name: input.name, roomId: input.roomId }, callback);
     }
   }
 
@@ -111,12 +113,6 @@ export default function MultiplayerPage() {
     socket.emit("room:move", position, (result) => {
       if (!result.ok) setError(result.error);
     });
-  }
-
-  function beginNewRoom() {
-    setSeat(null);
-    setRoom(null);
-    setError("");
   }
 
   if (seat && room) {
@@ -129,7 +125,7 @@ export default function MultiplayerPage() {
         whiteName={room.players[1].name}
         playerColor={seat.player}
         status={status}
-        busy={!connected || turn !== myPlayer}
+        busy={!connected || !opponent?.connected || turn !== myPlayer}
         inviteCode={seat.roomId}
         onMove={makeMove}
       />
@@ -137,32 +133,17 @@ export default function MultiplayerPage() {
   }
 
   return (
-    <main className={styles.page}>
-      <section className={styles.card}>
-        <Link className={styles.back} href="/">← Back to Othello</Link>
-        <p className={styles.eyebrow}>BETTER TOGETHER</p>
-        <h1>Make it a<br /><em>friendly</em> match.</h1>
-        <p className={styles.intro}>Create a private room and send the code to your opponent, or join a game already in progress.</p>
-        <label className={styles.label} htmlFor="player-name">YOUR NAME</label>
-        <input id="player-name" className={styles.input} maxLength={20} autoComplete="nickname" value={name} onChange={(event) => setName(event.target.value)} placeholder="e.g. Alex" />
-        <ColorPicker label="YOUR COLOR WHEN CREATING A ROOM" value={roomColor} onChange={setRoomColor} options={[
+    <MultiplayerSetup name={name} onNameChange={setName} code={roomCode} onCodeChange={(value) => setRoomCode(value.toUpperCase())} codeLength={6}
+      connected={connected} busy={pending || lobby.busy || !!seat} status={seat ? `Joining room ${seat.roomId}...` : undefined} error={error} onlineError={lobby.error}
+      onCreate={() => sendRoomAction("room:create", { name, color: roomColor })}
+      onJoin={() => sendRoomAction("room:join", { name, roomId: roomCode })}
+      onFindPlayers={async () => (await findOnlinePlayers()) === true} onLeaveOnline={lobby.leave}
+      canLeaveOnline={!lobby.busy && !lobby.incomingChallenge && !lobby.outgoingChallengeId}
+      colorPicker={<ColorPicker label="YOUR COLOR" value={roomColor} onChange={setRoomColor} options={[
           { value: 1, name: "Black", hint: "You move first", icon: <span className={`${gameStyles.disc} ${gameStyles.black}`} /> },
           { value: 2, name: "White", hint: "You move second", icon: <span className={`${gameStyles.disc} ${gameStyles.white}`} /> },
-        ]} />
-        <p className={styles.colorHint}>A friend who joins will automatically play the other color.</p>
-        <button className={styles.primaryButton} type="button" disabled={!connected} onClick={() => sendRoomAction("room:create", { name, color: roomColor })}>
-          Create a room <span aria-hidden="true">↗</span>
-        </button>
-        <div className={styles.divider}><span>OR JOIN WITH A CODE</span></div>
-        <div className={styles.joinRow}>
-          <input className={styles.input} aria-label="Room code" maxLength={6} value={roomCode} onChange={(event) => setRoomCode(event.target.value.toUpperCase())} placeholder="ROOM CODE" />
-          <button className={styles.joinButton} type="button" disabled={!connected} onClick={() => sendRoomAction("room:join", { name, roomId: roomCode })}>Join</button>
-        </div>
-        <div className={styles.divider}><span>OR PLAY SOMEONE ONLINE</span></div>
-        <button className={styles.primaryButton} type="button" disabled={!connected || !name.trim() || lobby.busy} onClick={() => void findOnlinePlayers()}>
-          {lobby.busy ? "Joining lobby…" : "Find an online player"}
-        </button>
-        {onlineMode && <OnlinePlayers
+        ]} />}
+      onlinePlayers={<OnlinePlayers
           players={lobby.players}
           incomingChallenge={lobby.incomingChallenge}
           outgoingChallengeId={lobby.outgoingChallengeId}
@@ -173,11 +154,6 @@ export default function MultiplayerPage() {
           onRespond={(accept) => void lobby.respond(accept)}
           onCancel={() => void lobby.cancel()}
         />}
-        {!onlineMode && lobby.error && <p className={styles.error} role="alert">{lobby.error}</p>}
-        <p className={styles.connection} aria-live="polite">{connected ? "● Server connected" : "○ Connecting to game server"}</p>
-        {error && <p className={styles.error} role="alert">{error}</p>}
-      </section>
-      {seat && !room && <div className={styles.waiting}><span className={styles.eyebrow}>ROOM {seat.roomId}</span><p>Waiting for your opponent to connect…</p><button className={styles.joinButton} onClick={beginNewRoom} type="button">Cancel</button></div>}
-    </main>
+    />
   );
 }

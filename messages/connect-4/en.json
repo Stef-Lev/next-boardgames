@@ -3,6 +3,29 @@
   "brandName": "CONNECT 4",
   "caption": "THE FOUR-IN-A-ROW CLASSIC",
   "homeDescription": "Line up four discs before your opponent does.",
+  "guide": {
+    "intro": "Drop your discs, build a line, and connect four before your opponent does.",
+    "turnEyebrow": "YOUR TURN",
+    "turnTitle": "Drop a disc",
+    "turn1": "Choose red or yellow. Red always moves first, on a board of seven columns and six rows.",
+    "turn2": "Take turns dropping one disc into a column of your choice.",
+    "turn3": "Your disc falls to the lowest empty space in that column.",
+    "turn4": "You can't play in a column that is already full.",
+    "goalEyebrow": "THE GOAL",
+    "goalTitle": "Connect four",
+    "goalDescription": "Be the first to line up four of your discs horizontally, vertically, or diagonally. If the board fills up before anyone connects four, the game is a draw.",
+    "remember": "Remember",
+    "rememberDescription": "Watch your opponent's lines as closely as your own.",
+    "strategyEyebrow": "A LITTLE STRATEGY",
+    "strategyTitle": "Think ahead",
+    "tips": {
+      "one": { "title": "Think ahead", "description": "Build your own line while keeping an eye on your opponent. The center columns give you more ways to connect four." },
+      "two": { "title": "Block open threes", "description": "Three in a row with an open end is a threat. Block it before it becomes four." },
+      "three": { "title": "Make two threats at once", "description": "Set up a move that creates two ways to win. Your opponent can only block one." },
+      "four": { "title": "Mind the space above", "description": "Playing a disc lets your opponent play right on top of it. Avoid handing them a winning spot." }
+    },
+    "ending": "Ready to put your strategy to the test?"
+  },
   "single": {
     "eyebrow": "JUST YOU & THE CPU",
     "title": "Pick your",

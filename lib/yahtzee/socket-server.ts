@@ -53,6 +53,17 @@ export function registerYahtzeeSockets(io: GameNamespace) {
         }
       });
 
+      client.on("lobby:leave", (reply) => {
+        if (typeof reply !== "function") return;
+        if (pendingBySocket.has(client.id)) {
+          reply({ ok: false, error: "Finish your current player request first." });
+          return;
+        }
+        profiles.delete(client.id);
+        reply({ ok: true, value: null });
+        broadcastLobby();
+      });
+
       client.on("lobby:challenge", (input, reply) => {
         if (typeof reply !== "function") return;
         try {

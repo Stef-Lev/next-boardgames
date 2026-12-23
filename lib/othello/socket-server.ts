@@ -30,15 +30,14 @@ export function registerOthelloSockets(io: GameNamespace) {
           id,
           board: createBoard(),
           turn: 1,
-          players: [
-            { id: fromId, name: names.from, connected: true },
-            { id: toId, name: names.to, connected: true },
-          ],
+          players: names.fromColor === 1
+            ? [{ id: fromId, name: names.from, connected: true }, { id: toId, name: names.to, connected: true }]
+            : [{ id: toId, name: names.to, connected: true }, { id: fromId, name: names.from, connected: true }],
         };
         rooms.set(id, room);
         await Promise.all([from.join(id), to.join(id)]);
-        from.emit("lobby:match-found", { roomId: id, player: 1 } satisfies Seat);
-        to.emit("lobby:match-found", { roomId: id, player: 2 } satisfies Seat);
+        from.emit("lobby:match-found", { roomId: id, player: names.fromColor } satisfies Seat);
+        to.emit("lobby:match-found", { roomId: id, player: names.fromColor === 1 ? 2 : 1 } satisfies Seat);
         publish(room);
       },
     });
@@ -121,6 +120,7 @@ export function registerOthelloSockets(io: GameNamespace) {
         try {
           const room = Array.from(rooms.values()).find((candidate) => candidate.players.some((player) => player.id === client.id));
           if (!room) throw new Error("Join a room before moving.");
+          if (room.players.some((player) => !player.connected)) throw new Error("Both players must be connected to play.");
           const player = room.players.findIndex((entry) => entry.id === client.id);
           if (player < 0 || room.turn !== player + 1) throw new Error("It is not your turn.");
           const row = position?.row;

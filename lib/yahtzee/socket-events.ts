@@ -3,6 +3,7 @@ import type { Credentials, LobbyPlayer, RoomAction, RoomState } from "./multipla
 export type Result<T> = { ok: true; value: T } | { ok: false; error: string };
 export type ClientEvents = {
   "lobby:register": (input: { name: string }, reply: (result: Result<null>) => void) => void;
+  "lobby:leave": (reply: (result: Result<null>) => void) => void;
   "lobby:challenge": (input: { targetId: string }, reply: (result: Result<{ challengeId: string }>) => void) => void;
   "lobby:respond": (input: { challengeId: string; accept: boolean }, reply: (result: Result<null>) => void) => void;
   "lobby:cancel-challenge": (input: { challengeId: string }, reply: (result: Result<null>) => void) => void;

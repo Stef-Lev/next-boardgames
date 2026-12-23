@@ -1,0 +1,43 @@
+.roomCode {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.label {
+  color: var(--ui-color-accent-muted);
+  font-size: var(--ui-font-size-9);
+  font-weight: var(--ui-font-weight-extrabold);
+  letter-spacing: .12em;
+}
+
+.code {
+  min-width: 0;
+  max-width: 100%;
+  padding: 5px 8px;
+  border: 1px solid #6a8478;
+  border-radius: 5px;
+  background: #172a2c;
+  color: var(--ui-color-text-strong);
+  font: inherit;
+  font-size: var(--ui-font-size-12);
+  font-weight: var(--ui-font-weight-extrabold);
+  letter-spacing: .12em;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  user-select: text;
+}
+
+.code:hover, .code:focus-visible {
+  border-color: var(--ui-color-accent);
+  outline-color: var(--ui-color-accent);
+}
+
+.message {
+  color: #91aa9f;
+  font-size: var(--ui-font-size-10);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}

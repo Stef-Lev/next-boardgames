@@ -5,7 +5,8 @@
 Bring the four sibling projects into one Next.js application without losing
 their gameplay, appearance, accessibility, or multiplayer behavior. The
 current app includes single-player and multiplayer routes for all four games.
-Game home and instruction pages remain outside the integrated app.
+The collection home links to each game's modes and opens its instructions in
+an overlay; separate game home and instruction routes are not used.
 
 This document defines the first two stages. The order and scope of subsequent
 stages will be discussed later; the proposed structure below is a guide, not a
@@ -119,10 +120,8 @@ folders as they become necessary rather than creating empty scaffolding.
 app/
   page.tsx                       # collection home
   yahtzee/
-    page.tsx                     # game home
     single/page.tsx
     multi/page.tsx
-    instructions/page.tsx
   othello/                       # same route pattern
   connect-4/
   battleship/
@@ -179,10 +178,10 @@ separated. Assets in `public/audio/yahtzee/`, for example, are addressed as
   instructions, audio preferences, and multiplayer features unless a change is
   explicitly agreed. Keep game-specific components and assets in their own
   folders and share only what is truly common.
-- **Routes and navigation.** Give each game its own home, solo, multiplayer,
-  and instructions routes under its prefix. Update links, redirects,
-  metadata, invite URLs, and any tests that reference the original `/`,
-  `/single`, `/multi`, and `/instructions` paths.
+- **Routes and navigation.** Keep solo and multiplayer routes under each
+  game's prefix and show instructions in overlays on the collection home.
+  Update links, redirects, metadata, invite URLs, and tests when migrating
+  paths from the sibling projects.
 - **Styles and assets.** Audit global CSS and layouts for conflicting
   selectors; preserve each game's visual identity while establishing shared
   foundations. Namespace images, logos, and audio: multiple projects have

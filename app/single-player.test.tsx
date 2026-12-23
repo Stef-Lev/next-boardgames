@@ -67,6 +67,7 @@ it("starts Othello with the CPU moving first when white is selected", () => {
   fireEvent.click(screen.getByRole("button", { name: /Easy/ }));
   expect(screen.queryByText("The CPU is considering its move…")).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "Start game" }));
+  expect(screen.queryByText("HOW TO WIN")).toBeNull();
   expect(screen.getByText("The CPU is considering its move…")).toBeTruthy();
   act(() => vi.advanceTimersByTime(550));
   expect(screen.getByText("Your turn — you're playing White.")).toBeTruthy();

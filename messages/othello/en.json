@@ -2,6 +2,29 @@
   "name": "Othello",
   "caption": "THE STRATEGY CLASSIC",
   "homeDescription": "Outflank your opponent, one move at a time.",
+  "guide": {
+    "intro": "Outflank your opponent, flip their discs, and finish with the most discs on the board.",
+    "turnEyebrow": "YOUR TURN",
+    "turnTitle": "Make a legal move",
+    "turn1": "Black moves first. The game begins with four discs in the center of the 8 by 8 board.",
+    "turn2": "Place a disc in an empty square so it traps a straight line of your opponent's discs between the new disc and one of your own.",
+    "turn3": "Lines can run horizontally, vertically, or diagonally. A move can trap discs in more than one direction.",
+    "turn4": "Every trapped disc flips to your color. The glowing squares show your legal moves.",
+    "goalEyebrow": "THE GOAL",
+    "goalTitle": "Finish with the most discs",
+    "goalDescription": "If you have no legal move, your turn is skipped and your opponent plays again. The game ends when neither player can move. The player with more discs wins; a tie is a draw.",
+    "remember": "Remember",
+    "rememberDescription": "You must flip at least one opponent disc to place a disc.",
+    "strategyEyebrow": "THINK A FEW MOVES AHEAD",
+    "strategyTitle": "Useful strategy tips",
+    "tips": {
+      "one": { "title": "Take corners when you can", "description": "A corner disc can never be flipped, and it can help anchor a more secure edge." },
+      "two": { "title": "Be careful near empty corners", "description": "The squares beside an open corner can let your opponent take it. Avoid them when possible, especially the diagonal square." },
+      "three": { "title": "Value options over big flips", "description": "A large early capture is not necessarily an advantage. Look for moves that keep your options open and limit your opponent's legal moves." },
+      "four": { "title": "Plan for the endgame", "description": "As the board fills, count the remaining spaces and check which regions each player can reach. A forced pass can change who gets the final move." }
+    },
+    "ending": "Ready to put your strategy to the test?"
+  },
   "single": {
     "eyebrow": "CHOOSE YOUR CHALLENGE",
     "title": "How tough",

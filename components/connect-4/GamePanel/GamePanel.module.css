@@ -76,6 +76,10 @@
   font-size: var(--ui-font-size-14);
   text-align: center;
 }
+.roomCode {
+  justify-content: center;
+  margin-bottom: var(--ui-space-12);
+}
 .boardContainer {
   position: relative;
   max-width: 560px;

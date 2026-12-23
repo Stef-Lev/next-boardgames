@@ -2,14 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Socket } from "socket.io-client";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCopy } from "@fortawesome/free-solid-svg-icons";
 import Button from "../../../components/shared/Button/Button";
 import Dialog from "../../../components/shared/Dialog/Dialog";
 import ColorPicker from "../../../components/shared/ColorPicker/ColorPicker";
 import GamePanel from "../../../components/connect-4/GamePanel/GamePanel";
 import Disc from "../../../components/connect-4/Disc/Disc";
-import PageCard from "../../../components/shared/PageCard/PageCard";
+import MultiplayerSetup from "../../../components/shared/MultiplayerSetup/MultiplayerSetup";
 import OnlinePlayers from "../../../components/shared/OnlinePlayers/OnlinePlayers";
 import { closeGameSocket, startGameSocket } from "../../../lib/shared/socket-client";
 import { usePlayerLobby, type LobbySocket } from "../../../lib/shared/use-player-lobby";
@@ -23,7 +21,6 @@ const STORAGE_KEY = "connect4-seat";
 export default function MultiplayerPage() {
   const [name, setName] = useState("");
   const [code, setCode] = useState("");
-  const [onlineMode, setOnlineMode] = useState(false);
   const [roomColor, setRoomColor] = useState<Player>(1);
   const [seat, setSeat] = useState<Seat | null>(null);
   const seatRef = useRef<Seat | null>(null);
@@ -32,7 +29,6 @@ export default function MultiplayerPage() {
   const [connected, setConnected] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
-  const [copied, setCopied] = useState(false);
   const lobby = usePlayerLobby(socket as unknown as LobbySocket | null);
   const disableLobby = lobby.disable;
 
@@ -84,7 +80,6 @@ export default function MultiplayerPage() {
       connection.on("room:state", (state) => setRoom(state));
       connection.on("lobby:match-found", (matchSeat) => {
         disableLobby();
-        setOnlineMode(false);
         sessionStorage.setItem(STORAGE_KEY, JSON.stringify(matchSeat));
         seatRef.current = matchSeat;
         setSeat(matchSeat);
@@ -101,7 +96,7 @@ export default function MultiplayerPage() {
       setError("Enter your name first.");
       return;
     }
-    if (await lobby.register(name.trim())) setOnlineMode(true);
+    return lobby.register(name.trim(), roomColor);
   }
 
   function joinRoom(create: boolean) {
@@ -153,20 +148,14 @@ export default function MultiplayerPage() {
     });
   }
 
-  async function copyInvite() {
-    if (!seat) return;
-    try {
-      await navigator.clipboard.writeText(`${window.location.origin}/connect-4/multi?room=${encodeURIComponent(seat.roomId)}`);
-      setCopied(true);
-    } catch { setError("Could not copy the invite link. Share the room code instead."); }
-  }
-
   function leaveRoom() {
     sessionStorage.removeItem(STORAGE_KEY);
     seatRef.current = null;
     setSeat(null);
     setRoom(null);
+    setCode("");
     setError("");
+    window.history.replaceState(null, "", "/connect-4/multi");
     socket?.disconnect().connect();
   }
 
@@ -187,7 +176,7 @@ export default function MultiplayerPage() {
     return (
       <>
       <GamePanel
-        eyebrow={`ROOM ${seat.roomId}`}
+        eyebrow="ONLINE MATCH"
         title={<>Play a <em>friend.</em></>}
         status={status}
         game={game}
@@ -195,7 +184,7 @@ export default function MultiplayerPage() {
         you={seat.player}
         disabled={!ready || pending || game.turn !== seat.player}
         confirmLeave
-        headerActions={<Button onClick={copyInvite}><FontAwesomeIcon icon={faCopy} aria-hidden="true" /> <span className={styles.copyLabel}>{copied ? "Copied!" : "Copy invite"}</span></Button>}
+        inviteCode={seat.roomId}
         onMove={move}
         onLeave={leaveRoom}
       >
@@ -225,27 +214,16 @@ export default function MultiplayerPage() {
   }
 
   return (
-    <PageCard eyebrow="BETTER TOGETHER" title={<>Make it a<br /><em>friendly</em> match.</>} intro="Create a private room and send the code to your opponent, or join a game with their code.">
-      {seat ? <p className={styles.connection}>Reconnecting to room {seat.roomId}...</p> : (
-        <>
-          <label className={styles.label} htmlFor="name">YOUR NAME</label>
-          <input id="name" className={styles.input} maxLength={20} autoComplete="nickname" value={name} onChange={(event) => setName(event.target.value)} placeholder="e.g. Alex" />
-          <ColorPicker label="YOUR COLOR WHEN CREATING A ROOM" value={roomColor} onChange={setRoomColor} options={[
+    <MultiplayerSetup name={name} onNameChange={setName} code={code} onCodeChange={(value) => setCode(value.toUpperCase())} codeLength={6}
+      connected={connected} busy={pending || lobby.busy || !!seat} status={seat ? `Reconnecting to room ${seat.roomId}...` : undefined}
+      error={error} onlineError={lobby.error} onCreate={() => joinRoom(true)} onJoin={() => joinRoom(false)}
+      onFindPlayers={async () => (await findOnlinePlayers()) === true} onLeaveOnline={lobby.leave}
+      canLeaveOnline={!lobby.busy && !lobby.incomingChallenge && !lobby.outgoingChallengeId}
+      colorPicker={<ColorPicker label="YOUR COLOR" value={roomColor} onChange={setRoomColor} options={[
             { value: 1, name: "Red", hint: "You move first", icon: <Disc color={1} /> },
             { value: 2, name: "Yellow", hint: "You move second", icon: <Disc color={2} /> },
-          ]} />
-          <p className={styles.hint}>A friend who joins will automatically play the other color.</p>
-          <Button variant="primary" disabled={!connected || pending} onClick={() => joinRoom(true)}>Create a room</Button>
-          <div className={styles.divider}>OR JOIN WITH A CODE</div>
-          <div className={styles.joinRow}>
-            <input className={styles.input} aria-label="Room code" maxLength={6} value={code} onChange={(event) => setCode(event.target.value.toUpperCase())} placeholder="ROOM CODE" />
-            <Button disabled={!connected || pending} onClick={() => joinRoom(false)}>Join</Button>
-          </div>
-          <div className={styles.divider}>OR PLAY SOMEONE ONLINE</div>
-          <Button disabled={!connected || pending || !name.trim() || lobby.busy} onClick={() => void findOnlinePlayers()}>
-            {lobby.busy ? "Joining lobby…" : "Find an online player"}
-          </Button>
-          {onlineMode && <OnlinePlayers
+          ]} />}
+      onlinePlayers={<OnlinePlayers
             players={lobby.players}
             incomingChallenge={lobby.incomingChallenge}
             outgoingChallengeId={lobby.outgoingChallengeId}
@@ -256,11 +234,6 @@ export default function MultiplayerPage() {
             onRespond={(accept) => void lobby.respond(accept)}
             onCancel={() => void lobby.cancel()}
           />}
-          {!onlineMode && lobby.error && <p className={styles.error} role="alert">{lobby.error}</p>}
-        </>
-      )}
-      <p className={styles.connection} aria-live="polite">{connected ? "● Server connected" : "○ Connecting to game server"}</p>
-      {error && <p className={styles.error} role="alert">{error}</p>}
-    </PageCard>
+    />
   );
 }
